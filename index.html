@@ -522,6 +522,10 @@ button.pay:hover .n b{color:var(--brass)}
 .ib-meta{display:flex;flex-wrap:wrap;gap:6px}
 .ib-meta span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--surface);color:var(--muted)}
 .ib-meta span.warn{color:var(--exp)}
+.ib-note{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.ib-junk{background:transparent;border:1px dashed var(--line)}
+.ib-junk .ib-top{grid-template-columns:minmax(0,1fr) auto}
+.ib-top .amt.inc{color:var(--inc)}
 .ib-raw{font-size:12.5px;color:var(--muted);white-space:pre-wrap;word-break:break-all;max-height:4.5em;overflow:hidden}
 .ib-acts{display:flex;justify-content:flex-end;gap:6px}
 .ib-acts .btn-sm{background:var(--surface)}
@@ -653,7 +657,7 @@ body.assets .wrap{max-width:860px}
       <section class="card topcats" id="topcats"></section>
     </aside>
     <main class="main">
-      <div class="banner inbox" id="inBanner" hidden><span id="inText">카드 알림이 확인을 기다려요</span><button data-action="inbox">확인하기</button></div>
+      <div class="banner inbox" id="inBanner" hidden><span id="inText">새 알림이 확인을 기다려요</span><button data-action="inbox">확인하기</button></div>
       <div class="banner" id="bkBanner" hidden><span id="bkText">백업한 지 오래됐어요. 백업 파일을 저장해 두세요.</span><span style="display:flex;gap:4px"><button data-action="exportJson">지금 백업</button><button data-action="bksnooze" style="color:var(--muted)">나중에</button></span></div>
       <div class="banner" id="banner" hidden><span>예시 내역이 들어 있어요. 실제 내역을 쓰기 전에 지워 주세요.</span><button id="clearSamples" data-action="clearSamples">예시 지우기</button></div>
       <div class="seg" role="tablist" aria-label="보기">
@@ -784,7 +788,7 @@ body.assets .wrap{max-width:860px}
   </div>
 
   <div class="s-sec edit-only" id="s-auto">
-    <h3>카드 알림 자동 입력</h3>
+    <h3>카드·은행 알림 자동 입력</h3>
     <div id="auto-body"></div>
   </div>
 
@@ -2459,6 +2463,8 @@ document.addEventListener('click', e => {
     case 'ibdel': removeInbox(el.dataset.id).catch(() => toast('지우지 못했어요')); break;
     case 'ibcancel': cancelFromInbox(el.dataset.id).catch(() => toast('지우지 못했어요')); break;
     case 'ibedit': editFromInbox(el.dataset.id); break;
+    case 'ibforce': recordInbox(el.dataset.id).catch(() => toast('기록하지 못했어요. 다시 눌러 주세요')); break;
+    case 'ibjunk': removeJunkInbox().catch(() => toast('지우지 못했어요')); break;
     case 'autoon': autoOn(); break;
     case 'autorekey': autoRekey(); break;
     case 'autocopy': autoCopy(); break;
@@ -2567,7 +2573,7 @@ const ISSUERS = [
 ];
 const NOT_PRICE = /(누적|잔액|한도|포인트|적립|남은|이용가능|결제예정|청구)\s*[:：]?\s*$/;
 
-function parseAlert(raw, today = new Date()){
+function parseAlert(raw, today = new Date(), app = ''){
   const src = String(raw || '').replace(/\[Web발신\]|\[국외발신\]/g, ' ');
   const t = src.replace(/[\r\n|·•]+/g, ' ').replace(/\s+/g, ' ').trim();
   const out = { ok: false, raw: String(raw || '').trim(), cancel: false, amount: 0, merchant: '', date: '', time: '', issuer: '', last4: '', months: 0, foreign: false };
@@ -2577,6 +2583,7 @@ function parseAlert(raw, today = new Date()){
   out.foreign = /(USD|US\$|EUR|JPY|GBP|CNY|달러|유로|엔화)\s*[\d,.]+|[\d,.]+\s*(USD|EUR|JPY|달러)/i.test(t);
 
   for (const is of ISSUERS) if (is.re.test(t)) { out.issuer = is.n; break; }
+  if (!out.issuer && app) for (const is of ISSUERS) if (is.re.test(app)) { out.issuer = is.n; break; }
   const l4 = t.match(/\((\d{4})\)/) || t.match(/(\d{4})\s*(승인|취소)/) || t.match(/\*{2,}(\d{4})/);
   if (l4) out.last4 = l4[1];
 
@@ -2607,6 +2614,15 @@ function parseAlert(raw, today = new Date()){
   if (!out.date) out.date = `${y0}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
   if (tm) out.time = `${tm[1].padStart(2,'0')}:${tm[2]}`;
 
+  if (isBankAlert(t)) {
+    Object.assign(out, { amount: 0, issuer: '', last4: '', months: 0, cancel: false });
+    delete out._amtEnd; delete out._amtStart;
+    parseBankAlert(t, out, app);
+    out.junk = !out.ok && !out.foreign;
+    return out;
+  }
+  out.kind = 'card';
+
   // merchant: text after the time, up to a running total / next amount
   let mer = '';
   if (tm) {
@@ -2629,6 +2645,7 @@ function parseAlert(raw, today = new Date()){
   }
   out.merchant = mer.slice(0, 40);
   out.ok = out.amount > 0 && !out.foreign;
+  out.junk = !out.ok && !out.foreign && !/승인|취소|결제|사용|일시불|할부/.test(t);
   delete out._amtEnd; delete out._amtStart;
   return out;
 }
@@ -2647,6 +2664,122 @@ function cleanMerchant(s){
   return r.trim();
 }
 
+/* ---------- bank alert parser (입금 · 출금 · 이체) ---------- */
+const BANKS = [
+  { re: /KB\s*국민은행|국민은행|KB\s*스타뱅킹|스타뱅킹|\[KB\]/i, n: '국민은행' },
+  { re: /신한은행|신한\s*SOL|SOL뱅크|^신한(?=[\s,\d])|\[신한\]/i, n: '신한은행' },
+  { re: /우리은행|우리\s*WON|\[우리\]/i, n: '우리은행' },
+  { re: /하나은행|하나원큐|^하나[,\s]|\[하나\]/i, n: '하나은행' },
+  { re: /NH농협|농협은행|NH\s*스마트|^농협|\[농협\]/i, n: '농협' },
+  { re: /카카오뱅크/, n: '카카오뱅크' },
+  { re: /토스뱅크|토스\b|^toss/i, n: '토스뱅크' },
+  { re: /IBK|기업은행/i, n: '기업은행' },
+  { re: /케이뱅크|K\s*bank/i, n: '케이뱅크' },
+  { re: /SC제일|제일은행/, n: 'SC제일은행' },
+  { re: /새마을금고|MG/, n: '새마을금고' },
+  { re: /우체국/, n: '우체국' },
+  { re: /수협/, n: '수협' },
+  { re: /iM뱅크|대구은행/, n: 'iM뱅크' },
+  { re: /부산은행|경남은행|광주은행|전북은행|제주은행/, n: '지방은행' }
+];
+const BANK_WORDS = /입금|출금|이체|송금|보냈어요|받았어요|보냈습니다|받았습니다|들어왔/;
+const CARD_BILL = /(KB\s*국민|국민|KB|신한|롯데|삼성|현대|하나|우리|비씨|BC|농협|NH)\s*카드|카드\s*(대금|결제대금|결제)|카드값/i;
+
+function isBankAlert(t){
+  return BANK_WORDS.test(t) && !/승인/.test(t);
+}
+
+function parseBankAlert(t, out, app){
+  out.kind = 'bank';
+  for (const b of BANKS) if (b.re.test(t) || (app && b.re.test(app))) { out.bank = b.n; break; }
+
+  // direction ("홍길동님이 보냈어요" = 받은 돈, "홍길동님에게 보냈어요" = 보낸 돈)
+  const inn = /입금(?!\s*예정)|받았|들어왔|입금되었|님이\s*\S*\s*\S*\s*보냈/.test(t);
+  const outw = /출금|송금|이체(?!\s*받)|에게|(?<!님이\s*\S*\s*\S*\s*)보냈/.test(t);
+  out.dir = inn && !outw ? 'in' : outw && !inn ? 'out'
+    : (t.search(/입금|받았|들어왔/) < t.search(/출금|보냈|송금|이체/) ? 'in' : 'out');
+  out.check = /체크\s*카드\s*출금|체크출금|체크카드/.test(t);
+
+  // balance (never the amount)
+  const bal = t.match(/잔액\s*[:：]?\s*(-?\d[\d,]*)/);
+  if (bal) out.balance = parseInt(bal[1].replace(/,/g, ''), 10);
+
+  // amount: the number next to the in/out word, then "N원", skipping 잔액 and account numbers
+  const num = s => parseInt(String(s).replace(/,/g, ''), 10);
+  const tries = [
+    /(?:입금|출금|이체|송금|자동이체|체크카드출금|전자금융출금|타행이체)\s*(?:금액)?\s*[:：]?\s*(\d{1,3}(?:,\d{3})+|\d+)\s*원?(?![\d*\-])/,
+    /(\d{1,3}(?:,\d{3})+|\d+)\s*원\s*(?:이|을|가)?\s*(?:입금|출금|이체|송금|보냈|받았|들어왔)/
+  ];
+  for (const re of tries) { const m = t.match(re); if (m && num(m[1]) > 0) { out.amount = num(m[1]); break; } }
+  if (!out.amount) {
+    const re = /(\d{1,3}(?:,\d{3})+|\d+)\s*원/g; let m;
+    while ((m = re.exec(t))) {
+      if (/잔액\s*[:：]?\s*$/.test(t.slice(Math.max(0, m.index - 6), m.index))) continue;
+      if (num(m[1]) > 0) { out.amount = num(m[1]); break; }
+    }
+  }
+  if (!out.amount) {
+    // "입금\n500,000\n잔액…" with the line breaks gone: a comma number that is not the balance or an account number
+    const re = /(?:^|\s)(\d{1,3}(?:,\d{3})+)(?=\s|$)/g; let m;
+    while ((m = re.exec(t))) {
+      if (/잔액\s*[:：]?\s*$/.test(t.slice(Math.max(0, m.index - 6), m.index + 1))) continue;
+      out.amount = num(m[1]); break;
+    }
+  }
+
+  // who: "홍길동님이 …", "홍길동 → 내 통장", otherwise what is left after removing everything recognised
+  let who = '';
+  const nm = t.match(/([가-힣A-Za-z0-9*()㈜.&]{2,20})\s*님이/);
+  const ar = t.match(/([^\s→]{2,20})\s*→/);
+  if (nm) who = nm[1];
+  else if (ar && out.dir === 'in') who = ar[1];
+  if (!who) {
+    const rest = t
+      .replace(/KB\s*국민은행|국민은행|스타뱅킹|신한은행|신한\s*SOL|우리은행|하나은행|NH농협|농협은행|카카오뱅크|토스뱅크|기업은행|케이뱅크|SC제일은행|새마을금고|우체국|iM뱅크|\[[^\]]{1,8}\]/gi, ' ')
+      .replace(/^(신한|하나|농협|우리|KB)(?=[\s,])/i, ' ')
+      .replace(/잔액\s*[:：]?\s*-?[\d,]+\s*원?/g, ' ')
+      .replace(/[\d*]{2,}[-*][\d*\-]{2,}|\d{3,}\*{2,}\d*|\*{2,}\d{2,}/g, ' ')        // account numbers
+      .replace(/내\s*[가-힣]*통장(\(\d{2,4}\))?|입출금통장|저축예금|보통예금|통장/g, ' ')
+      .replace(/체크\s*카드\s*출금|전자금융출금|타행이체|자동이체|모바일|인터넷|스마트폰|FBS출금|CMS|ATM|펌뱅킹|오픈뱅킹/gi, ' ')
+      .replace(/\d{1,2}\s*[\/.\-월]\s*\d{1,2}\s*일?|\d{1,2}:\d{2}(:\d{2})?/g, ' ')
+      .replace(/(\d{1,3}(?:,\d{3})+|\d+)\s*원?/g, ' ')
+      .replace(/입금되었습니다|출금되었습니다|입금|출금|이체|송금|보냈어요|받았어요|보냈습니다|받았습니다|들어왔어요|안내|알림|완료|되었습니다|님|을|를/g, ' ')
+      .replace(/[()\[\]:：,→]/g, ' ');
+    who = rest.split(/\s+/).map(s => s.trim()).filter(s => s.length >= 2 && !/^\d+$/.test(s)).sort((a, b) => b.length - a.length)[0] || '';
+    // KB-style "홍길동 입금" keeps the word right before 입금/출금 — prefer it when it exists
+    const before = t.match(/([가-힣A-Za-z0-9()㈜]{2,20})\s*(?:입금|출금)(?!되었)/);
+    if (before && /[가-힣A-Za-z]/.test(before[1]) && !/\d{3,}/.test(before[1])
+      && !/^(전자금융|체크카드|타행|자동|모바일|인터넷|이체|금액)$/.test(before[1])
+      && !BANKS.some(b => b.re.test(before[1])) && !/^(신한|하나|농협|우리|국민|KB)$/i.test(before[1])) who = before[1];
+  }
+  out.merchant = cleanMerchant(who).slice(0, 40);
+  out.bill = out.dir === 'out' && !out.check && CARD_BILL.test(t);
+  out.ok = out.amount > 0 && !out.foreign;
+  return out;
+}
+
+/* ---------- guessing an income category from a deposit ---------- */
+const INCOME_HINTS = [
+  [/급여|월급|상여|성과급|급료|SALARY|PAYROLL/i, 'salary'],
+  [/이자|결산|배당|분배금/, 'interest'],
+  [/용돈/, 'allowance']
+];
+function guessIncomeCategory(who, raw){
+  const act = new Set(activeCats('income').map(c => c.k));
+  const m = String(who || '').trim();
+  if (m) {
+    const prev = sortTx(S.txs).find(t => t.type === 'income' && t.memo === m && act.has(t.category));
+    if (prev) return prev.category;
+  }
+  for (const [re, k] of INCOME_HINTS) if ((re.test(m) || re.test(raw || '')) && act.has(k)) return k;
+  return act.has('etc_in') ? 'etc_in' : (activeCats('income')[0]?.k || '');
+}
+/* an entry already in the ledger that looks like the same money (card alert + bank alert for one payment) */
+function findSimilarTx(p){
+  const type = p.kind === 'bank' && p.dir === 'in' ? 'income' : 'expense';
+  const t0 = new Date(p.date).getTime();
+  return sortTx(S.txs).find(t => t.type === type && Number(t.amount) === p.amount && Math.abs(new Date(t.date).getTime() - t0) <= DAY);
+}
 
 /* ---------- guessing category and card from an alert ---------- */
 const MERCHANT_HINTS = [
@@ -2695,16 +2828,16 @@ function pasteFill(){
   const p = parseAlert(raw, now);
   const err = $('#f-err');
   if (p.foreign) { err.textContent = '해외 결제 알림이에요. 원화 금액을 직접 입력해 주세요.'; err.hidden = false; return; }
-  if (!p.ok) { err.textContent = '금액을 찾지 못했어요. 카드 승인 알림 전체를 붙여 넣었는지 확인해 주세요.'; err.hidden = false; return; }
+  if (!p.ok) { err.textContent = '금액을 찾지 못했어요. 카드 승인이나 은행 입출금 알림 전체를 붙여 넣었는지 확인해 주세요.'; err.hidden = false; return; }
   if (p.cancel) { err.textContent = '승인 취소 알림이에요. 취소된 내역을 찾아 삭제해 주세요.'; err.hidden = false; return; }
-  F.type = 'expense'; F.amount = p.amount; F.method = '카드';
-  F.card = matchCard(p) || F.card; F.cat = guessCategory(p.merchant);
-  F.date = p.date; F.memo = alertMemo(p);
+  const e = alertEntry(p);
+  Object.assign(F, { type: e.type, amount: p.amount, method: e.method, cat: e.category, date: p.date, memo: e.memo });
+  if (e.card) F.card = e.card;
   $('#f-amount').value = fmtInput(F.amount); $('#f-date').value = F.date; $('#f-memo').value = F.memo;
   err.hidden = true;
   $('#f-paste-box').hidden = true; $('#f-paste-row').hidden = false; $('#f-paste').value = '';
   renderForm();
-  toast('알림 내용으로 채웠어요. 확인하고 저장해 주세요');
+  toast(p.bill ? '카드 대금 출금이에요. 카드 결제를 이미 기록했다면 저장하지 마세요' : '알림 내용으로 채웠어요. 확인하고 저장해 주세요');
 }
 
 /* ---------- inbox (alerts sent from the phone) ---------- */
@@ -2713,7 +2846,7 @@ function inboxItems(){
   for (const d of S.inbox.slice().sort((a,b) => (a.at||0) - (b.at||0))) {
     const raw = [d.title, d.text].filter(Boolean).join('\n');
     const sig = raw.replace(/\s+/g, '');
-    const p = parseAlert(raw, d.at ? new Date(d.at) : now);
+    const p = parseAlert(raw, d.at ? new Date(d.at) : now, d.app || '');
     const dup = seen.has(sig); seen.add(sig);
     out.push({ id: d.id, raw, p, dup, at: d.at || 0 });
   }
@@ -2721,40 +2854,64 @@ function inboxItems(){
 }
 function renderInboxBanner(){
   const el = $('#inBanner'); if (!el) return;
-  const n = inboxItems().filter(x => !x.dup).length;
+  const n = inboxItems().filter(x => !x.dup && !x.p.junk).length;
   el.hidden = !n || S.readOnly || loading();
-  if (n) $('#inText').textContent = `카드 알림 ${n}건이 확인을 기다려요`;
+  if (n) $('#inText').textContent = `새 알림 ${n}건이 확인을 기다려요`;
 }
+/* what an alert becomes in the ledger */
+function alertEntry(p){
+  if (p.kind === 'bank') {
+    if (p.dir === 'in') return { type: 'income', category: guessIncomeCategory(p.merchant, p.raw), method: '계좌이체', memo: p.merchant };
+    if (p.check) { const card = matchCard({ issuer: bankIssuer(p.bank) }); return { type: 'expense', category: guessCategory(p.merchant), method: '카드', ...(card ? { card } : {}), memo: p.merchant }; }
+    return { type: 'expense', category: guessCategory(p.merchant), method: '계좌이체', memo: p.merchant };
+  }
+  const card = matchCard(p);
+  return { type: 'expense', category: guessCategory(p.merchant), method: '카드', ...(card ? { card } : {}), memo: alertMemo(p) };
+}
+function bankIssuer(bank){ return { '국민은행': '국민', '신한은행': '신한', '우리은행': '우리', '하나은행': '하나', '농협': '농협', '카카오뱅크': '카카오뱅크', '토스뱅크': '토스뱅크' }[bank] || ''; }
+const ibDay = p => `${+p.date.slice(5,7)}월 ${+p.date.slice(8)}일${p.time ? ' ' + p.time : ''}`;
 function renderInbox(){
   const items = inboxItems();
   const list = $('#i-list'), foot = $('#i-foot');
-  const real = items.filter(x => !x.dup);
+  const real = items.filter(x => !x.dup && !x.p.junk), junk = items.filter(x => !x.dup && x.p.junk);
+  const junkRow = junk.length ? `<div class="ib ib-junk"><div class="ib-top"><span class="tx-main"><b>거래가 아닌 알림 ${junk.length}건</b><span class="tx-sub">광고·안내처럼 금액이 없는 알림이에요</span></span>
+      <button class="btn-sm" data-action="ibjunk">모두 지우기</button></div></div>` : '';
   if (!real.length) {
-    list.innerHTML = `<div class="empty" style="padding:28px 10px"><h3>모두 확인했어요</h3><p>새 카드 알림이 오면 여기에 모여요.</p></div>`;
+    list.innerHTML = `<div class="empty" style="padding:28px 10px"><h3>모두 확인했어요</h3><p>새 카드·은행 알림이 오면 여기에 모여요.</p></div>` + junkRow;
     foot.innerHTML = '';
     return;
   }
+  const acts = (id, main) => `<div class="ib-acts"><button class="btn-sm" data-action="ibdel" data-id="${esc(id)}">삭제</button><button class="btn-sm" data-action="ibedit" data-id="${esc(id)}">고쳐서 기록</button>${main}</div>`;
   list.innerHTML = real.map(x => {
-    const p = x.p;
+    const p = x.p, id = x.id;
     if (!p.ok) return `<div class="ib"><div class="ib-meta"><span class="warn">${p.foreign ? '해외 결제' : '읽지 못한 알림'}</span></div>
       <div class="ib-raw">${esc(x.raw)}</div>
-      <div class="ib-acts"><button class="btn-sm" data-action="ibdel" data-id="${esc(x.id)}">삭제</button><button class="btn-sm go" data-action="ibedit" data-id="${esc(x.id)}">직접 입력</button></div></div>`;
+      <div class="ib-acts"><button class="btn-sm" data-action="ibdel" data-id="${esc(id)}">삭제</button><button class="btn-sm go" data-action="ibedit" data-id="${esc(id)}">직접 입력</button></div></div>`;
     if (p.cancel) {
       const tgt = findCancelTarget(p);
       return `<div class="ib"><div class="ib-top"><span class="seal" style="--cx:var(--exp)">취</span>
         <span class="tx-main"><b>${esc(p.merchant || '승인 취소')}</b><span class="tx-sub">승인 취소 · ${+p.date.slice(5,7)}월 ${+p.date.slice(8)}일</span></span>
         <span class="amt">${won(p.amount)}</span></div>
         <div class="ib-meta"><span${tgt ? '' : ' class="warn"'}>${tgt ? `${+tgt.date.slice(5,7)}/${+tgt.date.slice(8)} ${esc(tgt.memo || '')} 내역을 지워요` : '맞는 결제 내역을 찾지 못했어요'}</span></div>
-        <div class="ib-acts"><button class="btn-sm" data-action="ibdel" data-id="${esc(x.id)}">닫기</button>${tgt ? `<button class="btn-sm go" data-action="ibcancel" data-id="${esc(x.id)}">결제 내역 지우기</button>` : ''}</div></div>`;
+        <div class="ib-acts"><button class="btn-sm" data-action="ibdel" data-id="${esc(id)}">닫기</button>${tgt ? `<button class="btn-sm go" data-action="ibcancel" data-id="${esc(id)}">결제 내역 지우기</button>` : ''}</div></div>`;
     }
-    const cat = catOf(guessCategory(p.merchant)), card = cardOf(matchCard(p));
-    return `<div class="ib"><div class="ib-top"><span class="seal" style="--cx:var(--c${cat.c})">${esc(cat.n[0])}</span>
-      <span class="tx-main"><b>${esc(p.merchant || '가맹점 모름')}</b><span class="tx-sub">${+p.date.slice(5,7)}월 ${+p.date.slice(8)}일${p.time ? ' ' + p.time : ''}</span></span>
-      <span class="amt">${MINUS}${won(p.amount)}</span></div>
-      <div class="ib-meta"><span>${esc(cat.n)}</span><span>${card ? esc(card.n) : esc((p.issuer ? p.issuer + '카드' : '카드'))}</span>${p.months ? `<span>${p.months}개월 할부</span>` : ''}</div>
-      <div class="ib-acts"><button class="btn-sm" data-action="ibdel" data-id="${esc(x.id)}">삭제</button><button class="btn-sm" data-action="ibedit" data-id="${esc(x.id)}">고쳐서 기록</button><button class="btn-sm go" data-action="ibok" data-id="${esc(x.id)}">기록</button></div></div>`;
-  }).join('');
-  const okN = real.filter(x => x.p.ok && !x.p.cancel).length;
+    const e = alertEntry(p), cat = catOf(e.category, e.type), card = e.card ? cardOf(e.card) : null;
+    const inc = e.type === 'income';
+    const sim = findSimilarTx(p);
+    const src = p.kind === 'bank' ? `${esc(p.bank || '은행')} ${inc ? '입금' : p.check ? '체크카드' : '출금'}` : (card ? esc(card.n) : esc(p.issuer ? p.issuer + '카드' : '카드'));
+    const top = `<div class="ib-top"><span class="seal" style="--cx:var(--c${cat.c})">${esc(cat.n[0])}</span>
+      <span class="tx-main"><b>${esc(p.merchant || (inc ? '입금' : p.kind === 'bank' ? '출금' : '가맹점 모름'))}</b><span class="tx-sub">${ibDay(p)}</span></span>
+      <span class="amt${inc ? ' inc' : ''}">${inc ? '+' : MINUS}${won(p.amount)}</span></div>`;
+    if (p.bill) return `<div class="ib">${top}
+      <div class="ib-meta"><span>${src}</span><span class="warn">카드 대금 출금</span></div>
+      <p class="ib-note">카드로 쓴 돈은 결제할 때마다 이미 기록돼요. 대금까지 기록하면 두 번 쓴 것으로 계산돼서 보통은 닫으면 돼요.</p>
+      <div class="ib-acts"><button class="btn-sm" data-action="ibforce" data-id="${esc(id)}">그래도 기록</button><button class="btn-sm go" data-action="ibdel" data-id="${esc(id)}">닫기</button></div></div>`;
+    return `<div class="ib">${top}
+      <div class="ib-meta"><span>${esc(cat.n)}</span><span>${src}</span>${card && p.kind === 'bank' ? `<span>${esc(card.n)}</span>` : ''}${p.months ? `<span>${p.months}개월 할부</span>` : ''}${p.balance != null && !isNaN(p.balance) ? `<span>잔액 ${won(p.balance)}원</span>` : ''}${sim ? `<span class="warn">비슷한 내역 있음</span>` : ''}</div>
+      ${sim ? `<p class="ib-note">${+sim.date.slice(5,7)}/${+sim.date.slice(8)} ${esc(sim.memo || catOf(sim.category, sim.type).n)} ${won(sim.amount)}원이 이미 있어요. 같은 돈이면 삭제하세요.</p>` : ''}
+      ${acts(id, `<button class="btn-sm go" data-action="ibok" data-id="${esc(id)}">기록</button>`)}</div>`;
+  }).join('') + junkRow;
+  const okN = real.filter(x => x.p.ok && !x.p.cancel && !x.p.bill && !findSimilarTx(x.p)).length;
   foot.innerHTML = okN > 1 ? `<button class="btn primary" data-action="iball">${okN}건 모두 기록</button>` : '';
 }
 async function removeInbox(id){
@@ -2765,16 +2922,23 @@ async function removeInbox(id){
   S.inbox = S.inbox.filter(d => !ids.includes(d.id));
   render(); if (openSheetEl && openSheetEl.id === 'iSheet') renderInbox();
 }
+async function removeJunkInbox(){
+  const ids = inboxItems().filter(x => x.p.junk).map(x => x.id);
+  for (const x of ids) await db.collection('inbox').doc(x).delete();
+  S.inbox = S.inbox.filter(d => !ids.includes(d.id));
+  render(); if (openSheetEl && openSheetEl.id === 'iSheet') renderInbox();
+  toast(`${ids.length}건을 지웠어요`);
+}
 async function recordInbox(id, quiet){
   const x = inboxItems().find(i => i.id === id); if (!x || !x.p.ok) return false;
-  const p = x.p, card = matchCard(p);
-  await putTx({ type:'expense', amount:p.amount, category:guessCategory(p.merchant), method:'카드', ...(card ? { card } : {}), memo:alertMemo(p), date:p.date, createdAt: x.at || Date.now(), src:'alert' });
+  const p = x.p, e = alertEntry(p);
+  await putTx({ ...e, amount: p.amount, date: p.date, createdAt: x.at || Date.now(), src: 'alert' });
   await removeInbox(id);
-  if (!quiet) toast(`${p.merchant || '카드 결제'} ${won(p.amount)}원을 기록했어요`);
+  if (!quiet) toast(`${p.merchant || (e.type === 'income' ? '입금' : '결제')} ${won(p.amount)}원을 기록했어요`);
   return true;
 }
 async function recordAllInbox(){
-  const ids = inboxItems().filter(x => !x.dup && x.p.ok && !x.p.cancel).map(x => x.id);
+  const ids = inboxItems().filter(x => !x.dup && x.p.ok && !x.p.cancel && !x.p.bill && !findSimilarTx(x.p)).map(x => x.id);
   let n = 0;
   for (const id of ids) { try { if (await recordInbox(id, true)) n++; } catch(e) {} }
   toast(`${n}건을 기록했어요`);
@@ -2792,8 +2956,9 @@ function editFromInbox(id){
   openTx(null);
   Object.assign(F, { inboxId: id });
   if (p.ok) {
-    F.amount = p.amount; F.method = '카드'; F.card = matchCard(p) || F.card; F.cat = guessCategory(p.merchant);
-    F.date = p.date; F.memo = alertMemo(p);
+    const e = alertEntry(p);
+    Object.assign(F, { type: e.type, amount: p.amount, method: e.method, cat: e.category, date: p.date, memo: e.memo });
+    if (e.card) F.card = e.card;
   } else F.memo = '';
   $('#f-amount').value = fmtInput(F.amount); $('#f-date').value = F.date; $('#f-memo').value = F.memo;
   renderForm();
@@ -2807,7 +2972,7 @@ function newInboxKey(){
 }
 function relayCode(){
   const cfg = window.LEDGER_FIREBASE_CONFIG || {};
-  return `// 가계부 카드 알림 전달 프로그램 (Google Apps Script)
+  return `// 가계부 카드·은행 알림 전달 프로그램 (Google Apps Script)
 // 휴대폰 MacroDroid가 보낸 알림 글자를 받아 가계부 확인 대기함에 넣어요.
 const LEDGER = {
   projectId: '${cfg.projectId || ''}',
@@ -2854,12 +3019,12 @@ function test() {
 function renderAuto(){
   const body = $('#auto-body'); if (!body) return;
   if (S.platform !== 'firebase') {
-    body.innerHTML = `<p class="hint" style="margin-top:0">안드로이드 휴대폰의 카드 알림을 자동으로 받는 기능은 독립 사이트에서 쓸 수 있어요. 지금은 입력 화면의 <b>알림 문구 붙여넣어 채우기</b>를 쓰세요.</p>`;
+    body.innerHTML = `<p class="hint" style="margin-top:0">안드로이드 휴대폰의 카드·은행 알림을 자동으로 받는 기능은 독립 사이트에서 쓸 수 있어요. 지금은 입력 화면의 <b>알림 문구 붙여넣어 채우기</b>를 쓰세요.</p>`;
     return;
   }
   if (S.role !== 'owner') { body.innerHTML = `<p class="hint" style="margin-top:0">가계부 주인만 설정할 수 있어요.</p>`; return; }
   if (!S.inboxKey) {
-    body.innerHTML = `<p class="hint" style="margin-top:0">안드로이드 휴대폰에 카드 결제 알림이 오면 확인 대기함으로 자동으로 들어와요.</p>
+    body.innerHTML = `<p class="hint" style="margin-top:0">안드로이드 휴대폰에 카드 결제나 은행 입출금 알림이 오면 확인 대기함으로 자동으로 들어와요.</p>
       <button class="s-row" style="margin-top:10px" data-action="autoon"><span>자동 입력 켜기</span><span class="chev">›</span></button>`;
     return;
   }
@@ -2870,7 +3035,7 @@ function renderAuto(){
       <button class="s-row" data-action="autorekey"><span${S.rekeyArmed ? ' style="color:var(--exp)"' : ''}>${S.rekeyArmed ? '한 번 더 누르면 키를 바꿔요' : '연결 키 바꾸기'}</span><span class="chev">›</span></button>
       <p class="auto-stat">${last ? `대기 중인 알림 ${S.inbox.length}건 · 마지막 ${fmtDate(last)}` : '아직 받은 알림이 없어요'}</p>
     </div>
-    <p class="hint">코드를 복사해 안내서 '카드 알림 자동 입력'대로 붙여 넣으세요. 키를 바꾸면 예전 코드는 더 이상 작동하지 않아요.</p>`;
+    <p class="hint">코드를 복사해 안내서 '카드·은행 알림 자동 입력'대로 붙여 넣으세요. 키를 바꾸면 예전 코드는 더 이상 작동하지 않아요.</p>`;
 }
 async function autoOn(){
   try { const k = newInboxKey(); await db.doc('private/inbox').set({ k }); S.inboxKey = k; renderAuto(); toast('자동 입력을 켰어요. 코드를 복사해 주세요'); }
