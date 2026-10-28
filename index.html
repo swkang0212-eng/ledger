@@ -139,6 +139,26 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
   margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));}
 .top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px 12px}
 .brand{display:flex;flex-direction:column;min-width:0;gap:1px}
+.bookbtn{display:flex;align-items:center;gap:5px;min-width:0;max-width:100%;padding:0;color:inherit;text-align:left;cursor:default}
+.bookbtn.on{cursor:pointer}
+.bookbtn .bk-sw{width:15px;height:15px;flex:none;color:var(--muted);display:none}
+.bookbtn.on .bk-sw{display:block}
+.bk-lock{display:inline-flex;flex:none;width:22px;height:22px;border-radius:7px;align-items:center;justify-content:center;background:#B8955A;color:#FFF8E8}
+.bk-lock .i{width:13px;height:13px;stroke-width:2.2}
+body.personal{--vault:#5A4626;--vault-2:#1E1710;--vault-line:rgba(244,230,200,.06)}
+body.personal .sync{color:#A07B3C}
+body.personal .bnav button[aria-selected="true"], body.personal .seg button[aria-selected="true"]{color:#8E6A2E}
+.bk-list{display:flex;flex-direction:column;gap:10px}
+.bookopt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:20px;background:var(--surface-2);border:1.5px solid transparent;color:var(--ink)}
+.bookopt[aria-pressed="true"]{border-color:var(--ink);background:var(--surface)}
+.bookopt .bo-ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff}
+.bookopt.home .bo-ic{background:linear-gradient(155deg,var(--c1),#145B42)}
+.bookopt.me .bo-ic{background:linear-gradient(155deg,#B8955A,#5A4626)}
+.bookopt .bo-ic .i{width:22px;height:22px}
+.bookopt .bo-t b{display:block;font-weight:400;font-size:16px}
+.bookopt .bo-t small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.bookopt .bo-now{font-size:11.5px;color:var(--muted)}
+.banner.mv{background:color-mix(in srgb,#B8955A 16%,var(--surface))}
 .brand b{font-family:var(--f-display);font-weight:400;font-size:21px;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sync{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .sync i{width:6px;height:6px;border-radius:50%;background:var(--muted);display:inline-block}
@@ -564,6 +584,54 @@ body.searching .month{display:none}
 @media (max-width:520px){ .ml-y.cur{display:none} .brand b{font-size:19px} .top-right{gap:6px} }
 
 /* assets tab */
+body.calcview .month, body.calcview .side, body.calcview .fab{display:none}
+body.calcview .app{display:flex;flex-direction:column;align-items:stretch}
+body.calcview .wrap{max-width:980px}
+.calc-tabs{margin-bottom:0}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+body.calcview #banner, body.calcview #mvBanner{display:none!important}
+@media (min-width:860px){ .calc-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start} }
+.calc-card{padding:20px}
+.calc-card .sec-title{margin:0 0 12px}
+.copt{flex-wrap:wrap;width:fit-content;max-width:100%;margin-bottom:10px;border-radius:16px}
+.copt button{white-space:nowrap}
+.cfields{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.cf{display:flex;flex-direction:column;gap:6px}
+.cf-l{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.cf-h{font-style:normal;color:var(--brass);font-size:12.5px}
+.cf-in{display:flex;align-items:baseline;gap:8px;background:var(--surface-2);border-radius:14px;padding:10px 14px}
+.cf-in input{flex:1;min-width:0;border:0;background:transparent;font-family:var(--f-num);font-size:20px;color:var(--ink);text-align:right;outline:none}
+.cf-in em{font-style:normal;color:var(--muted);font-size:14px;min-width:26px}
+.cf-in:focus-within{box-shadow:inset 0 0 0 1.5px var(--brass)}
+.cr-main{display:flex;flex-direction:column;gap:2px;padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--hair)}
+.cr-main span{font-size:13px;color:var(--muted)}
+.cr-main b{font-family:var(--f-num);font-weight:400;font-size:clamp(28px,8vw,38px);letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.cr-main b small{font-size:.45em;margin-left:3px;color:var(--muted)}
+.cr-main b.pos{color:var(--inc)} .cr-main b.neg{color:var(--exp)}
+.cr-main em{font-style:normal;font-size:12.5px;color:var(--brass)}
+.cr-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:14px;color:var(--muted)}
+.cr-row b{font-family:var(--f-num);font-weight:600;color:var(--ink);text-align:right}
+.cr-row.strong span{color:var(--ink)} .cr-row.strong b{color:var(--brass)}
+.cbar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--brass) 55%,var(--surface-2));overflow:hidden;margin-top:10px}
+.cbar i{display:block;height:100%;background:var(--c1);border-radius:99px 0 0 99px}
+.cbar-l{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.cbar-l i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.cbar-l .k1{background:var(--c1)} .cbar-l .k2{background:color-mix(in srgb,var(--brass) 55%,var(--surface-2))}
+.ctbl-wrap{margin-top:14px;overflow-x:auto;border-radius:12px;border:1px solid var(--hair)}
+.ctbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.ctbl th{font-weight:400;color:var(--muted);background:var(--surface-2);padding:8px 10px;text-align:right;white-space:nowrap}
+.ctbl td{padding:7px 10px;text-align:right;border-top:1px solid var(--hair);white-space:nowrap;font-family:var(--f-num)}
+.ctbl th:first-child, .ctbl td:first-child{text-align:left}
+.bc{max-width:420px;margin:0 auto;width:100%}
+.bc-screen{background:var(--surface-2);border-radius:18px;padding:14px 18px;text-align:right;margin-bottom:12px;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end}
+.bc-expr{font-size:13px;color:var(--muted);min-height:18px;overflow-wrap:anywhere}
+.bc-disp{font-family:var(--f-num);font-size:clamp(30px,9vw,40px);font-weight:300;color:var(--ink);overflow-wrap:anywhere;line-height:1.15}
+.bc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bk{height:58px;border-radius:16px;background:var(--surface-2);font-family:var(--f-num);font-size:21px;color:var(--ink);transition:transform .08s,background .15s}
+.bk:active{transform:scale(.96)}
+.bk.op{background:color-mix(in srgb,var(--brass) 18%,var(--surface));color:var(--brass);font-size:23px}
+.bk.eq{background:var(--ink);color:var(--surface)}
+.bk.clr{color:var(--exp)}
 body.assets .month{display:none}
 body.mineview .side{display:none}
 body.mineview .app{display:flex;flex-direction:column;align-items:stretch}
@@ -666,7 +734,7 @@ body.assets .wrap{max-width:860px}
 
 <header class="top">
   <div class="top-in">
-    <div class="brand"><b id="appname">우리집 가계부</b><span class="sync" id="sync"><i></i><span>불러오는 중</span></span></div>
+    <div class="brand"><button class="bookbtn" id="bookBtn" data-action="books" aria-label="가계부 바꾸기" disabled><span class="bk-lock" id="bkLock" hidden><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></span><b id="appname">우리집 가계부</b><svg class="i bk-sw" viewBox="0 0 24 24"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"/></svg></button><span class="sync" id="sync"><i></i><span>불러오는 중</span></span></div>
     <div class="top-right">
     <div class="month" role="group" aria-label="월 선택">
       <button id="prev" data-action="prev" aria-label="이전 달"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -674,6 +742,7 @@ body.assets .wrap{max-width:860px}
       <button id="next" data-action="next" aria-label="다음 달"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
     <button class="wide-btn" id="wideBtn" data-action="wide" aria-pressed="false" aria-label="넓게 보기" title="넓게 보기"><svg class="i" viewBox="0 0 24 24"><path d="M3 9V4h5M21 9V4h-5M3 15v5h5M21 15v5h-5"/></svg></button>
+    <button class="hbtn" id="hdCalc" data-action="view" data-view="calc" aria-label="계산기" title="계산기"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01M8.5 19h.01M12 19h3.5"/></svg></button>
     <button class="hbtn" id="hdSearch" data-action="searchopen" aria-label="전체 내역 검색" title="전체 내역 검색"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
     <button class="gear" data-action="settings" aria-label="설정"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
     </div>
@@ -690,6 +759,7 @@ body.assets .wrap{max-width:860px}
     <main class="main">
       <div class="banner inbox" id="inBanner" hidden><span id="inText">새 알림이 확인을 기다려요</span><button data-action="inbox">확인하기</button></div>
       <div class="banner" id="bkBanner" hidden><span id="bkText">백업한 지 오래됐어요. 백업 파일을 저장해 두세요.</span><span style="display:flex;gap:4px"><button data-action="exportJson">지금 백업</button><button data-action="bksnooze" style="color:var(--muted)">나중에</button></span></div>
+      <div class="banner mv" id="mvBanner" hidden><span id="mvText"></span><button data-action="migratemine">나의 가계부로 옮기기</button></div>
       <div class="banner" id="banner" hidden><span>예시 내역이 들어 있어요. 실제 내역을 쓰기 전에 지워 주세요.</span><button id="clearSamples" data-action="clearSamples">예시 지우기</button></div>
       <div class="seg" role="tablist" aria-label="보기">
         <button role="tab" data-action="view" data-view="list">내역</button>
@@ -697,6 +767,7 @@ body.assets .wrap{max-width:860px}
         <button role="tab" data-action="view" data-view="stats">통계</button>
         <button role="tab" data-action="view" data-view="assets">자산</button>
         <button role="tab" class="nav-mine" data-action="view" data-view="mine" hidden>나만 관리</button>
+        <button role="tab" data-action="view" data-view="calc">계산기</button>
       </div>
       <label class="search" id="searchBar" for="q" hidden>
         <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -835,7 +906,7 @@ body.assets .wrap{max-width:860px}
   </div>
 
   <div class="s-sec" id="s-mine" hidden>
-    <h3>나만 관리</h3>
+    <h3 id="mine-h">나의 가계부</h3>
     <div id="mine-body"></div>
   </div>
 
@@ -877,6 +948,13 @@ body.assets .wrap{max-width:860px}
     <h3>예시 내역</h3>
     <button class="s-danger" id="s-clear" data-action="clearSamples2">예시 내역 모두 지우기</button>
   </div>
+</section>
+
+<section class="sheet" id="bkSheet" role="dialog" aria-modal="true" aria-labelledby="bkTitle" hidden>
+  <div class="grip"></div>
+  <div class="sh-head"><h2 id="bkTitle">가계부 고르기</h2><button class="icon-btn" data-action="close" aria-label="닫기"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="bk-list" class="bk-list"></div>
+  <p class="hint">두 가계부의 내역·분류·카드·예산·반복·자산은 완전히 따로 저장돼요. 나의 가계부는 함께 쓰기에 초대한 사람도 절대 볼 수 없어요. 카드·은행 알림 대기함만 함께 쓰고, 대기함에서 <b>기록</b>을 누르면 지금 열린 가계부에 들어가요.</p>
 </section>
 
 <section class="sheet" id="iSheet" role="dialog" aria-modal="true" aria-labelledby="iTitle" hidden>
@@ -971,7 +1049,7 @@ const S = {
   view: 'list', selDay: TODAY, statType: 'expense',
   mgrType: 'expense', newColor: 1, returnToTx: false,
   rules: [], wide: false, wideFilter: null,
-  cards: [], assets: [], asnap: [], _txShared: [], _txMine: [], _asShared: [], _asMine: [], _snShared: [], _snMine: [], mineRules: '', listType: 'all', mineTxs: [], mineAssets: [], mineMerge: false, mineType: 'all', minePin: null, minePinLoaded: false, mineUnlocked: false, pinTries: 0, pinWait: 0, pinEdit: null, assetDemo: false, assetGroup: 'kind', snapLimit: 6, q: '', searchOpen: false, qType: 'all', qRange: 'all', qLimit: 100, statPeriod: 'month', statYear: now.getFullYear(),
+  cards: [], assets: [], asnap: [], _txShared: [], _txMine: [], _asShared: [], _asMine: [], _snShared: [], _snMine: [], mineRules: '', listType: 'all', mineTxs: [], mineAssets: [], mineMerge: false, mineType: 'all', minePin: null, minePinLoaded: false, mineUnlocked: false, pinTries: 0, pinWait: 0, pinEdit: null, book: 'home', calc: 'basic', loanAll: false, persRules: '', leftMine: { tx: 0, assets: 0 }, migrating: false, assetDemo: false, assetGroup: 'kind', snapLimit: 6, q: '', searchOpen: false, qType: 'all', qRange: 'all', qLimit: 100, statPeriod: 'month', statYear: now.getFullYear(),
   role: null, members: { viewers: [], editors: [] }, lastBackup: 0,
   inbox: [], inboxKey: '', rekeyArmed: false
 };
@@ -986,7 +1064,7 @@ const wideMQ = window.matchMedia('(min-width: 1100px)');
 const isWide = () => S.wide && wideMQ.matches;
 const CUR_KEY = `${now.getFullYear()}-${pad(now.getMonth()+1)}`;
 function addMonth(key, n){ let [y,m] = key.split('-').map(Number); m += n; while (m > 12) { m -= 12; y++; } while (m < 1) { m += 12; y--; } return `${y}-${pad(m)}`; }
-let db = null;
+let db = null, homeDb = null;   // homeDb: my own household (relay inbox, password) — used while the personal ledger is open
 let txReady = false, recReady = false;
 const F = { mode:'tx', id:null, ruleId:null, type:'expense', amount:0, cat:'food', method:'카드', card:'', date:TODAY, day:1, memo:'', sample:false, createdAt:0, recurringId:null, rule:null, inboxId:null };
 function lastCard(){ let k = ''; try { k = localStorage.getItem(LAST_CARD_KEY) || ''; } catch(e) {} return activeCards().some(c => c.k === k) ? k : ''; }
@@ -1188,8 +1266,33 @@ function bootFirebase(cfg){
 let FS = null;
 const LEDGER_KEY = 'sterling-shared-ledger';
 function pendingShare(){ try { return !!localStorage.getItem(LEDGER_KEY); } catch(e) { return false; } }
+const BOOK_KEY = 'ledger-book';
+let openSeq = 0, personalUnlockedUid = null;
+function wrapRoot(root){
+  // Writes land in the local cache at once and sync when online; don't make the UI wait for the server.
+  const soft = pr => { pr.catch(() => {}); return Promise.race([pr, new Promise(r => setTimeout(r, 1500))]); };
+  const wrapDoc = ref => ({ id: ref.id, set: d => soft(ref.set(d)), delete: () => soft(ref.delete()), onSnapshot: (n, e) => ref.onSnapshot(n, e) });
+  return {
+    collection: p => {
+      const c = root.collection(p);
+      return { doc: id => wrapDoc(id ? c.doc(id) : c.doc()), onSnapshot: (n, e) => c.onSnapshot({ includeMetadataChanges: true }, n, e) };
+    },
+    doc: p => { const [c, id] = p.split('/'); return wrapDoc(root.collection(c).doc(id)); }
+  };
+}
+// The personal ledger lives under personal/{uid}; only the new rules let the owner read it.
+async function checkPersonalRules(fs, uid){
+  const key = 'ledger-personal-ok-' + uid;
+  let res;
+  try { await fs.collection('personal').doc(uid).collection('settings').doc('main').get({ source: 'server' }); res = 'ok'; }
+  catch(e) { res = e && e.code === 'permission-denied' ? 'old' : 'unknown'; }
+  if (res === 'unknown') { try { if (localStorage.getItem(key) === '1') res = 'ok'; } catch(e) {} }
+  try { if (res === 'ok') localStorage.setItem(key, '1'); else if (res === 'old') localStorage.removeItem(key); } catch(e) {}
+  return res;
+}
 async function openLedger(u){
   const fs = FS;
+  const seq = ++openSeq;
   {
     unsubscribeAll();
     txReady = recReady = false;
@@ -1197,10 +1300,31 @@ async function openLedger(u){
     if (u) {
       try { localStorage.removeItem(LOCAL_OK_KEY); } catch(e) {}
       S.user = { email: u.email || '', name: u.displayName || '', uid: u.uid };
+      let book = 'home'; try { book = localStorage.getItem(BOOK_KEY) === 'me' ? 'me' : 'home'; } catch(e) {}
+      S.book = book;
+      document.body.classList.toggle('personal', book === 'me');
+      const homeRoot = fs.collection('users').doc(u.uid);
+      homeDb = wrapRoot(homeRoot);
+      S.leftMine = { tx: 0, assets: 0 };
       let ledgerId = u.uid;
-      try { ledgerId = localStorage.getItem(LEDGER_KEY) || u.uid; } catch(e) {}
+      if (book === 'me') {
+        S.ledgerId = u.uid; S.role = 'owner';
+        if (S.view === 'mine') S.view = 'list';
+        S.mode = 'cloud-wait'; render();
+        S.persRules = await checkPersonalRules(fs, u.uid);
+        if (seq !== openSeq) return;
+        if (S.persRules !== 'ok') { S.mode = 'personal-rules'; render(); return; }
+        // password gate: nothing of the personal ledger is read until it is unlocked
+        try { const d = await homeRoot.collection('private').doc('minepin').get(); const v = d.exists ? d.data() : null; S.minePin = v && v.hash && v.salt ? v : null; }
+        catch(e) { S.minePin = null; }
+        S.minePinLoaded = true;
+        if (seq !== openSeq) return;
+        if (S.minePin && personalUnlockedUid !== u.uid) { S.mode = 'pinlock'; render(); return; }
+      } else {
+        try { ledgerId = localStorage.getItem(LEDGER_KEY) || u.uid; } catch(e) {}
+      }
       S.ledgerId = ledgerId;
-      if (ledgerId === u.uid) S.role = 'owner';
+      if (book === 'me' || ledgerId === u.uid) S.role = 'owner';
       else {
         S.mode = 'cloud-wait'; render();
         const email = (u.email || '').toLowerCase();
@@ -1218,20 +1342,15 @@ async function openLedger(u){
         }
         S.role = role; S.readOnly = role === 'viewer';
       }
-      const root = fs.collection('users').doc(ledgerId);
-      // Writes land in the local cache at once and sync when online; don't make the UI wait for the server.
-      const soft = pr => { pr.catch(() => {}); return Promise.race([pr, new Promise(r => setTimeout(r, 1500))]); };
-      const wrapDoc = ref => ({ id: ref.id, set: d => soft(ref.set(d)), delete: () => soft(ref.delete()), onSnapshot: (n, e) => ref.onSnapshot(n, e) });
-      db = {
-        collection: p => {
-          const c = root.collection(p);
-          return { doc: id => wrapDoc(id ? c.doc(id) : c.doc()), onSnapshot: (n, e) => c.onSnapshot({ includeMetadataChanges: true }, n, e) };
-        },
-        doc: p => { const [c, id] = p.split('/'); return wrapDoc(root.collection(c).doc(id)); }
-      };
+      if (seq !== openSeq) return;
+      const root = book === 'me' ? fs.collection('personal').doc(u.uid) : fs.collection('users').doc(ledgerId);
+      db = wrapRoot(root);
+      if (book === 'me') await initPersonal(root, homeRoot);
+      if (seq !== openSeq) return;
       S.txs = []; S.rules = []; S.cards = []; CATS = clone(DEFAULT_CATS); rebuildCats(); S.budget = 1500000; S.appName = ''; S.lastBackup = 0; S.inbox = []; S.inboxKey = ''; S.assets = []; S.asnap = [];
       S._txShared = []; S._txMine = []; S._asShared = []; S._asMine = []; S._snShared = []; S._snMine = []; S.mineRules = ''; S.listType = 'all';
-      S.mineTxs = []; S.mineAssets = []; S.minePin = null; S.minePinLoaded = false; S.mineUnlocked = false; S.pinEdit = null;
+      S.mineTxs = []; S.mineAssets = []; S.mineUnlocked = false; S.pinEdit = null;
+      if (book !== 'me') { S.minePin = null; S.minePinLoaded = false; }
       try { S.mineMerge = localStorage.getItem('ledger-mine-merge-' + ledgerId) === '1'; } catch(e) { S.mineMerge = false; }
       if (S.view === 'mine' && S.role !== 'owner') S.view = 'list';
       S.mode = 'cloud-wait'; render();
@@ -1243,7 +1362,16 @@ async function openLedger(u){
         if (S.role !== 'owner') S.errAction = 'myledger';
         render();
       });
-      if (S.role === 'owner') {
+      if (book === 'me') {
+        // the password can be changed from here; keep it live
+        unsubs.push(homeRoot.collection('private').doc('minepin').onSnapshot(d => {
+          const v = d.exists ? d.data() : null; S.minePin = v && v.hash && v.salt ? v : null; S.minePinLoaded = true; renderMine();
+        }, () => {}));
+        countLeftMine(homeRoot);
+      } else {
+        checkPersonalRules(fs, u.uid).then(r => { if (seq === openSeq) { S.persRules = r; renderMine(); render(); } });
+      }
+      if (S.role === 'owner' && book !== 'me') {
         checkMineRules(root, ledgerId);
         unsubs.push(root.collection('settings').doc('members').onSnapshot(s => {
           const d = s.exists ? s.data() : {};
@@ -1252,7 +1380,8 @@ async function openLedger(u){
         }, () => {}));
       }
     } else {
-      db = null; S.user = null; S.ledgerId = null;
+      db = null; homeDb = null; S.user = null; S.ledgerId = null; S.book = 'home'; personalUnlockedUid = null;
+      document.body.classList.remove('personal');
       let ok = false; try { ok = localStorage.getItem(LOCAL_OK_KEY) === '1'; } catch(e) {}
       if (ok) { loadLocal(); } else { S.mode = 'signin'; }
       render();
@@ -1309,13 +1438,13 @@ function subscribe(onTxError){
     runRecurring();
   }, onTxError));
   if (S.platform === 'firebase' && !S.readOnly) {
-    unsubs.push(db.collection('inbox').onSnapshot(snap => {
+    unsubs.push(inboxDb().collection('inbox').onSnapshot(snap => {
       S.inbox = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       render();
       if (openSheetEl && openSheetEl.id === 'iSheet') renderInbox();
       if (openSheetEl && openSheetEl.id === 'sSheet') renderAuto();
     }, () => {}));
-    if (S.role === 'owner') unsubs.push(db.doc('private/inbox').onSnapshot(s => {
+    if (S.role === 'owner' && S.book !== 'me') unsubs.push(db.doc('private/inbox').onSnapshot(s => {
       S.inboxKey = s.exists ? (s.data().k || '') : '';
       if (openSheetEl && openSheetEl.id === 'sSheet') renderAuto();
     }, () => {}));
@@ -1358,7 +1487,7 @@ function subscribe(onTxError){
 /* ---------- 나만 보기: entries and assets only the owner can read ---------- */
 const LOCK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>';
 const MINE_TAG = `<em class="tag mine" title="나만 관리">${LOCK}나만</em>`;
-const FIRESTORE_RULES = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    function signedIn() { return request.auth != null; }\n    function isOwner(userId) { return signedIn() && request.auth.uid == userId; }\n    function myEmail() { return request.auth.token.email.lower(); }\n    function membersPath(userId) {\n      return /databases/$(database)/documents/users/$(userId)/settings/members;\n    }\n    function keyPath(userId) {\n      return /databases/$(database)/documents/users/$(userId)/private/inbox;\n    }\n    // 가계부 주인이 '함께 쓰기'에 등록한 이메일인지 확인해요.\n    function invited(userId, role) {\n      return signedIn()\n        && request.auth.token.email_verified == true\n        && exists(membersPath(userId))\n        && myEmail() in get(membersPath(userId)).data.get(role, []);\n    }\n    function canRead(userId)  { return isOwner(userId) || invited(userId, 'viewers') || invited(userId, 'editors'); }\n    function canWrite(userId) { return isOwner(userId) || invited(userId, 'editors'); }\n    // 휴대폰에서 보낸 카드 알림: 연결 키가 맞고 모양이 정해진 대로일 때만 받아요.\n    function keyedAlert(userId) {\n      return request.resource.data.keys().hasOnly(['k', 'app', 'title', 'text', 'at'])\n        && request.resource.data.k is string\n        && request.resource.data.app is string && request.resource.data.app.size() <= 100\n        && request.resource.data.title is string && request.resource.data.title.size() <= 300\n        && request.resource.data.text is string && request.resource.data.text.size() <= 1000\n        && request.resource.data.at is int\n        && exists(keyPath(userId))\n        && request.resource.data.k == get(keyPath(userId)).data.k;\n    }\n\n    // 따로 다루는 칸: 연결 키, 알림 대기함, '나만 관리' 내역·자산, 규칙 확인용 칸\n    function special(col) {\n      return col in ['private', 'inbox', 'mtx', 'massets', 'masnap', 'rulecheck'];\n    }\n\n    // 내역, 반복 내역, 자산, 설정: 주인과 초대받은 사람이 읽고, 주인과 '함께 쓰기' 사람만 고쳐요.\n    match /users/{userId}/{col}/{docId} {\n      allow read: if canRead(userId) && !special(col);\n      allow write: if canWrite(userId) && !special(col)\n        && !(col == 'settings' && docId == 'members');\n    }\n\n    // '나만 관리' 내역(mtx)·자산(massets)·자산 금액(masnap): 가계부 주인만 읽고 쓸 수 있어요.\n    // 함께 쓰는 사람에게는 보기 권한이든 수정 권한이든 보이지 않아요.\n    match /users/{userId}/mtx/{docId} {\n      allow read, write: if isOwner(userId);\n    }\n    match /users/{userId}/massets/{docId} {\n      allow read, write: if isOwner(userId);\n    }\n    match /users/{userId}/masnap/{docId} {\n      allow read, write: if isOwner(userId);\n    }\n    // rulecheck: 아무도 열 수 없는 칸이에요. 가계부가 이 규칙이 적용됐는지 확인할 때 써요.\n\n    // 초대 명단은 주인만 고칠 수 있어요.\n    match /users/{userId}/settings/members {\n      allow read: if canRead(userId);\n      allow write: if isOwner(userId);\n    }\n\n    // 자동 입력 연결 키는 주인만 볼 수 있어요.\n    match /users/{userId}/private/{docId} {\n      allow read, write: if isOwner(userId);\n    }\n\n    // 카드 알림 확인 대기함\n    match /users/{userId}/inbox/{itemId} {\n      allow read, update, delete: if canWrite(userId);\n      allow create: if canWrite(userId) || keyedAlert(userId);\n    }\n  }\n}\n";
+const FIRESTORE_RULES = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    function signedIn() { return request.auth != null; }\n    function isOwner(userId) { return signedIn() && request.auth.uid == userId; }\n    function myEmail() { return request.auth.token.email.lower(); }\n    function membersPath(userId) {\n      return /databases/$(database)/documents/users/$(userId)/settings/members;\n    }\n    function keyPath(userId) {\n      return /databases/$(database)/documents/users/$(userId)/private/inbox;\n    }\n    // 가계부 주인이 '함께 쓰기'에 등록한 이메일인지 확인해요.\n    function invited(userId, role) {\n      return signedIn()\n        && request.auth.token.email_verified == true\n        && exists(membersPath(userId))\n        && myEmail() in get(membersPath(userId)).data.get(role, []);\n    }\n    function canRead(userId)  { return isOwner(userId) || invited(userId, 'viewers') || invited(userId, 'editors'); }\n    function canWrite(userId) { return isOwner(userId) || invited(userId, 'editors'); }\n    // 휴대폰에서 보낸 카드 알림: 연결 키가 맞고 모양이 정해진 대로일 때만 받아요.\n    function keyedAlert(userId) {\n      return request.resource.data.keys().hasOnly(['k', 'app', 'title', 'text', 'at'])\n        && request.resource.data.k is string\n        && request.resource.data.app is string && request.resource.data.app.size() <= 100\n        && request.resource.data.title is string && request.resource.data.title.size() <= 300\n        && request.resource.data.text is string && request.resource.data.text.size() <= 1000\n        && request.resource.data.at is int\n        && exists(keyPath(userId))\n        && request.resource.data.k == get(keyPath(userId)).data.k;\n    }\n\n    // 따로 다루는 칸: 연결 키, 알림 대기함, '나만 관리' 내역·자산, 규칙 확인용 칸\n    function special(col) {\n      return col in ['private', 'inbox', 'mtx', 'massets', 'masnap', 'rulecheck'];\n    }\n\n    // 내역, 반복 내역, 자산, 설정: 주인과 초대받은 사람이 읽고, 주인과 '함께 쓰기' 사람만 고쳐요.\n    match /users/{userId}/{col}/{docId} {\n      allow read: if canRead(userId) && !special(col);\n      allow write: if canWrite(userId) && !special(col)\n        && !(col == 'settings' && docId == 'members');\n    }\n\n    // '나만 관리' 내역(mtx)·자산(massets)·자산 금액(masnap): 가계부 주인만 읽고 쓸 수 있어요.\n    // 함께 쓰는 사람에게는 보기 권한이든 수정 권한이든 보이지 않아요.\n    match /users/{userId}/mtx/{docId} {\n      allow read, write: if isOwner(userId);\n    }\n    match /users/{userId}/massets/{docId} {\n      allow read, write: if isOwner(userId);\n    }\n    match /users/{userId}/masnap/{docId} {\n      allow read, write: if isOwner(userId);\n    }\n    // rulecheck: 아무도 열 수 없는 칸이에요. 가계부가 이 규칙이 적용됐는지 확인할 때 써요.\n\n    // 초대 명단은 주인만 고칠 수 있어요.\n    match /users/{userId}/settings/members {\n      allow read: if canRead(userId);\n      allow write: if isOwner(userId);\n    }\n\n    // 자동 입력 연결 키는 주인만 볼 수 있어요.\n    match /users/{userId}/private/{docId} {\n      allow read, write: if isOwner(userId);\n    }\n\n    // 나의 가계부(개인용): 그 계정 주인만 읽고 쓸 수 있어요. 누구와도 공유되지 않아요.\n    match /personal/{userId}/{col}/{docId} {\n      allow read, write: if isOwner(userId);\n    }\n\n    // 카드 알림 확인 대기함\n    match /users/{userId}/inbox/{itemId} {\n      allow read, update, delete: if canWrite(userId);\n      allow create: if canWrite(userId) || keyedAlert(userId);\n    }\n  }\n}\n";
 const canMine = () => S.platform === 'firebase' && S.mode === 'cloud' && S.role === 'owner' && S.mineRules === 'ok';
 const mineOpen = () => S.minePinLoaded && (!S.minePin || S.mineUnlocked);
 const mineShown = () => canMine() && S.mineMerge && mineOpen();   // 나만 관리 also counted in the household views
@@ -1414,11 +1543,12 @@ async function checkMineRules(root, ledgerId){
 }
 function renderMine(){
   const sec = $('#s-mine'), body = $('#mine-body'); if (!sec || !body) return;
-  sec.hidden = !(S.platform === 'firebase' && S.role === 'owner' && S.mode === 'cloud');
+  sec.hidden = !(bookOK() && S.mode === 'cloud');
   if (sec.hidden) return;
-  if (S.mineRules === 'ok') {
-    if (S.pinEdit && body.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;   // don't wipe what is being typed
-    const pe = S.pinEdit;
+  if (S.pinEdit && body.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;   // don't wipe what is being typed
+  const pe = S.pinEdit;
+  if (S.book === 'me') {
+    $('#mine-h').textContent = '나의 가계부 (개인용)';
     const pinForm = pe ? `<div class="pin-form">
         ${pe !== 'set' ? `<input class="inp" id="pin-cur" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="지금 비밀번호" aria-label="지금 비밀번호">` : ''}
         ${pe !== 'off' ? `<input class="inp" id="pin-new" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="새 비밀번호 (숫자 4~8자리)" aria-label="새 비밀번호">
@@ -1426,37 +1556,141 @@ function renderMine(){
         <p class="err" id="pin-serr" hidden></p>
         <div class="paste-acts"><button class="btn-sm" data-action="pincancel">취소</button><button class="btn-sm primary-sm" data-action="pinsave">${pe === 'off' ? '비밀번호 끄기' : '저장'}</button></div>
       </div>` : '';
-    body.innerHTML = `<p class="hint" style="margin-top:0"><b>나만 관리</b> 탭에서 나만 아는 수입·지출과 자산을 따로 관리해요. 함께 쓰는 사람에게는 탭도, 내역도, 금액도 보이지 않아요.</p>
-      <p class="auto-stat">나만 관리 내역 ${S._txMine.length}건 · 자산 ${S._asMine.length}개</p>
-      <label class="toggle-row" for="s-minemerge" style="margin-top:8px"><span class="tl"><b>가계부 화면에도 함께 보기</b><span>켜면 내 화면의 내역·통계·자산 합계에 나만 관리 금액도 더해 보여요</span></span>
-        <input type="checkbox" class="switch" id="s-minemerge" ${S.mineMerge ? 'checked' : ''}></label>
+    const left = S.leftMine.tx + S.leftMine.assets;
+    body.innerHTML = `<p class="hint" style="margin-top:0">지금 열려 있는 건 <b>나만 보는 개인 가계부</b>예요. 가정용 가계부와 내역·분류·카드·예산·자산이 완전히 따로 저장되고, 함께 쓰기에 초대한 사람도 볼 수 없어요.</p>
       ${S.minePin
-        ? `<button class="s-row" data-action="pinchange"><span>${LOCK} 비밀번호 바꾸기</span><span class="chev">›</span></button><button class="s-row" data-action="pinoff"><span>비밀번호 끄기</span><span class="chev">›</span></button>`
+        ? `<button class="s-row" data-action="pinchange"><span>${LOCK} 비밀번호 바꾸기</span><span class="chev">›</span></button><button class="s-row" data-action="pinoff"><span>비밀번호 끄기</span><span class="chev">›</span></button><button class="s-row" data-action="pinlockp"><span>지금 잠그기</span><span class="chev">›</span></button>`
         : `<button class="s-row" data-action="pinset"><span>${LOCK} 비밀번호 걸기</span><span class="chev">›</span></button>`}
       ${pinForm}
-      <p class="hint">비밀번호를 걸면 나만 관리 탭을 열 때마다 물어봐요. 앱을 1분 넘게 벗어나면 다시 잠겨요. 잊어버리면 잠금 화면의 <b>비밀번호를 잊었어요</b>에서 Google 계정을 확인하고 지울 수 있어요.</p>`;
+      ${left ? `<button class="s-row" data-action="migratemine" ${S.migrating ? 'disabled' : ''}><span>${S.migrating ? '옮기는 중이에요…' : `가정용 '나만 관리' 옮겨 오기 (내역 ${S.leftMine.tx}건 · 자산 ${S.leftMine.assets}개)`}</span><span class="chev">›</span></button>` : ''}
+      <button class="s-row" data-action="book" data-b="home"><span>${esc(bookName('home'))}로 돌아가기</span><span class="chev">›</span></button>
+      <p class="hint">비밀번호를 걸면 나의 가계부를 열 때마다 물어봐요. 앱을 1분 넘게 벗어나거나 다시 열면 잠겨요. 잊어버리면 잠금 화면의 <b>비밀번호를 잊었어요</b>에서 Google 계정을 확인하고 지울 수 있어요.</p>`;
     if (pe) setTimeout(() => { const f = $(pe === 'set' ? '#pin-new' : '#pin-cur'); if (f) f.focus(); }, 30);
-  } else if (S.mineRules === 'old') {
-    body.innerHTML = `<p class="mine-warn">나만 관리를 쓰려면 Firebase 보안 규칙을 한 번 바꿔야 해요. 지금 규칙으로는 공유받은 사람도 읽을 수 있어서 잠가 두었어요.</p>
+    return;
+  }
+  $('#mine-h').textContent = '나의 가계부 (개인용)';
+  if (S.persRules === 'old') {
+    body.innerHTML = `<p class="mine-warn">나만 보는 개인 가계부를 쓰려면 Firebase 보안 규칙을 한 번 바꿔야 해요.</p>
       <button class="s-row" data-action="minecopy"><span>새 보안 규칙 복사</span><span class="chev">›</span></button>
       <textarea class="inp" id="mine-rules" rows="4" readonly hidden aria-label="새 보안 규칙"></textarea>
       <p class="hint">Firebase 콘솔 → Firestore → <b>규칙</b> 탭에서 내용을 모두 지우고 붙여 넣은 뒤 <b>게시</b>를 누르세요. 1분쯤 뒤 아래를 누르면 켜져요.</p>
-      <button class="s-row" data-action="minecheck"><span>규칙 다시 확인</span><span class="chev">›</span></button>`;
-  } else {
-    body.innerHTML = `<p class="hint" style="margin-top:0">${S.mineRules === 'unknown' ? '인터넷에 연결되면 보안 규칙을 확인해서 켤게요.' : '보안 규칙을 확인하고 있어요…'}</p>`
-      + (S.mineRules === 'unknown' ? `<button class="s-row" data-action="minecheck"><span>다시 확인</span><span class="chev">›</span></button>` : '');
+      <button class="s-row" data-action="persrecheck"><span>규칙 다시 확인</span><span class="chev">›</span></button>`;
+    return;
   }
+  const left = S._txMine.length + S._asMine.length;
+  body.innerHTML = `<p class="hint" style="margin-top:0">이 가계부와 완전히 따로, <b>나만 보는 개인 가계부</b>를 쓸 수 있어요. 맨 위 가계부 이름을 눌러도 바꿀 수 있어요.</p>
+    <button class="s-row" data-action="book" data-b="me"><span>${LOCK} ${esc(bookName('me'))} 열기</span><span class="chev">›</span></button>
+    ${left ? `<p class="hint">이 가계부의 '나만 관리'에 내역 ${S._txMine.length}건 · 자산 ${S._asMine.length}개가 남아 있어요. 나의 가계부를 열면 옮길 수 있어요.</p>` : ''}`;
 }
 async function copyMineRules(){
   try { await navigator.clipboard.writeText(FIRESTORE_RULES); toast('새 보안 규칙을 복사했어요'); }
   catch(e) { const ta = $('#mine-rules'); ta.hidden = false; ta.value = FIRESTORE_RULES; ta.focus(); ta.select(); toast('규칙을 선택했어요. 길게 눌러 복사해 주세요'); }
 }
-$('#f-repeat').addEventListener('change', e => { if (F.mode === 'tx' && (canMine() || F.mine)) $('#f-mine-wrap').hidden = e.target.checked; });
+$('#f-repeat').addEventListener('change', e => { if (F.mode === 'tx' && F.mine && S.book !== 'me') $('#f-mine-wrap').hidden = e.target.checked; });
 
 
 function backupTx(){ return S.platform === 'firebase' && S.mode === 'cloud' ? S._txShared.concat(canMine() && mineOpen() ? S.mineTxs : []) : S.txs; }
 function backupAssets(){ return S.platform === 'firebase' && S.mode === 'cloud' ? S._asShared.concat(canMine() && mineOpen() ? S.mineAssets : []) : S.assets; }
 function backupSnaps(){ return S.platform === 'firebase' && S.mode === 'cloud' && !(canMine() && mineOpen()) ? S._snShared : S.asnap; }
+
+
+/* ---------- 나의 가계부 (personal ledger) ---------- */
+const inboxDb = () => (S.book === 'me' && homeDb) ? homeDb : db;
+const bookOK = () => S.platform === 'firebase' && !!S.user;
+const bookName = b => { let n = ''; try { n = localStorage.getItem('ledger-name-' + b) || ''; } catch(e) {} return n || (b === 'me' ? '나의 가계부' : DEFAULT_NAME); };
+// first visit: start with the household's categories and cards so both ledgers read the same way
+async function initPersonal(root, homeRoot){
+  try {
+    const main = await root.collection('settings').doc('main').get();
+    if (main.exists) return;
+    const [cats, cards] = await Promise.all([homeRoot.collection('settings').doc('categories').get(), homeRoot.collection('settings').doc('cards').get()]);
+    if (cats.exists && validCats(cats.data())) await root.collection('settings').doc('categories').set(cats.data());
+    if (cards.exists) await root.collection('settings').doc('cards').set(cards.data());
+    await root.collection('settings').doc('main').set({ appName: '', budget: 1000000, lastBackup: 0, createdAt: Date.now() });
+  } catch(e) {}
+}
+function switchBook(b){
+  if (!bookOK() || (b !== 'home' && b !== 'me')) return;
+  try { localStorage.setItem(BOOK_KEY, b); } catch(e) {}
+  if (b === 'home') personalUnlockedUid = null;   // leaving the personal ledger locks it again
+  closeSheet();
+  if (S.view === 'mine') S.view = 'list';
+  S.searchOpen = false; S.q = ''; const q = $('#q'); if (q) q.value = '';
+  S.listType = 'all';
+  openLedger(firebase.auth().currentUser);
+  window.scrollTo({ top: 0 });
+  toast(b === 'me' ? '나의 가계부로 바꿨어요 · 나만 보여요' : `${bookName('home')}로 바꿨어요`);
+}
+function openBooks(){
+  const cur = S.book;
+  const nShare = S.book === 'home' && S.role === 'owner' ? S.members.viewers.length + S.members.editors.length : null;
+  $('#bk-list').innerHTML = `
+    <button class="bookopt home" data-action="book" data-b="home" aria-pressed="${cur === 'home'}">
+      <span class="bo-ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span>
+      <span class="bo-t"><b>${esc(bookName('home'))}</b><small>가정용 · ${nShare === null ? '함께 쓰는 가계부' : nShare ? `함께 쓰는 사람 ${nShare}명` : '아직 나만 써요'}</small></span>
+      ${cur === 'home' ? '<span class="bo-now">지금 보는 중</span>' : ''}</button>
+    <button class="bookopt me" data-action="book" data-b="me" aria-pressed="${cur === 'me'}">
+      <span class="bo-ic">${LOCK}</span>
+      <span class="bo-t"><b>${esc(bookName('me'))}</b><small>개인용 · 나만 보여요${S.minePin ? ' · 비밀번호 잠금' : ''}</small></span>
+      ${cur === 'me' ? '<span class="bo-now">지금 보는 중</span>' : ''}</button>`;
+  if (openSheetEl) swapSheet($('#bkSheet')); else openSheet($('#bkSheet'));
+}
+async function countLeftMine(homeRoot){
+  try {
+    const [t, a] = await Promise.all([homeRoot.collection('mtx').get(), homeRoot.collection('massets').get()]);
+    S.leftMine = { tx: t.size, assets: a.size };
+  } catch(e) { S.leftMine = { tx: 0, assets: 0 }; }
+  render(); renderMine();
+}
+// move the old 나만 관리 entries and assets from the household into the personal ledger
+async function migrateMine(){
+  if (S.book !== 'me' || S.migrating || !S.user) return;
+  S.migrating = true; renderMine(); render();
+  const home = FS.collection('users').doc(S.user.uid), pr = FS.collection('personal').doc(S.user.uid);
+  try {
+    const [t, a, sn] = await Promise.all(['mtx', 'massets', 'masnap'].map(c => home.collection(c).get()));
+    for (const d of t.docs) await pr.collection('tx').doc(d.id).set(d.data());
+    for (const d of a.docs) await pr.collection('assets').doc(d.id).set(d.data());
+    for (const d of sn.docs) {
+      const ex = await pr.collection('asnap').doc(d.id).get();
+      const base = ex.exists ? ex.data() : {};
+      await pr.collection('asnap').doc(d.id).set({ ...base, ...d.data(), values: { ...(base.values || {}), ...(d.data().values || {}) } });
+    }
+    for (const d of [...t.docs, ...a.docs, ...sn.docs]) await d.ref.delete();
+    S.leftMine = { tx: 0, assets: 0 };
+    toast(`내역 ${t.size}건 · 자산 ${a.size}개를 나의 가계부로 옮겼어요`);
+  } catch(e) { toast('옮기는 중 문제가 생겼어요. 다시 누르면 남은 것을 이어서 옮겨요'); }
+  S.migrating = false; render(); renderMine();
+}
+function lockPersonal(){
+  if (S.book !== 'me' || !S.minePin) return;
+  personalUnlockedUid = null;
+  openLedger(firebase.auth().currentUser);
+}
+async function unlockPersonal(){
+  const inp = $('#pin-in'), err = $('#pin-err'); if (!inp) return;
+  const say = m => { err.textContent = m; err.hidden = false; };
+  if (Date.now() < S.pinWait) { say(`잠시 뒤에 다시 시도해 주세요 (${Math.ceil((S.pinWait - Date.now()) / 1000)}초)`); return; }
+  if (await checkPin(inp.value)) { S.pinTries = 0; personalUnlockedUid = S.user && S.user.uid; openLedger(firebase.auth().currentUser); return; }
+  inp.value = ''; S.pinTries++;
+  if (S.pinTries >= 5) { S.pinTries = 0; S.pinWait = Date.now() + 30000; say('5번 틀렸어요. 30초 뒤에 다시 시도해 주세요.'); }
+  else say(`비밀번호가 맞지 않아요 (${S.pinTries}/5)`);
+  inp.focus();
+}
+function personalGateHTML(){
+  if (S.mode === 'pinlock') return `<div class="card empty lockcard"><div class="emb">${LOCK}</div><h3>${esc(bookName('me'))}는 잠겨 있어요</h3><p>비밀번호를 입력하면 열려요.</p>
+    <input class="inp pin-in" id="pin-in" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="비밀번호">
+    <p class="err" id="pin-err" hidden style="margin:0"></p>
+    <div class="acts"><button class="btn primary" style="flex:none;padding:0 32px" data-action="pinunlockp">열기</button>
+    <button class="ghostlink" data-action="pinforgot">비밀번호를 잊었어요</button>
+    <button class="ghostlink" data-action="book" data-b="home">${esc(bookName('home'))}로 돌아가기</button></div></div>`;
+  return `<div class="card empty"><div class="emb">${LOCK}</div><h3>${S.persRules === 'old' ? '보안 규칙을 한 번 바꾸면 열려요' : '연결을 확인하지 못했어요'}</h3>
+    <p>${S.persRules === 'old' ? '나의 가계부는 주인만 열 수 있는 곳에 따로 저장해요. 새 보안 규칙을 복사해서 Firebase 콘솔 → Firestore → 규칙에 붙여 넣고 게시한 뒤, 1분쯤 지나 다시 확인을 눌러 주세요.' : '인터넷에 연결된 뒤 다시 확인을 눌러 주세요.'}</p>
+    <div class="acts">${S.persRules === 'old' ? '<button class="btn primary" style="flex:none;padding:0 22px" data-action="minecopy">새 보안 규칙 복사</button>' : ''}
+    <button class="btn ghost" style="flex:none;padding:0 22px" data-action="persrecheck">다시 확인</button>
+    <button class="ghostlink" data-action="book" data-b="home">${esc(bookName('home'))}로 돌아가기</button></div>
+    <textarea class="inp" id="mine-rules" rows="4" readonly hidden aria-label="새 보안 규칙"></textarea></div>`;
+}
 
 /* ---------- 나만 관리: password lock ---------- */
 const b64e = u8 => btoa(String.fromCharCode(...u8));
@@ -1477,15 +1711,15 @@ async function savePin(){
   if (mode !== 'set' && !(await checkPin(cur))) { say('지금 비밀번호가 맞지 않아요.'); return; }
   try {
     if (mode === 'off') {
-      await db.doc('private/minepin').delete();
+      await homeDb.doc('private/minepin').delete();
       S.minePin = null; S.pinEdit = null; remerge(); render(); renderMine(); toast('비밀번호를 껐어요'); return;
     }
     if (!/^\d{4,8}$/.test(n1)) { say('비밀번호는 숫자 4~8자리로 정해 주세요.'); return; }
     if (n1 !== n2) { say('두 번 입력한 비밀번호가 달라요.'); return; }
     const salt = b64e(crypto.getRandomValues(new Uint8Array(16))), iter = 150000;
     const hash = await pinHash(n1, salt, iter);
-    await db.doc('private/minepin').set({ salt, hash, iter, at: Date.now() });
-    S.minePin = { salt, hash, iter }; S.mineUnlocked = true; S.pinEdit = null;
+    await homeDb.doc('private/minepin').set({ salt, hash, iter, at: Date.now() });
+    S.minePin = { salt, hash, iter }; S.mineUnlocked = true; S.pinEdit = null; if (S.book === 'me') personalUnlockedUid = S.user && S.user.uid;
     remerge(); render(); renderMine(); toast(mode === 'set' ? '비밀번호를 걸었어요' : '비밀번호를 바꿨어요');
   } catch(e) { say('저장하지 못했어요. 연결을 확인한 뒤 다시 눌러 주세요.'); }
 }
@@ -1503,15 +1737,15 @@ function lockMine(){ if (!S.minePin) return; S.mineUnlocked = false; remerge(); 
 async function forgotPin(){
   try { await firebase.auth().currentUser.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()); }
   catch(e) { toast(e && e.code === 'auth/user-mismatch' ? '가계부 주인 계정으로 확인해 주세요' : 'Google 계정 확인을 마치지 못했어요'); return; }
-  try { await db.doc('private/minepin').delete(); S.minePin = null; S.mineUnlocked = true; remerge(); render(); toast('비밀번호를 지웠어요. 설정 → 나만 관리에서 새로 걸 수 있어요'); }
+  try { await homeDb.doc('private/minepin').delete(); S.minePin = null; S.mineUnlocked = true; remerge(); toast('비밀번호를 지웠어요. 설정 → 나의 가계부에서 새로 걸 수 있어요'); if (S.mode === 'pinlock') { personalUnlockedUid = S.user && S.user.uid; openLedger(firebase.auth().currentUser); } else render(); }
   catch(e) { toast('지우지 못했어요. 다시 시도해 주세요'); }
 }
 let mineHiddenAt = 0;
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) mineHiddenAt = Date.now();
-  else if (S.minePin && S.mineUnlocked && mineHiddenAt && Date.now() - mineHiddenAt > 60000) lockMine();
+  else if (mineHiddenAt && Date.now() - mineHiddenAt > 60000 && S.minePin) { if (S.book === 'me' && personalUnlockedUid) lockPersonal(); else if (S.mineUnlocked) lockMine(); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'pin-in') { e.preventDefault(); unlockMine(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'pin-in') { e.preventDefault(); if (S.mode === 'pinlock') unlockPersonal(); else unlockMine(); } });
 document.addEventListener('change', e => {
   if (!e.target || e.target.id !== 's-minemerge') return;
   S.mineMerge = e.target.checked;
@@ -1521,7 +1755,7 @@ document.addEventListener('change', e => {
 });
 
 /* ---------- 나만 관리 tab ---------- */
-const mineTabOK = () => S.platform === 'firebase' && S.role === 'owner' && S.mode === 'cloud';
+const mineTabOK = () => S.platform === 'firebase' && S.role === 'owner' && S.mode === 'cloud' && S.book !== 'me' && (S._txMine.length > 0 || S._asMine.length > 0);
 const mineSnapsSorted = () => S._snMine.filter(x => x && DATE_RE.test(x.date)).slice().sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
 function mineTotals(snap){
   let asset = 0, debt = 0;
@@ -1560,7 +1794,7 @@ function mineView(){
         <div><span>나만 자산 순자산</span><b>${cur.net < 0 ? MINUS : ''}<i class="cur">₩</i>${won(cur.net)}</b><small>${prv ? `${prev.date.slice(0, 4)}년 말보다 ${deltaHTML(cur.net, prv.net, false)}` : latest ? fmtDay(latest.date) + ' 기준' : '아직 기록 없음'}</small></div>
       </div>
     </section>`;
-  const acts = `<div class="a-acts m-acts"><button class="btn primary" data-action="mineadd">+ 수입·지출</button><button class="btn ghost" data-action="minesnap"${items.length ? '' : ' disabled'}>자산 금액 기록</button><button class="btn ghost" data-action="mineasset">자산 추가</button></div>`;
+  const acts = `<div class="mine-warn" style="margin:0">이제 나만 보는 <b>나의 가계부</b>가 따로 생겼어요. 여기 남은 내역과 자산을 옮기면 이 탭은 사라져요.<div style="margin-top:10px"><button class="btn primary" style="width:100%" data-action="book" data-b="me">나의 가계부 열고 옮기기</button></div></div>`;
 
   // this month's entries
   const k = S.mineType, list = k === 'all' ? mt : mt.filter(t => t.type === k);
@@ -1597,13 +1831,302 @@ function mineView(){
   return `<div class="stack">${hero}${acts}<div>${txPart}</div>${assetPart}${yearPart}</div>`;
 }
 
+
+/* =====================================================================
+   계산기: 기본 · 예금 · 적금 · 대출 상환 · 목표 금액 · 투자 수익 · 수익률
+   ===================================================================== */
+const TAX = { n: 0.154, p: 0.095, z: 0 };
+const TAX_OPTS = [['n', '일반 과세 15.4%'], ['p', '세금우대 9.5%'], ['z', '비과세']];
+const CALCS = {
+  basic:   { n: '기본' },
+  deposit: { n: '예금', fields: [['p', '맡길 돈', '원', 10000000], ['r', '연 이율', '%', 3.5], ['n', '기간', '개월', 12]],
+             opts: [['type', [['simple', '단리'], ['comp', '월복리']]], ['tax', TAX_OPTS]] },
+  saving:  { n: '적금', fields: [['m', '매달 넣는 돈', '원', 500000], ['r', '연 이율', '%', 4], ['n', '기간', '개월', 12]],
+             opts: [['type', [['simple', '단리'], ['comp', '월복리']]], ['tax', TAX_OPTS]] },
+  loan:    { n: '대출 상환', fields: [['p', '빌린 돈', '원', 100000000], ['r', '연 이율', '%', 4.5], ['n', '대출 기간', '개월', 360], ['g', '거치 기간 (이자만 내는 기간)', '개월', 0]],
+             opts: [['how', [['eq', '원리금균등'], ['pr', '원금균등'], ['bullet', '만기일시']]]] },
+  goal:    { n: '목표 금액', fields: [['fv', '목표 금액', '원', 100000000], ['pv', '지금 모아 둔 돈', '원', 10000000], ['r', '예상 연 수익률', '%', 4],
+               ['n', '목표 기간', '개월', 60, s => s.mode !== 'time'], ['m', '매달 모을 수 있는 돈', '원', 1000000, s => s.mode === 'time']],
+             opts: [['mode', [['pmt', '매달 얼마씩?'], ['time', '얼마나 걸릴까?']]]] },
+  invest:  { n: '투자 수익', fields: [['p', '처음 넣는 돈', '원', 10000000], ['m', '매달 더 넣는 돈', '원', 500000], ['r', '예상 연 수익률', '%', 7], ['y', '투자 기간', '년', 10]],
+             opts: [['tax', [['z', '세금 빼지 않음'], ['n', '수익에 15.4% 과세']]]] },
+  rate:    { n: '수익률', fields: [['p', '투자한 돈', '원', 10000000], ['v', '지금 평가 금액', '원', 12500000, s => s.mode !== 'target'], ['y', '보유 기간', '년', 2, s => s.mode !== 'target'],
+               ['t', '목표 수익률', '%', 20, s => s.mode === 'target']],
+             opts: [['mode', [['ret', '수익률 구하기'], ['target', '목표 금액 구하기']]]] }
+};
+const CALC_KEY = 'ledger-calc-v1';
+let CS = {};
+try { CS = JSON.parse(localStorage.getItem(CALC_KEY) || '{}') || {}; } catch(e) { CS = {}; }
+function calcState(k){
+  const def = CALCS[k]; if (!CS[k]) CS[k] = {};
+  const st = CS[k];
+  for (const f of def.fields || []) if (st[f[0]] === undefined) st[f[0]] = f[3];
+  for (const [o, list] of def.opts || []) if (!list.some(x => x[0] === st[o])) st[o] = list[0][0];
+  return st;
+}
+function saveCalc(){ try { localStorage.setItem(CALC_KEY, JSON.stringify(CS)); } catch(e) {} }
+const num = v => { const n = parseFloat(String(v).replace(/,/g, '')); return isFinite(n) ? n : 0; };
+const wonR = v => won(Math.round(v));
+function fmtField(v, unit){
+  if (unit === '원') return v ? Number(Math.round(num(v))).toLocaleString('ko-KR') : '';
+  return String(v);
+}
+function periodTxt(m){ m = Math.round(m); const y = Math.floor(m / 12), r = m % 12; return y && r ? `${y}년 ${r}개월` : y ? `${y}년` : `${r}개월`; }
+
+/* ---------- math ---------- */
+function calcDeposit(s){
+  const P = num(s.p), r = num(s.r) / 100, n = Math.max(0, Math.round(num(s.n)));
+  const interest = s.type === 'comp' ? P * (Math.pow(1 + r / 12, n) - 1) : P * r * n / 12;
+  const tax = Math.floor(interest * TAX[s.tax] / 10) * 10;
+  return { principal: P, interest, tax, net: P + interest - tax, n };
+}
+function calcSaving(s){
+  const M = num(s.m), r = num(s.r) / 100, n = Math.max(0, Math.round(num(s.n))), i = r / 12;
+  const interest = s.type === 'comp'
+    ? (i ? M * (((1 + i) * (Math.pow(1 + i, n) - 1)) / i - n) : 0)
+    : M * i * n * (n + 1) / 2;
+  const tax = Math.floor(interest * TAX[s.tax] / 10) * 10;
+  return { principal: M * n, interest, tax, net: M * n + interest - tax, n };
+}
+function calcLoan(s){
+  const P = num(s.p), i = num(s.r) / 100 / 12, n = Math.max(1, Math.round(num(s.n))), g = Math.min(Math.max(0, Math.round(num(s.g))), n - 1);
+  const m = n - g, rows = []; let bal = P, totI = 0;
+  const A = s.how === 'eq' ? (i ? P * i * Math.pow(1 + i, m) / (Math.pow(1 + i, m) - 1) : P / m) : 0;
+  for (let k = 1; k <= n; k++) {
+    const intr = bal * i; let prin = 0;
+    if (k > g) {
+      if (s.how === 'eq') prin = Math.min(bal, A - intr);
+      else if (s.how === 'pr') prin = Math.min(bal, P / m);
+      else prin = k === n ? bal : 0;
+    }
+    if (k === n) prin = bal;
+    bal -= prin; totI += intr;
+    rows.push({ k, pay: prin + intr, prin, intr, bal: Math.max(0, bal) });
+  }
+  return { rows, totI, total: P + totI, first: rows[0], firstAfter: rows[g] || rows[0], last: rows[rows.length - 1], g, n, P };
+}
+function goalValue(pv, pmt, i, n){ const f = Math.pow(1 + i, n); return pv * f + (i ? pmt * (f - 1) / i : pmt * n); }
+function calcGoal(s){
+  const FV = num(s.fv), PV = num(s.pv), i = Math.pow(1 + num(s.r) / 100, 1 / 12) - 1;
+  if (s.mode === 'time') {
+    const M = num(s.m);
+    if (PV >= FV) return { months: 0, M, PV, FV, put: PV };
+    let n = 0;
+    while (n < 1200 && goalValue(PV, M, i, n) < FV) n++;
+    return { months: n < 1200 ? n : null, M, PV, FV, put: PV + M * n };
+  }
+  const n = Math.max(1, Math.round(num(s.n))), f = Math.pow(1 + i, n);
+  let pmt = i ? (FV - PV * f) * i / (f - 1) : (FV - PV) / n;
+  const enough = pmt <= 0; if (enough) pmt = 0;
+  return { pmt, n, enough, put: PV + pmt * n, FV, PV, grown: goalValue(PV, pmt, i, n) };
+}
+function calcInvest(s){
+  const P = num(s.p), M = num(s.m), y = Math.max(0, Math.min(60, Math.round(num(s.y)))), i = Math.pow(1 + num(s.r) / 100, 1 / 12) - 1;
+  let bal = P, put = P; const years = [];
+  for (let k = 1; k <= y * 12; k++) {
+    bal = bal * (1 + i) + M; put += M;
+    if (k % 12 === 0) years.push({ y: k / 12, put, bal });
+  }
+  const gain = bal - put, tax = s.tax === 'n' ? Math.max(0, gain) * 0.154 : 0;
+  return { bal, put, gain, tax, net: bal - tax, years };
+}
+function calcRate(s){
+  const P = num(s.p);
+  if (s.mode === 'target') { const t = num(s.t) / 100; return { P, target: P * (1 + t), gain: P * t }; }
+  const V = num(s.v), y = num(s.y);
+  const ret = P ? (V - P) / P : 0;
+  const cagr = P > 0 && V > 0 && y > 0 ? Math.pow(V / P, 1 / y) - 1 : null;
+  return { P, V, gain: V - P, ret, cagr, y };
+}
+
+/* ---------- view ---------- */
+const pct = (v, d = 2) => `${v < 0 ? MINUS : ''}${Math.abs(v * 100).toFixed(d).replace(/\.?0+$/, '')}%`;
+function resRow(label, value, cls = ''){ return `<div class="cr-row${cls ? ' ' + cls : ''}"><span>${label}</span><b>${value}</b></div>`; }
+function splitBar(a, b, la, lb){
+  const t = Math.max(1, a + Math.max(0, b)), wa = Math.round(a / t * 1000) / 10;
+  return `<div class="cbar" role="img" aria-label="${la} ${wa}% · ${lb} ${Math.round((100 - wa) * 10) / 10}%"><i style="width:${wa}%"></i></div>
+    <div class="cbar-l"><span><i class="k1"></i>${la} ${wa}%</span><span><i class="k2"></i>${lb} ${Math.round((100 - wa) * 10) / 10}%</span></div>`;
+}
+function calcResults(k){
+  const s = calcState(k);
+  if (k === 'deposit' || k === 'saving') {
+    const r = k === 'deposit' ? calcDeposit(s) : calcSaving(s);
+    return `<div class="cr-main"><span>만기에 받는 돈 (세후)</span><b>${wonR(r.net)}<small>원</small></b><em>${shortWon(r.net)}</em></div>
+      ${resRow(k === 'deposit' ? '맡긴 돈' : `넣은 돈 (${won(num(s.m))}원 × ${r.n}개월)`, wonR(r.principal) + '원')}
+      ${resRow('세전 이자', '+' + wonR(r.interest) + '원')}
+      ${resRow(`이자 세금 (${TAX_OPTS.find(x => x[0] === s.tax)[1].replace(/^.*?(\d|비)/, '$1')})`, (r.tax ? MINUS : '') + wonR(r.tax) + '원')}
+      ${resRow('세후 이자', '+' + wonR(r.interest - r.tax) + '원', 'strong')}
+      ${splitBar(r.principal, r.interest - r.tax, '원금', '세후 이자')}
+      <p class="hint" style="margin:8px 0 0">${periodTxt(r.n)} · 연 ${num(s.r)}% ${s.type === 'comp' ? '월복리' : '단리'}${k === 'saving' ? ' · 매달 같은 날 넣는다고 계산했어요' : ''}</p>`;
+  }
+  if (k === 'loan') {
+    const r = calcLoan(s), how = s.how;
+    const main = how === 'eq' ? { l: r.g ? `거치 뒤 매달 내는 돈` : '매달 내는 돈', v: r.firstAfter.pay }
+      : how === 'pr' ? { l: r.g ? '거치 뒤 첫 달 내는 돈' : '첫 달 내는 돈', v: r.firstAfter.pay }
+      : { l: '매달 내는 이자', v: r.first.intr };
+    const show = S.loanAll ? r.rows : r.rows.slice(0, 12);
+    return `<div class="cr-main"><span>${main.l}</span><b>${wonR(main.v)}<small>원</small></b>${how === 'pr' ? `<em>마지막 달 ${wonR(r.last.pay)}원까지 줄어들어요</em>` : how === 'bullet' ? `<em>마지막 달에 원금 ${wonR(r.P)}원을 한 번에 갚아요</em>` : r.g ? `<em>거치 기간 ${r.g}개월 동안은 매달 이자 ${wonR(r.first.intr)}원</em>` : ''}</div>
+      ${resRow('빌린 돈', wonR(r.P) + '원')}
+      ${resRow('총 이자', '+' + wonR(r.totI) + '원')}
+      ${resRow('총 갚을 돈', wonR(r.total) + '원', 'strong')}
+      ${splitBar(r.P, r.totI, '원금', '이자')}
+      <div class="ctbl-wrap"><table class="ctbl"><thead><tr><th>회차</th><th>내는 돈</th><th>원금</th><th>이자</th><th>남은 원금</th></tr></thead>
+        <tbody>${show.map(x => `<tr><td>${x.k}</td><td>${wonR(x.pay)}</td><td>${wonR(x.prin)}</td><td>${wonR(x.intr)}</td><td>${wonR(x.bal)}</td></tr>`).join('')}</tbody></table></div>
+      ${r.rows.length > 12 ? `<button class="more" data-action="loanall">${S.loanAll ? '처음 12회차만 보기' : `${r.rows.length}회차 모두 보기`}</button>` : ''}
+      <p class="hint" style="margin:8px 0 0">${periodTxt(r.n)} · 연 ${num(s.r)}% · 매달 이자를 한 달치로 나눠 계산했어요. 은행은 날짜별로 계산해서 몇 원~몇백 원 다를 수 있어요.</p>`;
+  }
+  if (k === 'goal') {
+    const r = calcGoal(s);
+    if (s.mode === 'time') {
+      if (r.months === null) return `<div class="cr-main"><span>얼마나 걸릴까?</span><b>100년 넘게</b><em>매달 모으는 돈을 늘리거나 수익률을 다시 확인해 주세요</em></div>`;
+      const d = new Date(now.getFullYear(), now.getMonth() + r.months, 1);
+      return `<div class="cr-main"><span>목표까지 걸리는 시간</span><b>${r.months ? periodTxt(r.months) : '이미 도달'}</b>${r.months ? `<em>${d.getFullYear()}년 ${d.getMonth() + 1}월쯤 ${shortWon(r.FV)} 달성</em>` : ''}</div>
+        ${resRow('매달 모으는 돈', wonR(r.M) + '원')}
+        ${resRow('직접 넣는 돈 합계', wonR(r.put) + '원')}
+        ${resRow('불어나는 돈 (수익)', '+' + wonR(Math.max(0, r.FV - r.put)) + '원', 'strong')}
+        ${splitBar(r.put, Math.max(0, r.FV - r.put), '넣는 돈', '수익')}`;
+    }
+    if (r.enough) return `<div class="cr-main"><span>매달 모아야 할 돈</span><b>0<small>원</small></b><em>지금 모아 둔 돈만 굴려도 ${periodTxt(r.n)} 뒤 ${shortWon(r.grown)}이 돼요</em></div>`;
+    return `<div class="cr-main"><span>매달 모아야 할 돈</span><b>${wonR(r.pmt)}<small>원</small></b><em>${periodTxt(r.n)} 동안 · 하루 약 ${wonR(r.pmt / 30.4)}원</em></div>
+      ${resRow('지금 모아 둔 돈', wonR(r.PV) + '원')}
+      ${resRow('앞으로 넣을 돈', wonR(r.pmt * r.n) + '원')}
+      ${resRow('불어나는 돈 (수익)', '+' + wonR(Math.max(0, r.FV - r.put)) + '원', 'strong')}
+      ${splitBar(r.put, Math.max(0, r.FV - r.put), '넣는 돈', '수익')}
+      <p class="hint" style="margin:8px 0 0">매달 말에 넣고, 연 ${num(s.r)}% 수익이 해마다 꾸준히 난다고 계산했어요.</p>`;
+  }
+  if (k === 'invest') {
+    const r = calcInvest(s);
+    return `<div class="cr-main"><span>${num(s.y)}년 뒤 예상 금액${s.tax === 'n' ? ' (세후)' : ''}</span><b>${wonR(r.net)}<small>원</small></b><em>${shortWon(r.net)} · 넣은 돈의 ${r.put ? (r.net / r.put).toFixed(2) : '—'}배</em></div>
+      ${resRow('넣은 돈 합계', wonR(r.put) + '원')}
+      ${resRow('수익금', (r.gain < 0 ? MINUS : '+') + wonR(Math.abs(r.gain)) + '원')}
+      ${s.tax === 'n' ? resRow('세금 (15.4%)', MINUS + wonR(r.tax) + '원') : ''}
+      ${resRow('누적 수익률', pct(r.put ? (r.net - r.put) / r.put : 0, 1), 'strong')}
+      ${splitBar(r.put, r.net - r.put, '넣은 돈', '수익')}
+      ${r.years.length ? `<div class="ctbl-wrap"><table class="ctbl"><thead><tr><th>연차</th><th>넣은 돈</th><th>예상 금액</th><th>수익</th></tr></thead>
+        <tbody>${r.years.map(x => `<tr><td>${x.y}년</td><td>${shortWon(x.put)}</td><td>${shortWon(x.bal)}</td><td>${shortWon(x.bal - x.put)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      <p class="hint" style="margin:8px 0 0">매달 말에 넣고, 연 ${num(s.r)}% 수익이 해마다 꾸준히 난다고 가정했어요. 실제 투자 수익은 해마다 달라요.</p>`;
+  }
+  if (k === 'rate') {
+    const r = calcRate(s);
+    if (s.mode === 'target') return `<div class="cr-main"><span>목표 금액</span><b>${wonR(r.target)}<small>원</small></b><em>${shortWon(r.target)}</em></div>
+      ${resRow('투자한 돈', wonR(r.P) + '원')}${resRow(`목표 수익 (${num(s.t)}%)`, '+' + wonR(r.gain) + '원', 'strong')}`;
+    return `<div class="cr-main"><span>수익률</span><b class="${r.ret < 0 ? 'neg' : 'pos'}">${pct(r.ret)}</b><em>${r.gain < 0 ? '손실' : '수익'} ${r.gain < 0 ? MINUS : '+'}${wonR(Math.abs(r.gain))}원</em></div>
+      ${resRow('투자한 돈', wonR(r.P) + '원')}${resRow('지금 평가 금액', wonR(r.V) + '원')}
+      ${resRow('연환산 수익률 (해마다 평균)', r.cagr === null ? '—' : pct(r.cagr), 'strong')}
+      <p class="hint" style="margin:8px 0 0">연환산 수익률은 ${num(s.y)}년 동안 해마다 같은 비율로 불어났다고 볼 때의 1년 수익률이에요.</p>`;
+  }
+  return '';
+}
+/* basic calculator */
+const BC = { expr: [], cur: '0', fresh: true, last: '' };
+function bcEval(tokens){
+  const t = tokens.slice(); // numbers and operators, × ÷ first
+  for (let i = 1; i < t.length; i += 2) if (t[i] === '×' || t[i] === '÷') {
+    const a = t[i - 1], b = t[i + 1]; const v = t[i] === '×' ? a * b : (b === 0 ? NaN : a / b);
+    t.splice(i - 1, 3, v); i -= 2;
+  }
+  let v = t[0];
+  for (let i = 1; i < t.length; i += 2) v = t[i] === '+' ? v + t[i + 1] : v - t[i + 1];
+  return v;
+}
+function bcFmt(str){
+  if (str === 'NaN' || str === 'Infinity' || str === '-Infinity') return '계산할 수 없어요';
+  const [a, b] = String(str).split('.');
+  const neg = a.startsWith('-');
+  const ai = Number(a.replace('-', '') || 0).toLocaleString('ko-KR');
+  return (neg ? MINUS : '') + ai + (b !== undefined ? '.' + b : '');
+}
+function bcPress(key){
+  if (/^\d$/.test(key) || key === '00') {
+    if (BC.fresh) { BC.cur = key === '00' ? '0' : key; BC.fresh = false; }
+    else if (BC.cur.replace(/[-.]/g, '').length < 15) BC.cur = BC.cur === '0' ? (key === '00' ? '0' : key) : BC.cur + key;
+  } else if (key === '.') {
+    if (BC.fresh) { BC.cur = '0.'; BC.fresh = false; } else if (!BC.cur.includes('.')) BC.cur += '.';
+  } else if (key === 'C') { BC.expr = []; BC.cur = '0'; BC.fresh = true; BC.last = ''; }
+  else if (key === '⌫') { if (!BC.fresh) { BC.cur = BC.cur.length > 1 ? BC.cur.slice(0, -1) : '0'; if (BC.cur === '-') BC.cur = '0'; } }
+  else if (key === '±') { if (BC.cur !== '0') BC.cur = BC.cur.startsWith('-') ? BC.cur.slice(1) : '-' + BC.cur; }
+  else if (key === '%') { BC.cur = String(+(num(BC.cur) / 100).toPrecision(12)); BC.fresh = false; }
+  else if (['+', '−', '×', '÷'].includes(key)) {
+    const op = key === '−' ? '-' : key;
+    if (BC.fresh && BC.expr.length) BC.expr[BC.expr.length - 1] = op;
+    else { BC.expr.push(num(BC.cur), op); BC.fresh = true; }
+    BC.last = '';
+  } else if (key === '=') {
+    if (!BC.expr.length) return;
+    const toks = [...BC.expr, num(BC.cur)];
+    const v = bcEval(toks);
+    BC.last = toks.map(x => typeof x === 'number' ? bcFmt(String(x)) : (x === '-' ? '−' : x)).join(' ') + ' =';
+    BC.cur = isFinite(v) ? String(+v.toPrecision(12)) : 'NaN';
+    BC.expr = []; BC.fresh = true;
+  }
+  renderBasic();
+}
+function renderBasic(){
+  const d = $('#bc-disp'); if (!d) return;
+  $('#bc-expr').textContent = BC.expr.length ? BC.expr.map(x => typeof x === 'number' ? bcFmt(String(x)) : (x === '-' ? '−' : x)).join(' ') : BC.last;
+  d.textContent = bcFmt(BC.cur);
+  const ok = isFinite(num(BC.cur)) && num(BC.cur) > 0 && !S.readOnly && !loading();
+  $('#bc-use').disabled = !ok;
+}
+function basicHTML(){
+  const keys = ['C', '⌫', '%', '÷', '7', '8', '9', '×', '4', '5', '6', '−', '1', '2', '3', '+', '±', '0', '.', '='];
+  return `<section class="card calc-card bc">
+    <div class="bc-screen"><div class="bc-expr" id="bc-expr"></div><div class="bc-disp num" id="bc-disp">0</div></div>
+    <div class="bc-keys">${keys.map(k => `<button class="bk${/[÷×−+=]/.test(k) ? ' op' : ''}${k === '=' ? ' eq' : ''}${k === 'C' ? ' clr' : ''}" data-action="bc" data-k="${k}">${k}</button>`).join('')}</div>
+    <button class="btn ghost" id="bc-use" data-action="bcuse" style="width:100%;margin-top:12px">이 금액으로 내역 기록하기</button>
+  </section>`;
+}
+function calcView(){
+  const k = CALCS[S.calc] ? S.calc : 'basic';
+  const tabs = `<div class="ltabs calc-tabs" role="tablist" aria-label="계산기 종류">${Object.entries(CALCS).map(([key, c]) => `<button class="chip" role="tab" data-action="calcsel" data-v="${key}" aria-pressed="${key === k}">${c.n}</button>`).join('')}</div>`;
+  if (k === 'basic') return `<div class="stack">${tabs}${basicHTML()}</div>`;
+  const def = CALCS[k], s = calcState(k);
+  const opts = (def.opts || []).map(([o, list]) => `<div class="pill-tog copt" role="group">${list.map(([v, l]) => `<button data-action="copt" data-o="${o}" data-v="${v}" aria-pressed="${s[o] === v}">${l}</button>`).join('')}</div>`).join('');
+  const fields = def.fields.filter(f => !f[4] || f[4](s)).map(([f, label, unit]) => `
+    <label class="cf"><span class="cf-l">${label}${unit === '개월' ? `<i class="cf-h" id="ch-${f}">${num(s[f]) >= 12 ? periodTxt(num(s[f])) : ''}</i>` : unit === '원' ? `<i class="cf-h" id="ch-${f}">${num(s[f]) >= 10000 ? shortWon(num(s[f])) : ''}</i>` : ''}</span>
+      <span class="cf-in"><input class="num" data-cf="${f}" data-unit="${unit}" inputmode="${unit === '%' ? 'decimal' : 'numeric'}" autocomplete="off" value="${esc(fmtField(s[f], unit))}" placeholder="0"><em>${unit}</em></span></label>`).join('');
+  return `<div class="stack">${tabs}
+    <div class="calc-grid">
+      <section class="card calc-card"><h3 class="sec-title">${def.n} 계산기</h3>${opts}<div class="cfields">${fields}</div></section>
+      <section class="card calc-card cres" id="calc-res" aria-live="polite">${calcResults(k)}</section>
+    </div>
+    <p class="hint" style="margin:0 6px">계산 결과는 참고용이에요. 실제 금액은 금융회사의 계산 방식과 세금 처리에 따라 조금 다를 수 있어요.</p>
+  </div>`;
+}
+document.addEventListener('input', e => {
+  const t = e.target; if (!t || !t.dataset || !t.dataset.cf) return;
+  const k = S.calc, s = calcState(k), unit = t.dataset.unit, f = t.dataset.cf;
+  if (unit === '원') {
+    const digits = t.value.replace(/\D/g, '').slice(0, 15);
+    s[f] = digits ? +digits : 0;
+    const pos = t.value.length - t.selectionStart;
+    t.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+    try { const np = Math.max(0, t.value.length - pos); t.setSelectionRange(np, np); } catch(err) {}
+  } else {
+    const clean = t.value.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1').slice(0, 8);
+    if (clean !== t.value) t.value = clean;
+    s[f] = clean === '' ? 0 : (unit === '%' ? clean : +clean);
+  }
+  const h = $('#ch-' + f);
+  if (h) h.textContent = unit === '개월' ? (num(s[f]) >= 12 ? periodTxt(num(s[f])) : '') : (num(s[f]) >= 10000 ? shortWon(num(s[f])) : '');
+  saveCalc();
+  const res = $('#calc-res'); if (res) res.innerHTML = calcResults(k);
+});
+document.addEventListener('keydown', e => {
+  if (S.view !== 'calc' || S.calc !== 'basic' || openSheetEl) return;
+  if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const map = { '*': '×', '/': '÷', '-': '−', '+': '+', 'Enter': '=', '=': '=', 'Backspace': '⌫', 'Escape': 'C', '%': '%', '.': '.' };
+  const k = /^\d$/.test(e.key) ? e.key : map[e.key];
+  if (k) { e.preventDefault(); bcPress(k); }
+});
+
 /* ---------- derived ---------- */
 const mKey = (y,m) => `${y}-${pad(m)}`;
 const txIn = (y,m) => S.txs.filter(t => typeof t.date === 'string' && t.date.startsWith(mKey(y,m)));
 const sumType = (arr, type) => arr.reduce((s,t) => s + (t.type === type ? Number(t.amount)||0 : 0), 0);
 const sortTx = arr => arr.slice().sort((a,b) => a.date < b.date ? 1 : a.date > b.date ? -1 : (b.createdAt||0) - (a.createdAt||0));
 const isThisMonth = () => S.y === now.getFullYear() && S.m === now.getMonth()+1;
-const blocked = () => S.mode === 'signin' || S.mode === 'fberror';
+const blocked = () => S.mode === 'signin' || S.mode === 'fberror' || S.mode === 'pinlock' || S.mode === 'personal-rules';
 const loading = () => S.mode === 'loading' || S.mode === 'cloud-wait' || blocked();
 
 /* ---------- render ---------- */
@@ -1616,13 +2139,19 @@ function render(){
   document.body.classList.toggle('is-wide', isWide());
   $('#wideBtn').setAttribute('aria-pressed', String(S.wide));
   $('#wideBtn').title = S.wide ? '기본 화면으로' : '넓게 보기';
-  const nm = S.appName.trim() || DEFAULT_NAME;
-  $('#appname').textContent = nm;
-  document.title = nm;
+  const nm = S.appName.trim() || (S.book === 'me' ? '나의 가계부' : DEFAULT_NAME);
+  $('#appname').textContent = S.mode === 'pinlock' || S.mode === 'personal-rules' ? bookName('me') : nm;
+  document.title = $('#appname').textContent;
+  if (S.mode === 'cloud' && S.user) { try { localStorage.setItem('ledger-name-' + S.book, S.appName.trim()); } catch(e) {} }
+  $('#bookBtn').classList.toggle('on', bookOK());
+  $('#bookBtn').disabled = !bookOK();
+  $('#bkLock').hidden = S.book !== 'me';
+  document.body.classList.toggle('personal', S.book === 'me');
   const sync = $('#sync');
   const syncText = { loading:'불러오는 중', 'cloud-wait':'불러오는 중', cloud:'모든 기기에 동기화됨', local:'이 브라우저에만 저장', locked:'소유자 전용', signin:'로그인이 필요해요', fberror:'동기화 오류' }[S.mode];
   sync.className = 'sync' + (S.mode === 'cloud' ? ' on' : '');
-  sync.lastElementChild.textContent = S.mode === 'cloud' && S.role === 'viewer' ? '보기 전용 · 실시간 반영'
+  sync.lastElementChild.textContent = S.book === 'me' ? (S.mode === 'cloud' ? '개인 가계부 · 나만 보여요' : S.mode === 'pinlock' ? '개인 가계부 · 잠겨 있어요' : '개인 가계부')
+    : S.mode === 'cloud' && S.role === 'viewer' ? '보기 전용 · 실시간 반영'
     : S.mode === 'cloud' && S.role === 'editor' ? '함께 쓰는 가계부 · 동기화됨' : syncText;
   document.body.classList.toggle('ro', !!S.readOnly);
   renderBackupBanner();
@@ -1632,7 +2161,7 @@ function render(){
   $('#vault').innerHTML = `
     <div class="v-top"><span>${S.m}월 남은 돈</span><span class="no">${L ? '' : mt.length + '건'}</span></div>
     <div class="v-amt">${L ? '<span class="cur">₩</span>—' : `${bal < 0 ? MINUS : ''}<span class="cur">₩</span>${won(bal)}`}</div>
-    ${blocked() ? '<div class="v-cap">로그인하면 내 내역이 보여요</div>' : ''}
+    ${blocked() ? `<div class="v-cap">${S.mode === 'pinlock' ? '비밀번호를 입력하면 보여요' : S.mode === 'personal-rules' ? '보안 규칙을 바꾸면 보여요' : '로그인하면 내 내역이 보여요'}</div>` : ''}
     <div class="v-rule"></div>
     <div class="v-row">
       <div><span>수입</span><b>${L ? '—' : '+' + won(inc)}</b></div>
@@ -1644,6 +2173,9 @@ function render(){
 
   const hasSample = S.txs.some(t => t.sample);
   $('#banner').hidden = !hasSample || S.readOnly;
+  const left = S.leftMine.tx + S.leftMine.assets;
+  $('#mvBanner').hidden = !(S.book === 'me' && S.mode === 'cloud' && left > 0);
+  if (left) $('#mvText').textContent = S.migrating ? '옮기는 중이에요…' : `${bookName('home')}의 '나만 관리'에 내역 ${S.leftMine.tx}건 · 자산 ${S.leftMine.assets}개가 남아 있어요`;
 
   const mineNav = mineTabOK();
   $$('.nav-mine').forEach(b => { b.hidden = !mineNav; });
@@ -1653,6 +2185,7 @@ function render(){
   const srch = isSearching();
   document.body.classList.toggle('assets', S.view === 'assets' && !srch);
   document.body.classList.toggle('mineview', S.view === 'mine' && !srch);
+  document.body.classList.toggle('calcview', S.view === 'calc' && !srch);
   document.body.classList.toggle('searching', srch);
   $('#searchBar').hidden = loading() || S.mode === 'locked' || !(S.view === 'list' || isWide() || srch);
   $('#qclear').hidden = !S.q;
@@ -1671,6 +2204,12 @@ function render(){
       <button class="ghostlink" data-action="localonly">로그인 없이 이 기기에서만 쓰기</button></div></div>`;
     return;
   }
+  if (S.mode === 'pinlock' || S.mode === 'personal-rules') {
+    const typed = $('#pin-in') ? $('#pin-in').value : null;
+    v.innerHTML = personalGateHTML();
+    const pi = $('#pin-in'); if (pi) { if (typed) pi.value = typed; setTimeout(() => pi.focus(), 60); }
+    return;
+  }
   if (S.mode === 'fberror') {
     v.innerHTML = emptyHTML('!', S.errTitle || '동기화에 문제가 있어요', esc(S.errMsg || ''), false)
       .replace(/<\/div>$/, S.errAction === 'myledger' ? '<button class="btn primary" style="flex:none;margin-top:6px;padding:0 22px" data-action="myledger">내 가계부로 가기</button></div>' : '</div>');
@@ -1678,8 +2217,13 @@ function render(){
   }
   if (L) { v.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>'; return; }
   const pinTyped = $('#pin-in') ? { v: $('#pin-in').value, f: document.activeElement === $('#pin-in') } : null;
-  if (isWide() && !((S.view === 'assets' || S.view === 'mine') && !isSearching())) v.innerHTML = wideView(mt);
+  if (isWide() && !((S.view === 'assets' || S.view === 'mine' || S.view === 'calc') && !isSearching())) v.innerHTML = wideView(mt);
   else if (isSearching()) v.innerHTML = searchView();
+  else if (S.view === 'calc') {
+    v.innerHTML = calcView(); renderBasic();
+    const on = $('.calc-tabs [aria-pressed="true"]'), row = $('.calc-tabs');
+    if (on && row) row.scrollLeft = Math.max(0, on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);
+  }
   else if (S.view === 'mine') {
     v.innerHTML = mineView();
     const pi = $('#pin-in');
@@ -2108,7 +2652,7 @@ function fillForm(){
   $('#f-repeat').checked = false;
   $('#f-startnow').checked = true;
   $('#f-mine').checked = !rule && !!F.mine;
-  $('#f-mine-wrap').hidden = rule || !!F.recurringId || !(canMine() || F.mine);
+  $('#f-mine-wrap').hidden = rule || !!F.recurringId || !F.mine || S.book === 'me';
   $('#f-err').hidden = true;
   $('#f-date-wrap').hidden = rule;
   $('#f-day-wrap').hidden = !rule;
@@ -2139,7 +2683,7 @@ function openTx(tx){
     let date = isThisMonth() ? TODAY : `${S.y}-${pad(S.m)}-01`;
     if (S.view === 'cal' && S.selDay && S.selDay.startsWith(mKey(S.y,S.m))) date = S.selDay;
     if (isWide() && S.wideFilter && S.wideFilter.startsWith(mKey(S.y,S.m))) date = S.wideFilter;
-    Object.assign(F, { mode:'tx', id:null, ruleId:null, rule:null, type:'expense', amount:0, cat: activeCats('expense')[0]?.k || '', method:'카드', card: lastCard(), date, day:+date.slice(8), memo:'', sample:false, createdAt:0, recurringId:null, mine: (S.view === 'mine' || S.listType === 'mine') && canMine() });
+    Object.assign(F, { mode:'tx', id:null, ruleId:null, rule:null, type:'expense', amount:0, cat: activeCats('expense')[0]?.k || '', method:'카드', card: lastCard(), date, day:+date.slice(8), memo:'', sample:false, createdAt:0, recurringId:null, mine: S.view === 'mine' && canMine() && S.book !== 'me' });
   }
   fillForm();
   showForm(!tx);
@@ -2301,6 +2845,7 @@ const ROLE_TXT = { viewer: '보기 전용', editor: '함께 쓰기' };
 function inviteLink(){ return `${location.origin}${location.pathname}#share-${S.user && S.user.uid}`; }
 function renderShare(){
   const body = $('#share-body'); if (!body) return;
+  if (S.book === 'me') { body.innerHTML = `<p class="hint" style="margin-top:0">${LOCK} 나의 가계부는 공유할 수 없어요. ${esc(bookName('home'))}에 초대한 사람도 이 가계부는 볼 수 없어요.</p>`; return; }
   if (S.platform === 'claude') {
     body.innerHTML = (S.role && S.role !== 'owner'
       ? `<div class="acct" style="margin-bottom:10px"><span class="who"><b>공유받은 가계부${S.role ? `<span class="rolebadge">${ROLE_TXT[S.role]}</span>` : ''}</b><span>${S.role === 'viewer' ? '내역과 통계를 볼 수 있고, 입력이나 수정은 할 수 없어요' : '주인과 똑같이 내역을 입력하고 고칠 수 있어요'}</span></span></div>` : '')
@@ -2581,7 +3126,7 @@ function saveErr(e){
 }
 async function exportJson(){
   const data = { app:'sterling-ledger', version:1, exportedAt:new Date().toISOString(), appName:S.appName, budget:S.budget, categories:CATS, cards:S.cards, recurring:S.rules, transactions:backupTx(), assets:backupAssets(), assetSnapshots:backupSnaps() };
-  try { await saveFile(`가계부-백업-${stamp()}.json`, JSON.stringify(data, null, 1), 'application/json'); toast(`백업 파일을 저장했어요 (내역 ${S.txs.length}건)`); if (!S.readOnly && S.mode !== 'locked') putSettings({ lastBackup: Date.now() }).catch(() => {}); }
+  try { await saveFile(`${S.book === 'me' ? '나의가계부' : '가계부'}-백업-${stamp()}.json`, JSON.stringify(data, null, 1), 'application/json'); toast(`백업 파일을 저장했어요 (내역 ${S.txs.length}건)`); if (!S.readOnly && S.mode !== 'locked') putSettings({ lastBackup: Date.now() }).catch(() => {}); }
   catch(e) { saveErr(e); }
 }
 async function exportCsv(){
@@ -2589,7 +3134,7 @@ async function exportCsv(){
   const rows = [['날짜','구분','분류','금액','결제수단','카드','메모','반복']];
   for (const t of sortTx(S.txs).reverse()) rows.push([t.date, t.type === 'income' ? '수입' : '지출', catOf(t.category).n, Number(t.amount)||0, t.method || '', (t.card && cardOf(t.card)?.n) || '', t.memo || '', t.recurringId ? '반복' : '']);
   const csv = '﻿' + rows.map(r => r.map(q).join(',')).join('\r\n');
-  try { await saveFile(`가계부-${stamp()}.csv`, csv, 'text/csv'); toast('엑셀용 파일을 저장했어요'); }
+  try { await saveFile(`${S.book === 'me' ? '나의가계부' : '가계부'}-${stamp()}.csv`, csv, 'text/csv'); toast('엑셀용 파일을 저장했어요'); }
   catch(e) { saveErr(e); }
 }
 
@@ -2817,6 +3362,17 @@ document.addEventListener('click', e => {
     case 'minesnap': if (canMine() && mineOpen()) openSnapForm(null, 'mine'); break;
     case 'minesnapedit': if (canMine() && mineOpen()) openSnapForm(el.dataset.id, 'mine'); break;
     case 'pinunlock': unlockMine(); break;
+    case 'pinunlockp': unlockPersonal(); break;
+    case 'calcsel': S.calc = el.dataset.v; S.loanAll = false; render(); break;
+    case 'copt': { const st = calcState(S.calc); st[el.dataset.o] = el.dataset.v; saveCalc(); render(); break; }
+    case 'bc': bcPress(el.dataset.k); break;
+    case 'bcuse': { const v = Math.round(num(BC.cur)); if (v > 0 && !S.readOnly && !loading()) { openTx(null); F.amount = v; $('#f-amount').value = fmtInput(v); renderForm(); } break; }
+    case 'loanall': S.loanAll = !S.loanAll; { const res = $('#calc-res'); if (res) res.innerHTML = calcResults(S.calc); } break;
+    case 'books': if (bookOK()) openBooks(); break;
+    case 'book': if (el.dataset.b === S.book && S.mode === 'cloud') closeSheet(); else switchBook(el.dataset.b); break;
+    case 'migratemine': migrateMine(); break;
+    case 'persrecheck': if (S.book === 'me') openLedger(firebase.auth().currentUser); else if (FS && S.user) checkPersonalRules(FS, S.user.uid).then(r => { S.persRules = r; renderMine(); }); break;
+    case 'pinlockp': lockPersonal(); break;
     case 'pinlock': lockMine(); toast('나만 관리를 잠갔어요'); break;
     case 'pinforgot': forgotPin(); break;
     case 'pinset': case 'pinchange': case 'pinoff': S.pinEdit = el.dataset.action.slice(3); renderMine(); break;
@@ -3277,13 +3833,13 @@ async function removeInbox(id){
   const sig = (S.inbox.find(d => d.id === id) || {});
   const raw = [sig.title, sig.text].filter(Boolean).join('\n').replace(/\s+/g, '');
   const ids = S.inbox.filter(d => d.id === id || [d.title, d.text].filter(Boolean).join('\n').replace(/\s+/g, '') === raw).map(d => d.id);
-  for (const x of ids) await db.collection('inbox').doc(x).delete();
+  for (const x of ids) await inboxDb().collection('inbox').doc(x).delete();
   S.inbox = S.inbox.filter(d => !ids.includes(d.id));
   render(); if (openSheetEl && openSheetEl.id === 'iSheet') renderInbox();
 }
 async function removeJunkInbox(){
   const ids = inboxItems().filter(x => x.p.junk).map(x => x.id);
-  for (const x of ids) await db.collection('inbox').doc(x).delete();
+  for (const x of ids) await inboxDb().collection('inbox').doc(x).delete();
   S.inbox = S.inbox.filter(d => !ids.includes(d.id));
   render(); if (openSheetEl && openSheetEl.id === 'iSheet') renderInbox();
   toast(`${ids.length}건을 지웠어요`);
@@ -3381,6 +3937,7 @@ function renderAuto(){
     body.innerHTML = `<p class="hint" style="margin-top:0">안드로이드 휴대폰의 카드·은행 알림을 자동으로 받는 기능은 독립 사이트에서 쓸 수 있어요. 지금은 입력 화면의 <b>알림 문구 붙여넣어 채우기</b>를 쓰세요.</p>`;
     return;
   }
+  if (S.book === 'me') { body.innerHTML = `<p class="hint" style="margin-top:0">알림 연결은 ${esc(bookName('home'))}의 설정에서 해요. 확인 대기함은 두 가계부가 함께 쓰고, 대기함에서 <b>기록</b>을 누르면 지금 열린 가계부에 들어가요.</p>`; return; }
   if (S.role !== 'owner') { body.innerHTML = `<p class="hint" style="margin-top:0">가계부 주인만 설정할 수 있어요.</p>`; return; }
   if (!S.inboxKey) {
     body.innerHTML = `<p class="hint" style="margin-top:0">안드로이드 휴대폰에 카드 결제나 은행 입출금 알림이 오면 확인 대기함으로 자동으로 들어와요.</p>
@@ -3696,7 +4253,7 @@ function openAssetForm(a, mineDefault){
   if (a) Object.assign(AF, { id: a.id, name: a.name, kind: a.kind, memo: a.memo || '', amount: 0, isNew: false, mine: !!a.mine });
   else Object.assign(AF, { id: null, name: '', kind: 'cash', memo: '', amount: 0, isNew: true, mine: !!mineDefault && canMine() });
   $('#ae-mine').checked = AF.mine;
-  $('#ae-mine-wrap').hidden = !(canMine() || AF.mine);
+  $('#ae-mine-wrap').hidden = !AF.mine || S.book === 'me';
   $('#aeTitle').textContent = a ? '자산 항목 수정' : AF.mine ? '나만 자산 추가' : '자산 추가';
   $('#ae-name').value = AF.name; $('#ae-memo').value = AF.memo; $('#ae-amount').value = '';
   $('#ae-amount-wrap').hidden = !AF.isNew;
