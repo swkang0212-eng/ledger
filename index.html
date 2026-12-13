@@ -1214,6 +1214,55 @@ body.locked{overflow:hidden}
 #lk-reset{margin-top:10px;padding:9px 18px;border-radius:99px;background:rgba(255,255,255,.14);color:var(--vault-ink);font-weight:700}
 #lk-reset.armed{background:var(--exp);color:#fff}
 
+/* ===== 카드별 실적 목표 ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cx-perf2{display:grid;gap:8px}
+.cp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font-size:14px}
+.cp-top small{display:block;font-size:12.5px;color:var(--muted)}
+.cp-top b{font-size:22px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.cp-track{position:relative;display:block;height:10px;border-radius:99px;background:var(--surface-2);margin-top:4px}
+.cp-fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--cx,var(--brass));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.cp-fill.done{background:var(--inc)}
+.cp-mk{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--muted);opacity:.55}
+.cp-mk.ok{background:var(--surface);opacity:1}
+.cp-mk:last-child{margin-left:-3px}
+.cp-scale{position:relative;display:block;height:17px;font-size:11.5px;color:var(--muted);margin:2px 2px 0}
+.cp-scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cp-scale span:last-child{transform:translateX(-100%)}
+.cp-scale .ok{color:var(--inc);font-weight:700}
+.cp-msg{margin:0;font-size:14px;line-height:1.5}
+.cp-msg b{font-weight:700}
+.cp-tiers{list-style:none;margin:0;padding:0}
+.cp-tiers li{display:grid;grid-template-columns:20px auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+.cp-ck{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--surface-2);color:var(--muted)}
+.cp-tiers li.ok .cp-ck{background:var(--inc);color:#fff}
+.cp-memo{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-tiers small{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.cp-tiers li.ok small{color:var(--inc);font-weight:700}
+.cp-ex{font-size:12.5px;color:var(--muted)}
+.cp-set{justify-self:start;min-height:36px}
+.rp-row.cp-sum{margin-top:8px;padding-top:8px;border-top:1px solid var(--vault-line)}
+.ce-tiers{display:grid;gap:8px}
+.ce-tier{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px}
+.flabel small{font-weight:400;color:var(--muted)}
+.ce-ex{margin-top:2px}
+#f-cperf{display:grid;gap:3px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:13.5px}
+#f-cperf[hidden]{display:none}
+#f-cperf small{font-size:12.5px;color:var(--muted)}
+#f-cperf .ok{color:var(--inc)}
+#f-cperf .cp-scale{margin-bottom:-2px}
+.hcp{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media (min-width:560px){ .hcp{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px} }
+.hcp li{display:grid;gap:2px;min-width:0}
+.hcp-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.hcp-n{display:inline-flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcp-n i{flex:none;width:9px;height:9px;border-radius:3px;background:var(--cx)}
+.hcp-top b{font-weight:700;white-space:nowrap}
+.hcp small{font-size:12.5px;color:var(--muted)}
+.hcp small.ok{color:var(--inc);font-weight:700}
+body.hidemoney :is(.cp-top b,.cp-msg b,.hcp-top b,#f-cperf b,.cp-tiers small){filter:blur(7px)}
+
+
 /* ===== 홈 · 한눈에 보기 ===== */
 body.homeview .side{display:none}
 body.homeview .app{display:flex;flex-direction:column;align-items:stretch}
@@ -1656,6 +1705,7 @@ body.clean .tl-row{padding:11px 16px}
   <div id="f-card-wrap" hidden>
     <div class="flabel-row"><span class="flabel">어떤 카드로 결제했나요?</span><button class="link" data-action="editcards">카드 관리</button></div>
     <div class="cchips" id="fcards"></div>
+    <div id="f-cperf" aria-live="polite" hidden></div>
   </div>
   <div id="f-inst-wrap" hidden><span class="flabel">할부</span><div class="inst-chips" id="f-inst"></div></div>
   <label class="flabel" for="f-memo">메모</label>
@@ -3374,7 +3424,8 @@ async function recordFavorite(id){
   const nid = newId('t');
   await putTx({ id: nid, ...tx });
   buzz();
-  toastUndo(`${f.memo || catOf(f.cat).n} ${won(f.amount)}원을 기록했어요`, '되돌리기', () => removeTx(nid).then(() => toast('취소했어요')));
+  let pn = ''; try { pn = cardPerfNote({ id: nid, ...tx }); } catch(e) {}
+  toastUndo(`${f.memo || catOf(f.cat).n} ${won(f.amount)}원을 기록했어요${pn}`, '되돌리기', () => removeTx(nid).then(() => toast('취소했어요')));
 }
 function favStripHTML(){
   const list = prefs().favorites;
@@ -4066,54 +4117,162 @@ function nextBill(k){
   const list = real(S.txs).filter(t => t.type === 'expense' && t.method === '카드' && t.card === k && t.date >= a && t.date <= b);
   return { y, m, d: Math.min(P, daysIn(y, m)), a, b, v: list.reduce((s, t) => s + amt(t), 0), n: list.length, partial: b >= TODAY };
 }
+/* ---------- 카드별 실적 목표 (여러 구간 · 실적 제외 분류 · 실시간 남은 금액) ---------- */
+// 예전 설정(perf 한 개)은 첫 번째 목표로 그대로 읽어요
+const cardTiers = info => ((info.tiers && info.tiers.length) ? info.tiers : (info.perf ? [{ v: info.perf, memo: '' }] : []))
+  .map(t => ({ v: Number(t.v) || 0, memo: t.memo || '' })).filter(t => t.v > 0).sort((a, b) => a.v - b.v);
+const dayDiff = (a, b) => Math.round((Date.UTC(...b.split('-').map((x, i) => i === 1 ? x - 1 : +x)) - Date.UTC(...a.split('-').map((x, i) => i === 1 ? x - 1 : +x))) / DAY);
+// 실적을 세는 기간: 기본은 그 달 1일~말일, '결제 이용 기간'을 고르면 그 달 다음 결제에 청구되는 이용 기간
+function perfPeriod(info, y, m){
+  if (info.perfBy === 'bill' && (info.startDay || 1) !== 1) { const [ny, nm] = addMonth(mKey(y, m), 1).split('-').map(Number); return billPeriod(ny, nm, info); }
+  return [ymdOf(y, m, 1), ymdOf(y, m, daysIn(y, m))];
+}
+// extra: 지금 저장하려는(또는 방금 저장한) 내역. 같은 id 의 예전 내역은 빼고 새 값으로 셉니다.
+function cardPerf(k, y = now.getFullYear(), m = now.getMonth() + 1, extra = null){
+  const info = cardInfo(k), tiers = cardTiers(info), [a, b] = perfPeriod(info, y, m);
+  const ex = new Set(info.exclude || []);
+  const counts = t => t && t.type === 'expense' && t.method === '카드' && t.card === k && t.date >= a && t.date <= b && !ex.has(t.category) && !t.sample;
+  const list = S.txs.filter(t => !(extra && extra.id && t.id === extra.id) && counts(t));
+  const add = extra && counts(extra) ? amt(extra) : 0;
+  const base = list.reduce((s, t) => s + amt(t), 0), used = base + add;
+  const next = tiers.find(t => used < t.v) || null;
+  const top = tiers.length ? tiers[tiers.length - 1].v : 0;
+  const daysLeft = TODAY > b ? 0 : TODAY < a ? dayDiff(a, b) + 1 : dayDiff(TODAY, b) + 1;
+  return { info, tiers, a, b, base, used, add, n: list.length + (add ? 1 : 0), next, left: next ? next.v - used : 0, top, daysLeft, ex,
+    reached: tiers.filter(t => used >= t.v), newly: tiers.filter(t => base < t.v && used >= t.v) };
+}
+const perfRange = p => `${+p.a.slice(5, 7)}/${+p.a.slice(8)} ~ ${+p.b.slice(5, 7)}/${+p.b.slice(8)}`;
+function perfMsg(p, short){
+  if (!p.tiers.length) return '';
+  if (!p.next) return short ? '목표 모두 달성 ✓' : `목표를 모두 채웠어요 ✓${p.tiers.length > 1 ? ` (${compact(p.top)})` : ''}`;
+  const pace = p.daysLeft > 0 && !short ? ` · 남은 ${p.daysLeft}일 동안 하루 ${won(Math.ceil(p.left / p.daysLeft))}원` : '';
+  return short ? `${compact(p.next.v)}까지 ${compact(p.left)} 남음` : `<b>${compact(p.next.v)}</b>까지 <b class="tool-num">${won(p.left)}원</b> 남았어요${pace}`;
+}
+// 실적 막대: 목표 구간마다 눈금을 찍어요
+function perfTrack(p, label){
+  if (!p.tiers.length) return '';
+  const scale = Math.max(p.top, 1), fill = Math.max(0, Math.min(100, p.used / scale * 100));
+  return `<span class="cp-track" role="img" aria-label="${esc(label)} 실적 ${won(p.used)}원, ${p.tiers.map(t => compact(t.v)).join(' · ')} 목표">
+    <i class="cp-fill${p.next ? '' : ' done'}" style="width:${fill}%"></i>${p.tiers.map(t => `<span class="cp-mk${p.used >= t.v ? ' ok' : ''}" style="left:${t.v / scale * 100}%"></span>`).join('')}</span>
+    <span class="cp-scale">${p.tiers.map(t => `<span class="${p.used >= t.v ? 'ok' : ''}" style="left:${t.v / scale * 100}%">${compact(t.v)}</span>`).join('')}</span>`;
+}
+// 저장 알림 뒤에 붙는 한 줄
+function cardPerfNote(tx){
+  if (!tx || tx.type !== 'expense' || tx.method !== '카드' || !tx.card || !tx.date) return '';
+  const c = cardOf(tx.card); if (!c) return '';
+  if (!tx.id) { const f = S.txs.find(t => t.card === tx.card && t.date === tx.date && Number(t.amount) === Number(tx.amount) && t.createdAt === tx.createdAt); if (f) tx = { ...tx, id: f.id }; }
+  const [y, m] = tx.date.split('-').map(Number);
+  let p = cardPerf(tx.card, y, m, tx);
+  if (!p.tiers.length || tx.date < p.a || tx.date > p.b) {   // 결제 이용 기간으로 세는 카드는 다음 달 실적일 수 있어요
+    const [ny, nm] = addMonth(mKey(y, m), 1).split('-').map(Number), q = cardPerf(tx.card, ny, nm, tx);
+    if (q.tiers.length && tx.date >= q.a && tx.date <= q.b) p = q; else return '';
+  }
+  if (p.ex.has(tx.category)) return ` · ${c.n} 실적에서 빠지는 분류예요`;
+  if (p.newly.length) return ` · ${c.n} ${compact(p.newly[p.newly.length - 1].v)} 실적 달성!`;
+  return p.next ? ` · ${c.n} ${compact(p.next.v)}까지 ${won(p.left)}원 남음` : '';
+}
+// 내역 입력 창: 카드를 고르면 실적이 바로 보여요 (금액을 바꾸면 따라 바뀌어요)
+function renderCardPerfHint(){
+  const el = $('#f-cperf'); if (!el) return;
+  if (F.mode === 'rule' || F.type !== 'expense' || F.method !== '카드' || !F.card || !cardOf(F.card)) { el.hidden = true; return; }
+  const raw = $('#f-amount') ? +String($('#f-amount').value).replace(/\D/g, '') : 0;
+  const date = ($('#f-date') && $('#f-date').value) || F.date || TODAY;
+  const [y, m] = date.split('-').map(Number);
+  const tx = { id: F.id, type: 'expense', method: '카드', card: F.card, category: F.cat, amount: raw || 0, date };
+  const p = cardPerf(F.card, y, m, tx), c = cardOf(F.card);
+  el.hidden = false;
+  if (!p.tiers.length) { el.innerHTML = `<span>${p.a.slice(5, 7) === p.b.slice(5, 7) ? `${+p.a.slice(5, 7)}월` : perfRange(p)} 실적 <b class="num">${won(p.used)}원</b></span><small>카드 실적·결제에서 목표 금액을 정하면 남은 금액을 알려 드려요</small>`; return; }
+  const ex = p.ex.has(F.cat);
+  el.innerHTML = `<span>${esc(c.n)} 실적 <b class="num">${won(p.used)}원</b>${raw && !ex ? `<small class="cp-add"> (이번 결제 포함)</small>` : ''}</span>${perfTrack(p, c.n)}
+    <small>${ex ? '이 분류는 실적에서 빠져요 · ' : ''}${p.newly.length && raw ? `<b class="ok">이번 결제로 ${compact(p.newly[p.newly.length - 1].v)} 달성!</b>` : perfMsg(p, true)}</small>`;
+}
+document.addEventListener('input', e => { if (e.target && (e.target.id === 'f-amount' || e.target.id === 'f-date')) setTimeout(renderCardPerfHint, 0); });
+document.addEventListener('change', e => { if (e.target && e.target.id === 'f-date') renderCardPerfHint(); });
+
 S.cardEdit = null;
 TOOL_VIEWS.cards = () => {
   const cards = activeCards();
-  if (!cards.length) return emptyArt('card', '등록된 카드가 없어요', '카드를 등록하면 카드별 이번 달 실적과 다음 결제일에 빠져나갈 금액을 보여 드려요.', S.readOnly ? '' : '<button class="btn primary" style="flex:none;margin-top:6px;padding:0 22px" data-action="editcards">카드 등록하기</button>');
-  const mt = real(txIn(S.y, S.m));
-  const bills = cards.map(c => ({ c, b: nextBill(c.k) }));
+  if (!cards.length) return emptyArt('card', '등록된 카드가 없어요', '카드를 등록하면 카드별 실적 목표까지 남은 금액과 다음 결제일에 빠져나갈 금액을 보여 드려요.', S.readOnly ? '' : '<button class="btn primary" style="flex:none;margin-top:6px;padding:0 22px" data-action="editcards">카드 등록하기</button>');
+  const bills = cards.map(c => ({ c, b: nextBill(c.k), p: cardPerf(c.k, S.y, S.m) }));
   const total = bills.reduce((s, x) => s + x.b.v, 0);
   const soon = bills.filter(x => x.b.v).sort((a, b) => (a.b.y * 400 + a.b.m * 32 + a.b.d) - (b.b.y * 400 + b.b.m * 32 + b.b.d))[0];
+  const withT = bills.filter(x => x.p.tiers.length), doneN = withT.filter(x => !x.p.next).length;
+  const near = withT.filter(x => x.p.next).sort((a, b) => a.p.left - b.p.left)[0];
   return `<div class="stack">
     <section class="rp-hero"><span class="rp-k">다음 카드 결제 예정 합계</span><div class="rp-num">${won(total)}<small>원</small></div>
-      <div class="rp-row">${soon ? `<span>가장 먼저 <b>${soon.b.m}월 ${soon.b.d}일 ${esc(soon.c.n)}</b></span>` : '<span>결제 예정 금액이 없어요</span>'}<span>할부는 이번 회차만 들어가요</span></div></section>
-    ${bills.map(({ c, b }) => {
-      const info = cardInfo(c.k), used = mt.filter(t => t.type === 'expense' && t.method === '카드' && t.card === c.k).reduce((s, t) => s + amt(t), 0);
-      const pct = info.perf ? Math.min(100, Math.round(used / info.perf * 100)) : 0;
+      <div class="rp-row">${soon ? `<span>가장 먼저 <b>${soon.b.m}월 ${soon.b.d}일 ${esc(soon.c.n)}</b></span>` : '<span>결제 예정 금액이 없어요</span>'}<span>할부는 이번 회차만 들어가요</span></div>
+      ${withT.length ? `<div class="rp-row cp-sum"><span>${S.m}월 실적 목표 <b>${doneN}/${withT.length}장</b> 달성</span>${near ? `<span>가장 가까운 목표 <b>${esc(near.c.n)} ${compact(near.p.left)}</b> 남음</span>` : '<span>모든 카드가 목표를 채웠어요</span>'}</div>` : ''}</section>
+    ${bills.map(({ c, b, p }) => {
+      const info = p.info;
       if (S.cardEdit === c.k) return cardEditHTML(c, info);
       return `<div class="card cardx" style="--cx:var(--c${c.c})">
         <div class="cx-top"><span class="cx-chip"></span><span class="cx-n"><b>${esc(c.n)}</b><small>${info.kind === 'check' ? '체크카드' : '신용카드'} · 매달 ${info.payDay}일 결제</small></span>${S.readOnly ? '' : `<button class="btn-sm" data-action="cardedit" data-k="${esc(c.k)}">설정</button>`}</div>
+        <div class="cx-perf2">
+          <div class="cp-top"><span>${S.m}월 실적 <small>${perfRange(p)} · ${p.n}건</small></span><b class="tool-num">${won(p.used)}원</b></div>
+          ${p.tiers.length ? `${perfTrack(p, c.n)}<p class="cp-msg">${perfMsg(p)}</p>
+            <ul class="cp-tiers">${p.tiers.map(t => `<li class="${p.used >= t.v ? 'ok' : ''}"><span class="cp-ck" aria-hidden="true">${p.used >= t.v ? '✓' : ''}</span><b class="num">${compact(t.v)}</b><span class="cp-memo">${esc(t.memo) || '혜택 조건'}</span><small>${p.used >= t.v ? '달성' : `${won(t.v - p.used)}원 남음`}</small></li>`).join('')}</ul>`
+            : `<p class="cp-msg">${S.readOnly ? '실적 목표가 정해지지 않았어요.' : '실적 목표 금액을 정하면 얼마 남았는지 바로 알려 드려요.'}</p>${S.readOnly ? '' : `<button class="btn-sm cp-set" data-action="cardedit" data-k="${esc(c.k)}">실적 목표 정하기</button>`}`}
+          ${p.ex.size ? `<small class="cp-ex">실적에서 빼는 분류: ${[...p.ex].map(k => esc(catOf(k).n)).join(', ')}</small>` : ''}
+        </div>
         <div class="cx-bill"><span>${b.m}월 ${b.d}일 결제 예정${b.partial ? ' (지금까지)' : ''}</span><b class="tool-num">${won(b.v)}원</b><small>${+b.a.slice(5, 7)}/${+b.a.slice(8)} ~ ${+b.b.slice(5, 7)}/${+b.b.slice(8)} 사용분 ${b.n}건</small></div>
-        <div class="cx-perf"><span>${S.m}월 실적 <b class="tool-num">${won(used)}원</b>${info.perf ? ` / ${compact(info.perf)}` : ''}</span>
-          ${info.perf ? `<span class="cb-bar"><i style="width:${pct}%;${pct >= 100 ? 'background:var(--inc)' : ''}"></i></span><small>${used >= info.perf ? '혜택 조건을 채웠어요 ✓' : `${won(info.perf - used)}원 더 쓰면 혜택 조건 달성`}</small>` : `<small>${S.readOnly ? '' : '설정에서 혜택 실적 기준을 넣으면 얼마나 남았는지 알려 드려요'}</small>`}</div>
       </div>`;
     }).join('')}
-    <p class="hint">결제 예정액은 이 가계부에 '카드'로 기록하고 카드를 고른 내역으로 계산해요. 실제 청구서와 조금 다를 수 있어요.</p>
+    <p class="hint">실적과 결제 예정액은 이 가계부에 '카드'로 기록하고 카드를 고른 내역으로 계산해요. 환불은 실적에서 빼요. 카드사의 실제 실적과 조금 다를 수 있으니, 실적에서 빠지는 분류(관리비·세금 등)를 설정에서 골라 주세요.</p>
   </div>`;
 };
+S.ceKind = null; S.ceEx = null; S.ceBy = 'month';
 function cardEditHTML(c, info){
   const days = n => Array.from({ length: n }, (_, i) => i + 1);
+  const d = S.ceDraft && S.ceDraft.k === c.k ? S.ceDraft : null;   // 화면이 다시 그려져도 입력 중인 값은 지켜요
+  const tiers = d ? d.tiers.map(t => ({ ...t })) : cardTiers(info); while (tiers.length < 3) tiers.push({ v: 0, memo: '' });
+  if (d) info = { ...info, payDay: d.payDay, startDay: d.startDay };
+  if (!S.ceEx) S.ceEx = new Set(info.exclude || []);
   return `<div class="card cardx edit" style="--cx:var(--c${c.c})">
-    <div class="cx-top"><span class="cx-chip"></span><span class="cx-n"><b>${esc(c.n)}</b><small>카드 정보</small></span></div>
-    <span class="flabel">종류</span><div class="pill-tog vp-seg"><button data-action="ckind" data-v="credit" aria-pressed="${info.kind !== 'check'}">신용카드</button><button data-action="ckind" data-v="check" aria-pressed="${info.kind === 'check'}">체크카드</button></div>
+    <div class="cx-top"><span class="cx-chip"></span><span class="cx-n"><b>${esc(c.n)}</b><small>카드 정보와 실적 목표</small></span></div>
+    <span class="flabel">종류</span><div class="pill-tog vp-seg"><button data-action="ckind" data-v="credit" aria-pressed="${(S.ceKind || info.kind) !== 'check'}">신용카드</button><button data-action="ckind" data-v="check" aria-pressed="${(S.ceKind || info.kind) === 'check'}">체크카드</button></div>
     <div class="frow"><div><label class="flabel" for="ce-pay">결제일</label><select class="inp" id="ce-pay">${days(31).map(d => `<option value="${d}" ${d === info.payDay ? 'selected' : ''}>매달 ${d}일</option>`).join('')}</select></div>
       <div><label class="flabel" for="ce-start">이용 기간 시작일</label><select class="inp" id="ce-start">${days(28).map(d => `<option value="${d}" ${d === info.startDay ? 'selected' : ''}>${d === 1 ? '전월 1일 ~ 말일' : `${d}일부터 한 달`}</option>`).join('')}</select></div></div>
-    <label class="flabel" for="ce-perf">혜택 실적 기준 (한 달)</label><input class="inp num" id="ce-perf" inputmode="numeric" placeholder="예: 300,000 · 없으면 비워 두세요" value="${info.perf ? fmtInput(info.perf) : ''}">
-    <p class="hint" style="margin:8px 0 0">카드사 앱이나 명세서의 '이용 기간'을 보고 맞춰 주세요. 보통 14일 결제는 전월 1일~말일 사용분이에요.</p>
+    <span class="flabel">실적 목표 금액 <small>(한 달 · 최대 3단계)</small></span>
+    <div class="ce-tiers">${tiers.map((t, i) => `<div class="ce-tier"><label class="sr" for="ce-t${i}">${i + 1}단계 목표 금액</label><input class="inp num ce-tv" id="ce-t${i}" inputmode="numeric" placeholder="${['예: 300,000', '예: 700,000', '예: 1,000,000'][i]}" value="${t.v ? fmtInput(t.v) : ''}">
+      <label class="sr" for="ce-m${i}">${i + 1}단계 혜택 메모</label><input class="inp" id="ce-m${i}" maxlength="30" placeholder="${['혜택 (예: 커피 10% 할인)', '혜택 (예: 통신비 1만 원 할인)', '혜택 (선택)'][i]}" value="${esc(t.memo)}"></div>`).join('')}</div>
+    <p class="hint" style="margin:6px 0 0">목표가 하나라면 첫 줄만 채우세요. 비워 두면 목표 없이 쓴 금액만 보여요.</p>
+    <span class="flabel">실적 세는 기간</span><div class="pill-tog vp-seg"><button data-action="ceby" data-v="month" aria-pressed="${(S.ceBy || info.perfBy) !== 'bill'}">매달 1일 ~ 말일</button><button data-action="ceby" data-v="bill" aria-pressed="${(S.ceBy || info.perfBy) === 'bill'}">결제 이용 기간과 같게</button></div>
+    <span class="flabel">실적에서 빼는 분류 <small>(카드사가 실적으로 안 쳐 주는 것)</small></span>
+    <div class="fv-cats ce-ex">${activeCats('expense').map(k => `<button class="chip" data-action="ceex" data-k="${k.k}" aria-pressed="${S.ceEx.has(k.k)}">${esc(k.n)}</button>`).join('')}</div>
+    <p class="hint" style="margin:8px 0 0">카드사 앱이나 명세서의 '이용 기간'과 '실적 제외 항목'을 보고 맞춰 주세요. 보통 14일 결제는 전월 1일~말일 사용분이에요.</p>
     <div class="sh-foot" style="position:static;padding:14px 0 0;background:none"><button class="btn ghost" data-action="cardcancel">취소</button><button class="btn primary" data-action="cardsave" data-k="${esc(c.k)}">저장</button></div>
   </div>`;
 }
-S.ceKind = null;
-ACT.cardedit = el => { S.cardEdit = el.dataset.k; S.ceKind = cardInfo(el.dataset.k).kind; render(); };
-ACT.cardcancel = () => { S.cardEdit = null; render(); };
+ACT.cardedit = el => { const i = cardInfo(el.dataset.k); S.cardEdit = el.dataset.k; S.ceDraft = null; S.ceKind = i.kind; S.ceEx = new Set(i.exclude || []); S.ceBy = i.perfBy === 'bill' ? 'bill' : 'month'; if (S.view !== 'tools' || S.tool !== 'cards') { S.view = 'tools'; S.tool = 'cards'; } render(); setTimeout(() => { const t = $('#ce-t0'); if (t) t.scrollIntoView({ block: 'center' }); }, 0); };
+ACT.cardcancel = () => { S.cardEdit = null; S.ceEx = null; S.ceDraft = null; render(); };
 ACT.ckind = el => { S.ceKind = el.dataset.v; $$('[data-action="ckind"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.ceKind))); };
+ACT.ceby = el => { S.ceBy = el.dataset.v; $$('[data-action="ceby"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.ceBy))); };
+ACT.ceex = el => { const k = el.dataset.k; if (!S.ceEx) S.ceEx = new Set(); S.ceEx.has(k) ? S.ceEx.delete(k) : S.ceEx.add(k); el.setAttribute('aria-pressed', String(S.ceEx.has(k))); };
 ACT.cardsave = el => {
   const k = el.dataset.k;
-  const info = { kind: S.ceKind || 'credit', payDay: +$('#ce-pay').value || 14, startDay: +$('#ce-start').value || 1, perf: +$('#ce-perf').value.replace(/\D/g, '') || 0 };
-  S.cardEdit = null;
-  putPrefs({ cardInfo: { ...(prefs().cardInfo || {}), [k]: info } }).then(() => toast('카드 정보를 저장했어요'));
+  const seen = new Set(), tiers = [0, 1, 2].map(i => ({ v: +($(`#ce-t${i}`).value || '').replace(/\D/g, '') || 0, memo: ($(`#ce-m${i}`).value || '').trim().slice(0, 30) }))
+    .filter(t => t.v > 0 && !seen.has(t.v) && seen.add(t.v)).sort((a, b) => a.v - b.v);
+  const info = { ...cardInfo(k), kind: S.ceKind || 'credit', payDay: +$('#ce-pay').value || 14, startDay: +$('#ce-start').value || 1,
+    tiers, perf: tiers.length ? tiers[0].v : 0, perfBy: S.ceBy === 'bill' ? 'bill' : 'month', exclude: [...(S.ceEx || [])] };
+  S.cardEdit = null; S.ceEx = null; S.ceDraft = null;
+  putPrefs({ cardInfo: { ...(prefs().cardInfo || {}), [k]: info } }).then(() => toast(tiers.length ? `실적 목표 ${tiers.map(t => compact(t.v)).join(' · ')}을 저장했어요` : '카드 정보를 저장했어요'));
 };
-document.addEventListener('input', e => { if (e.target && e.target.id === 'ce-perf') { const r = e.target.value.replace(/\D/g, '').slice(0, 10); e.target.value = r ? fmtInput(+r) : ''; } });
+document.addEventListener('input', e => { if (e.target && (e.target.id === 'ce-perf' || /^ce-t\d$/.test(e.target.id))) { const r = e.target.value.replace(/\D/g, '').slice(0, 10); e.target.value = r ? fmtInput(+r) : ''; } });
+function keepCeDraft(e){
+  if (!e.target || !/^ce-(t|m)\d$|^ce-(pay|start)$/.test(e.target.id || '') || !S.cardEdit || !$('#ce-t0')) return;
+  S.ceDraft = { k: S.cardEdit, payDay: +$('#ce-pay').value || 14, startDay: +$('#ce-start').value || 1, tiers: [0, 1, 2].map(i => ({ v: +($(`#ce-t${i}`).value || '').replace(/\D/g, '') || 0, memo: $(`#ce-m${i}`).value || '' })) };
+}
+document.addEventListener('input', keepCeDraft); document.addEventListener('change', keepCeDraft);
+
+/* 홈 칸 · 확인할 일 */
+function cardPerfList(y = now.getFullYear(), m = now.getMonth() + 1){
+  return activeCards().map(c => ({ c, p: cardPerf(c.k, y, m) })).filter(x => x.p.tiers.length);
+}
+function cardPerfTodos(){
+  if (!isThisMonth()) return [];
+  return cardPerfList().filter(x => x.p.next && x.p.daysLeft > 0 && x.p.daysLeft <= 7 && x.p.left <= x.p.next.v * 0.4)
+    .map(x => ({ w: 7.8, tag: '카드', t: `${esc(x.c.n)} ${compact(x.p.next.v)} 실적까지 <b>${won(x.p.left)}원</b> 남았어요`, sub: `실적 기간이 ${x.p.daysLeft}일 남았어요${x.p.next.memo ? ` · ${esc(x.p.next.memo)}` : ''}`, btn: '카드 실적 보기', act: 'data-action="tool" data-v="cards"' }));
+}
 
 /* ---------- 연말정산 (신용카드 등 소득공제) ---------- */
 // 2025년 기준 규정: 총급여 25% 초과분부터 · 신용카드 15% · 체크카드/현금영수증 30% · 기본 한도 300만(총급여 7천만 이하)/250만
@@ -5508,6 +5667,7 @@ const HOME_W = [
   { k: 'today', n: '하루에 쓸 돈' },
   { k: 'budget', n: '예산' },
   { k: 'todo', n: '확인할 일', s: 2 },
+  { k: 'cardperf', n: '카드 실적', s: 2 },
   { k: 'week', n: '이번 주 지출', s: 2 },
   { k: 'cats', n: '어디에 썼나' },
   { k: 'compare', n: '지난달과 비교' },
@@ -5563,6 +5723,7 @@ function homeTodos(mt){
       out.push({ w: 7.5, tag: '결제', t: `7일 안에 반복 결제 <b>${up.length}건 · ${won(sum)}원</b>이 있어요`, sub: up.slice(0, 3).map(x => `${+x.date.slice(8)}일 ${esc(x.r.memo || catOf(x.r.category).n)}`).join(' · '), btn: '내역에서 보기', act: 'data-action="view" data-view="list"' });
     }
   }
+  try { for (const x of cardPerfTodos()) out.push(x); } catch(e) {}
   const bk = backupNeed();
   if (bk) out.push({ w: 6.5, tag: '백업', t: `${bk}. 백업 파일을 저장해 두세요.`, btn: '지금 백업', act: 'data-action="exportJson"', btn2: '나중에', act2: 'data-action="bksnooze"' });
   return out.sort((a, b) => b.w - a.w);
@@ -5602,6 +5763,15 @@ const HOME_R = {
         <span class="td-tag">${x.tag}</span><span class="td-main"><span class="td-t">${x.t}</span>${x.sub ? `<small>${x.sub}</small>` : ''}</span>
         <span class="td-acts"><button class="td-btn" ${x.act}>${x.btn}</button>${x.btn2 ? `<button class="td-btn ghost" ${x.act2}>${x.btn2}</button>` : ''}</span></li>`).join('')}</ul>`
       + (list.length > 3 ? `<button class="hw-more" data-action="hometodoall">${S.homeTodoAll ? '접기' : `${list.length - 3}개 더 보기`}</button>` : '');
+  },
+  cardperf(){
+    if (!activeCards().length) return '';
+    const list = cardPerfList(S.y, S.m);
+    if (!list.length) return S.readOnly ? '' : hwHead('카드 실적', 'data-action="tool" data-v="cards"') + hwSub('카드마다 실적 목표 금액을 정하면, 목표까지 얼마 남았는지 여기서 바로 보여 드려요.') + `<button class="fchip hw-cta" data-action="tool" data-v="cards">실적 목표 정하기</button>`;
+    const done = list.filter(x => !x.p.next).length;
+    return hwHead(`${S.m}월 카드 실적`, 'data-action="tool" data-v="cards"', `${done}/${list.length}장 달성`) + `<ul class="hcp">${list.slice(0, 4).map(({ c, p }) => `<li style="--cx:var(--c${c.c})">
+        <span class="hcp-top"><span class="hcp-n"><i></i>${esc(c.n)}</span><b class="num">${won(p.used)}원</b></span>${perfTrack(p, c.n)}
+        <small class="${p.next ? '' : 'ok'}">${perfMsg(p, true)}${p.next && p.daysLeft && isThisMonth() ? ` · ${p.daysLeft}일 남음` : ''}${p.next && p.next.memo ? ` · ${esc(p.next.memo)}` : ''}</small></li>`).join('')}</ul>`;
   },
   week(mt){
     if (!isThisMonth()) {
@@ -6260,6 +6430,7 @@ function renderForm(){
       : `<button class="cchip add" data-action="editcards">+ 카드 등록하기</button>`;
   }
   renderFormExtras();
+  try { renderCardPerfHint(); } catch(e) {}
 }
 $('#f-day').innerHTML = Array.from({ length: 31 }, (_, i) => `<option value="${i+1}">${i+1}일${i >= 28 ? ' (없는 달은 말일)' : ''}</option>`).join('');
 function fillForm(){
@@ -6394,7 +6565,8 @@ async function saveForm(){
     closeSheet(); buzz();
     const [y,m] = F.date.split('-').map(Number);
     if (y !== S.y || m !== S.m) { S.y = y; S.m = m; S.selDay = F.date; render(); }
-    toast(repeat ? `저장하고 매달 ${+F.date.slice(8)}일 반복을 등록했어요` : mine ? (S.view === 'mine' ? (F.id ? '수정했어요' : '저장했어요') : '나만 관리에 저장했어요') : F.id ? '수정했어요' : '저장했어요');
+    let pn = ''; try { pn = cardPerfNote(tx); } catch(e) {}
+    toast((repeat ? `저장하고 매달 ${+F.date.slice(8)}일 반복을 등록했어요` : mine ? (S.view === 'mine' ? (F.id ? '수정했어요' : '저장했어요') : '나만 관리에 저장했어요') : F.id ? '수정했어요' : '저장했어요') + pn);
     if (repeat) runRecurring();
   } catch(e) {
     if (writeRefused(e)) return; err.textContent = '저장하지 못했어요. 연결을 확인한 뒤 다시 눌러 주세요.'; err.hidden = false;
@@ -7536,7 +7708,8 @@ async function recordInbox(id, quiet){
   const base = { ...e, amount: p.amount, date: p.date, createdAt: x.at || Date.now(), src: 'alert', ...(p.time ? { time: p.time } : {}) };
   if (p.months > 1 && e.type === 'expense') await putInstallments(base, p.months); else await putTx(base);
   await removeInbox(id);
-  if (!quiet) toast(`${p.merchant || (e.type === 'income' ? '입금' : '결제')} ${won(p.amount)}원을 기록했어요`);
+  let pn = ''; if (!quiet && !(p.months > 1)) { try { pn = cardPerfNote(base); } catch(err) {} }
+  if (!quiet) toast(`${p.merchant || (e.type === 'income' ? '입금' : '결제')} ${won(p.amount)}원을 기록했어요${pn}`);
   return true;
 }
 async function recordAllInbox(){
