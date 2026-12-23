@@ -1023,7 +1023,63 @@ body.toolview .wrap{max-width:980px}
 .tx-legend b{color:var(--ink)}
 .tx-t th small{color:var(--muted);font-weight:500;margin-left:4px}
 .tx-t tbody th{width:auto}
-/* ---------- import ---------- */
+
+/* ===== 파일로 기록하기 ===== */
+.imp-drop{border:2px dashed transparent;position:relative}
+.imp-drop.over{border-color:var(--brass);background:var(--brass-soft)}
+.imp-pick{flex:none;margin-top:6px;padding:0 26px;display:inline-flex;align-items:center;cursor:pointer}
+.imp-drop input:focus-visible ~ .imp-dnd,.imp-pick:focus-within{outline:2px solid var(--brass)}
+.imp-dnd{display:none;font-size:12.5px;color:var(--muted);margin-top:4px}
+@media (hover:hover) and (min-width:760px){ .imp-dnd{display:block} }
+.imp-err{margin:0 4px}
+.imp-to{display:flex;align-items:center;gap:8px;margin:0;padding:10px 14px;border-radius:14px;background:var(--surface-2);font-size:13.5px;color:var(--ink)}
+.imp-to.me{background:var(--brass-soft)}
+.imp-to > span{flex:1;min-width:0}
+.imp-to svg{width:17px;height:17px;flex:none;color:var(--brass)}
+.imp-sum{display:flex;flex-direction:column;gap:10px}
+.imp-sum .sec-title,.imp-past b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.imp-sum .st-head .link{flex:none}
+.imp-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.imp-big b{font-family:var(--f-num);font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.imp-big span{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.imp-tot{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.imp-tot b{color:var(--ink);font-variant-numeric:tabular-nums}
+.imp-tot b.inc{color:var(--inc)}
+.imp-why{margin:0}
+.imp-go{flex:none;width:100%}
+.imp-fh{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;min-height:44px}
+.imp-fh > span:first-child{min-width:0;display:flex;flex-direction:column;gap:2px}
+.imp-fh b{font-size:15.5px}
+.imp-fh small{font-size:13px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.imp-fh .chev{font-size:22px;color:var(--muted);flex:none}
+.imp-sheets{display:flex;flex-wrap:wrap;gap:8px}
+.imp-sheets .chip{min-height:40px}
+:root .imp-sheets .chip[aria-pressed="true"]{background:var(--brass-soft);color:var(--brass);box-shadow:inset 0 0 0 1.5px var(--brass);font-weight:700}
+.imp-maps{display:grid;gap:8px;margin-top:10px}
+@media (min-width:760px){ .imp-maps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px} }
+.imp-maps label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center;font-size:14.5px}
+.imp-maps label > span{min-width:0;overflow-wrap:anywhere}
+.imp-maps small{display:block;font-size:12.5px;color:var(--muted)}
+.imp-list{list-style:none;margin:6px 0 0;padding:0}
+.imp-list li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.imp-list li:first-child{border-top:0}
+.imp-list input[type=checkbox]{width:20px;height:20px;accent-color:var(--brass);margin:0}
+.imp-list .im{min-width:0;display:flex;flex-direction:column;gap:1px;cursor:pointer}
+.imp-list .im b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.imp-list .im small{font-size:12.5px;color:var(--muted)}
+.imp-list .im em{font-style:normal;color:var(--exp)}
+.imp-list .ia{font-size:15px;font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.imp-list .ia small{display:block;font-size:11.5px;font-weight:400}
+.imp-list .ia.inc{color:var(--inc)}
+.imp-list .ic{grid-column:2/-1;justify-self:start;max-width:100%;min-height:36px;padding:4px 28px 4px 10px;border:1px solid var(--line);border-radius:10px;background-color:var(--surface);color:var(--ink);font:inherit;font-size:13.5px}
+.imp-list li.off .im b,.imp-list li.off .ia{color:var(--muted);font-weight:400}
+@media (min-width:760px){ .imp-list li{grid-template-columns:24px minmax(0,1fr) 170px 130px} .imp-list .ic{grid-column:3;grid-row:1;justify-self:stretch} .imp-list .ia{grid-column:4;grid-row:1} }
+.imp-past{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.imp-past > span{min-width:0;display:flex;flex-direction:column}
+.imp-past small{font-size:12.5px;color:var(--muted)}
+.imp-past button{flex:none}
+body.hidemoney :is(.imp-tot b,.imp-list .ia){filter:blur(7px)}
+.ae-hint{font-size:13px;color:var(--muted);margin:6px 2px 0;line-height:1.5}
 .imp-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
 .imp-grid label{display:block;min-width:0}
 .imp-grid .flabel{margin-top:8px}
@@ -1343,7 +1399,7 @@ button.hw-h:hover .hw-go{color:var(--ink)}
 .hw-rows.plan{margin:2px 0 0;border-radius:14px}
 .hw-rows .day{margin:0}
 /* 바로 가기 */
-.hq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.hq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .hq button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px;border-radius:12px;font-size:12px;color:var(--ink);min-height:44px;line-height:1.25;text-align:center}
 .hq button:hover{background:var(--surface-2)}
 .hq .tool-ic{width:34px;height:34px}
@@ -1489,6 +1545,7 @@ body.clean .day > .rows:not(.plan){background:transparent;box-shadow:none;border
 body.clean .day > .rows:not(.plan) .tx{padding:11px 4px;gap:13px;border-radius:12px}
 body.clean .day > .rows:not(.plan) .swipe .tx{background:var(--bg)}
 body.clean .day > .rows:not(.plan) .swipe{border-radius:12px}
+body.clean .day > .rows:not(.plan) .sw-acts{clip-path:inset(1px 1px 1px 0 round 0 14px 14px 0)}
 body.clean .day > .rows:not(.plan) .tx+.tx::before, body.clean .day > .rows:not(.plan) .swipe+.swipe .tx::before{left:55px;right:4px}
 body.clean .rows.plan{border-width:1px;border-radius:16px}
 body.clean .seal{width:38px;height:38px;border-radius:50%}
@@ -1690,7 +1747,7 @@ body.clean .tl-row{padding:11px 16px}
     <button class="chip unit" data-action="funit" data-v="10000" title="입력한 숫자에 만을 곱해요 (12 → 120,000)">×만</button>
     <button class="chip" data-action="quick" data-v="0">지우기</button>
   </div>
-  <div class="paste-row" id="f-paste-row"><button class="link" data-action="pasteopen">알림 문구 붙여넣어 채우기</button></div>
+  <div class="paste-row" id="f-paste-row"><button class="link" data-action="pasteopen">알림 문구 붙여넣어 채우기</button><button class="link" data-action="tool" data-v="import">엑셀·가계부 파일 올리기</button></div>
   <div class="paste-box" id="f-paste-box" hidden>
     <textarea class="inp" id="f-paste" rows="3" placeholder="카드 승인 알림이나 문자를 여기에 붙여 넣으세요" aria-label="알림 문구"></textarea>
     <div class="paste-acts"><button class="btn-sm" data-action="pasteclose">닫기</button><button class="btn-sm primary-sm" data-action="pastefill">채우기</button></div>
@@ -1845,9 +1902,10 @@ body.clean .tl-row{padding:11px 16px}
 
   <div class="s-sec" data-tab="data">
     <h3>정리</h3>
-    <button class="s-row edit-only" data-action="tool" data-v="import"><span>은행·카드 거래내역 가져오기 (CSV)</span><span class="chev">›</span></button>
+    <button class="s-row edit-only" data-action="tool" data-v="import"><span>엑셀·가계부 파일 올려서 기록하기</span><span class="chev">›</span></button>
     <button class="s-row" data-action="tool" data-v="trash"><span>휴지통</span><span><b id="s-trash">—</b> <span class="chev">›</span></span></button>
     <button class="s-row" data-action="tool" data-v="print"><span>인쇄·PDF 보고서</span><span class="chev">›</span></button>
+    <p class="hint" id="s-reads" hidden></p>
   </div>
 
   <div class="s-sec" data-tab="view">
@@ -1913,6 +1971,7 @@ body.clean .tl-row{padding:11px 16px}
   <div id="ae-amount-wrap">
     <label class="flabel" id="ae-amount-label" for="ae-amount">지금 금액</label>
     <label class="amount-f" for="ae-amount" style="margin-top:0;padding-top:4px"><span class="cur">₩</span><input id="ae-amount" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="지금 금액"><span class="unit">원</span></label>
+    <p class="ae-hint" id="ae-amount-hint" hidden></p>
   </div>
   <div id="ae-auto-wrap" hidden>
     <label class="toggle-row" for="ae-auto"><span class="tl"><b id="ae-auto-t">매달 자동으로 늘어나요</b><span id="ae-auto-s"></span></span><input type="checkbox" class="switch" id="ae-auto"></label>
@@ -2226,17 +2285,131 @@ const LEDGER_KEY = 'sterling-shared-ledger';
 function pendingShare(){ try { return !!localStorage.getItem(LEDGER_KEY); } catch(e) { return false; } }
 const BOOK_KEY = 'ledger-book';
 let openSeq = 0, personalUnlockedUid = null;
-function wrapRoot(root){
-  // Writes land in the local cache at once and sync when online; don't make the UI wait for the server.
-  const soft = pr => { pr.catch(() => {}); return Promise.race([pr, new Promise(r => setTimeout(r, 1500))]); };
-  const wrapDoc = ref => ({ id: ref.id, set: d => soft(ref.set(d)), delete: () => soft(ref.delete()), onSnapshot: (n, e) => ref.onSnapshot(n, e) });
-  return {
-    collection: p => {
-      const c = root.collection(p);
-      return { doc: id => wrapDoc(id ? c.doc(id) : c.doc()), onSnapshot: (n, e) => c.onSnapshot({ includeMetadataChanges: true }, n, e) };
-    },
-    doc: p => { const [c, id] = p.split('/'); return wrapDoc(root.collection(c).doc(id)); }
+/* ---------- 묶음 저장 ----------
+   Firestore 무료 한도는 '읽은 문서 수'로 세요. 내역 1건을 문서 1개로 두면 3천 건짜리 가계부는 열 때마다 3천 번을 읽어요.
+   그래서 석 달치(자산 기록·용돈은 1년치)를 문서 하나에 모아 pk_* 칸에 둬요. 건마다 칸이 따로라 두 기기가 동시에 고쳐도 서로 덮어쓰지 않아요.
+   예전 방식으로 저장된 문서도 함께 읽고, 가계부 주인이 열었을 때 묶음으로 옮겨요(한 번에 옮기거나 전혀 안 옮기거나 둘 중 하나라 사라지지 않아요). */
+const PACKS = {
+  tx: b => { const d = String(b.date || ''); return /^\d{4}-\d{2}/.test(d) ? d.slice(0, 4) + 'q' + Math.ceil(+d.slice(5, 7) / 3) : 'etc'; },
+  asnap: (b, id) => { const y = String(b.date || id).slice(0, 4); return /^\d{4}$/.test(y) ? y : 'etc'; },
+  allow: b => { const y = String(b.date || '').slice(0, 4); return /^\d{4}$/.test(y) ? y : 'etc'; },
+  trash: () => 'all'
+};
+const PACK_MAX = 650000;   // 문서 하나의 한도(1MB)에 닿기 전에 다음 묶음으로 넘어가요
+const isPlain = v => v === null || typeof v !== 'object' || (Array.isArray(v) ? v.every(isPlain) : Object.getPrototypeOf(v) === Object.prototype && Object.values(v).every(isPlain));
+const soft = pr => { pr.catch(() => {}); return Promise.race([pr, new Promise(r => setTimeout(r, 1500))]); };   // 기기에 먼저 저장되고, 연결되면 서버로 가요
+/* 오늘 이 기기에서 읽은 횟수(어림) */
+const READ_KEY = 'ledger-reads';
+let readN = null;
+function readToday(){ if (!readN || readN.d !== TODAY) { try { readN = JSON.parse(localStorage.getItem(READ_KEY)); } catch(e) {} if (!readN || readN.d !== TODAY) readN = { d: TODAY, n: 0, open: 0 }; } return readN; }
+function countReads(n, open){ const r = readToday(); r.n += n; if (open) r.open += 1; try { localStorage.setItem(READ_KEY, JSON.stringify(r)); } catch(e) {} }
+function meter(){ let first = true; return s => { try { if (s.metadata && s.metadata.fromCache) return; if (first) { first = false; countReads(s.docs ? Math.max(1, s.size) : 1); } else if (s.docChanges) { const n = s.docChanges().length; if (n) countReads(n); } } catch(e) {} }; }
+
+function packCol(root, name){
+  const pc = root.collection('pk_' + name), lc = root.collection(name), bucketOf = PACKS[name], DEL = firebase.firestore.FieldValue.delete(), okKey = 'ledger-pk-ok:' + pc.path, te = new TextEncoder();
+  let packs = new Map(), legacy = new Map(), metaP = null, metaL = null, alive = false, timer = null, moved = new Set(), busy = false, cache = new Map();
+  let ok = false; try { ok = localStorage.getItem(okKey) === '1'; } catch(e) {}
+  const lenOf = (id, s) => te.encode(s).length + te.encode(id).length + 8;
+  const sizeOf = p => p.size === undefined ? (p.size = Object.entries(p.t).reduce((a, [id, s]) => a + lenOf(id, s), 0)) : p.size;
+  const where = id => { const l = []; for (const [k, p] of packs) if (Object.prototype.hasOwnProperty.call(p.t, id)) l.push(k); return l; };
+  const pick = (base, id, len) => {
+    for (const k of where(id)) if (k.split('~')[0] === base && !k.includes('~m') && (!packs.has(k) || sizeOf(packs.get(k)) + len < 950000)) return k;
+    for (let n = 1; ; n++) { const k = n === 1 ? base : base + '~' + n, p = packs.get(k); if (!p || sizeOf(p) + len < PACK_MAX) return k; }
   };
+  const note = (k, id, s) => { let p = packs.get(k); if (!p) packs.set(k, p = { t: {}, size: 0 }); const old = p.t[id]; if (old !== undefined) { sizeOf(p); p.size -= lenOf(id, old); } else sizeOf(p); if (s === null) delete p.t[id]; else { p.t[id] = s; p.size += lenOf(id, s); } };
+  const parse = s => { let o = cache.get(s); if (!o) { const { _w = 0, _m, ...v } = JSON.parse(s); o = { w: _w, v }; } return o; };
+  const emit = () => {
+    timer = null; if (!alive || !metaP || !metaL) return;
+    const m = new Map(), next = new Map();
+    for (const p of packs.values()) for (const id in p.t) { let o; try { o = parse(p.t[id]); } catch(e) { continue; } next.set(p.t[id], o); const h = m.get(id); if (!h || o.w > h.w) m.set(id, o); }
+    cache = next; for (const [id, o] of m) if (o.v._x) m.delete(id);   // 옮기는 동안 지운 표시
+    for (const [id, v] of legacy) m.set(id, { v });   // 예전 방식 문서는 예전 버전 앱이 나중에 적은 것이라 먼저 믿어요
+    const docs = [...m].map(([id, o]) => ({ id, data: () => o.v }));
+    alive.n({ docs, size: docs.length, metadata: { fromCache: metaP.fromCache || metaL.fromCache } });
+    if (legacy.size && !metaP.fromCache && !metaL.fromCache) setTimeout(migrate, 2500);
+  };
+  const soon = () => { if (!timer) timer = setTimeout(emit, 0); };
+  // id 하나를 저장(s)하거나 지우는(null) 데 필요한 일을 모아요
+  const plan = (id, body, w, out) => {
+    const at = where(id), put = (k, v) => { let u = out.get(k); if (!u) out.set(k, u = { f: {}, del: [] }); u.f[id] = v; note(k, id, v === DEL ? null : v); return u; };
+    // 예전 문서에서 옮겨 온 내역(_m)은 지운 뒤에도 표시를 남겨요. 뒤늦게 연결된 다른 기기가 옛 문서를 또 옮겨도 되살아나지 않아요
+    const had = legacy.has(id) || at.some(k => k.includes('~m') || k.startsWith('del') || /"_m":1/.test(packs.get(k).t[id].slice(-60)));
+    let u = null;
+    const s = body ? JSON.stringify({ ...body, ...(had ? { _m: 1 } : {}), _w: w }) : had ? JSON.stringify({ _x: 1, _m: 1, _w: w }) : '';
+    const k = s ? pick(body ? bucketOf(body, id) : 'del', id, lenOf(id, s)) : '';
+    for (const o of at) if (o !== k) u = put(o, DEL);
+    if (s) u = put(k, s);
+    if (legacy.has(id) || (!body && !at.length)) { if (!u) { u = out.get(''); if (!u) out.set('', u = { f: {}, del: [] }); } u.del.push(id); }
+  };
+  const fill = (b, k, u) => { if (k) b.set(pc.doc(k), { t: u.f }, { merge: true }); for (const id of u.del) b.delete(lc.doc(id)); };
+  const write = (id, body) => {
+    if (!ok) return soft(body ? lc.doc(id).set(body) : lc.doc(id).delete());   // 묶음 칸을 쓸 수 있는지 아직 모르면 예전 방식으로 안전하게
+    const out = new Map(); plan(id, body, Date.now(), out);
+    const b = FS.batch(); for (const [k, u] of out) fill(b, k, u); return soft(b.commit());
+  };
+  /* 예전 문서를 묶음으로 옮기기. 옮긴 것은 따로 이름 붙인 묶음(~m)에 시각 0으로 넣어서, 그사이 다른 기기가 고친 것이 있으면 늘 그쪽이 이겨요.
+     묶음에 넣기와 예전 문서 지우기를 한 번에 저장하니 도중에 끊겨도 내역이 사라지거나 두 번 나오지 않아요. */
+  async function migrate(){
+    if (busy || !alive || !ok || S.role !== 'owner' || S.readOnly || S.bulking || navigator.onLine === false) return;
+    busy = true;
+    try {
+      for (;;) {
+        while (timer) await new Promise(r => setTimeout(r, 20));   // 묶음과 예전 문서를 둘 다 받은 뒤에만 옮겨요
+        const ids = [...legacy].filter(([id, v]) => !moved.has(id) && isPlain(v)).map(([id, v]) => [bucketOf(v, id), id]).sort((a, b) => a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0).slice(0, 400);
+        if (!ids.length || !alive || navigator.onLine === false) break;
+        const b = FS.batch(), out = new Map();
+        for (const [base, id] of ids) {
+          const s = JSON.stringify({ ...legacy.get(id), _w: where(id).length ? Date.now() : 0 }), len = lenOf(id, s); let k = base + '~m';
+          for (let n = 2; packs.has(k) && sizeOf(packs.get(k)) + len > PACK_MAX; n++) k = base + '~m' + n;
+          let f = out.get(k); if (!f) out.set(k, f = {}); f[id] = s; note(k, id, s); moved.add(id); b.delete(lc.doc(id));
+        }
+        for (const [k, f] of out) b.set(pc.doc(k), { t: f }, { merge: true });
+        if (await Promise.race([b.commit().then(() => 'ok'), new Promise(r => setTimeout(r, 20000))]) !== 'ok') break;
+      }
+    } catch(e) { console.warn('pack', e && e.code); }
+    busy = false;
+  }
+  return {
+    doc: id => { const i = id || lc.doc().id; return { id: i, set: d => write(i, d), delete: () => write(i, null) }; },
+    onSnapshot: (n, e) => {
+      const me = { n }; alive = me; metaP = metaL = null; const mp = meter(), ml = meter();
+      const a = pc.onSnapshot({ includeMetadataChanges: true }, s => {
+        if (alive !== me) return; mp(s); packs = new Map(s.docs.map(d => [d.id, { t: { ...(d.data().t || {}) } }])); metaP = s.metadata;
+        if (!s.metadata.fromCache || packs.size) { if (!ok) { ok = true; try { localStorage.setItem(okKey, '1'); } catch(x) {} } }
+        soon();
+      }, err => { if (alive !== me) return; if (ok || packs.size) { e(err); return; } metaP = { fromCache: false }; soon(); });   // 처음부터 규칙이 막으면 예전 방식 그대로 써요
+      const b = lc.onSnapshot({ includeMetadataChanges: true }, s => { if (alive !== me) return; ml(s); legacy = new Map(s.docs.map(d => [d.id, d.data()])); for (const id of moved) if (!legacy.has(id)) moved.delete(id); metaL = s.metadata; soon(); }, e);
+      return () => { if (alive === me) alive = false; a(); b(); };
+    },
+    // 여러 건을 묶어서 한 번에 저장(body 있음)하거나 지워요
+    bulk: async (list, prog) => {
+      const jobs = []; S.bulking = true;
+      if (!ok) for (let i = 0; i < list.length; i += 250) { const part = list.slice(i, i + 250); jobs.push([part.length, b => { for (const x of part) if (x.body) b.set(lc.doc(x.id), x.body); else b.delete(lc.doc(x.id)); }]); }
+      else {
+        const w = Date.now(), units = [];
+        for (let i = 0; i < list.length; i += 400) { const out = new Map(); for (const x of list.slice(i, i + 400)) plan(x.id, x.body, w, out); units.push([Math.min(400, list.length - i), out]); }
+        for (const [n, out] of units) jobs.push([n, b => { for (const [k, u] of out) fill(b, k, u); }]);
+      }
+      let done = 0;
+      const run = async () => { while (jobs.length) {
+        const [n, f] = jobs.shift(), b = FS.batch(); f(b);
+        let late = false; const pr = b.commit(); pr.catch(() => { if (late) toast('일부를 저장하지 못했어요. 연결을 확인하고 다시 시도해 주세요'); });
+        await Promise.race([pr, new Promise(r => setTimeout(() => { late = true; r(); }, navigator.onLine === false ? 300 : 20000))]);
+        done += n; if (prog) prog(done);
+      } };
+      try { await Promise.all(ok ? [run()] : [run(), run(), run(), run()]); } finally { S.bulking = false; render(); }
+    }
+  };
+}
+function wrapRoot(root){
+  const wrapDoc = ref => ({ id: ref.id, set: d => soft(ref.set(d)), delete: () => soft(ref.delete()), onSnapshot: (n, e) => { const m = meter(); return ref.onSnapshot(s => { m(s); n(s); }, e); } });
+  const pk = {}, packOf = p => pk[p] || (pk[p] = packCol(root, p));
+  const col = p => {
+    if (PACKS[p]) return packOf(p);
+    const c = root.collection(p);
+    return { doc: id => wrapDoc(id ? c.doc(id) : c.doc()), onSnapshot: (n, e) => { const m = meter(); return c.onSnapshot({ includeMetadataChanges: true }, s => { m(s); n(s); }, e); } };
+  };
+  return { collection: col, doc: p => { const [c, id] = p.split('/'); return col(c).doc(id); }, bulk: (p, list, prog) => packOf(p).bulk(list, prog) };
 }
 // The personal ledger lives under personal/{uid}; only the new rules let the owner read it.
 async function checkPersonalRules(fs, uid){
@@ -2257,7 +2430,7 @@ async function openLedger(u){
     S.readOnly = false; S.role = null; S.errAction = null; S.errTitle = null; S.members = { viewers: [], editors: [] };
     if (u) {
       try { localStorage.removeItem(LOCAL_OK_KEY); } catch(e) {}
-      S.user = { email: u.email || '', name: u.displayName || '', uid: u.uid };
+      S.user = { email: u.email || '', name: u.displayName || '', uid: u.uid }; countReads(6, true);
       let book = 'home'; try { book = localStorage.getItem(BOOK_KEY) === 'me' ? 'me' : 'home'; } catch(e) {}
       S.book = book;
       document.body.classList.toggle('personal', book === 'me');
@@ -2394,6 +2567,7 @@ function subscribe(onTxError){
     mergeTx();
     S.mode = 'cloud';
     if (ready(snap)) txReady = true;
+    if (S.bulking) return;   // 여러 건을 저장하는 동안에는 끝난 뒤 한 번만 다시 그려요
     render();
     runRecurring();
   }, onTxError));
@@ -2469,6 +2643,11 @@ function mergeSnaps(){
     const cur = m.get(x.id);
     if (cur) cur.values = { ...cur.values, ...(x.values || {}) };
     else m.set(x.id, { ...x, values: { ...(x.values || {}) } });
+  }
+  // 한쪽만 기록한 날에는 다른 쪽의 가장 가까운 지난 금액을 이어 써요 (안 그러면 0원으로 보여요)
+  if (S._snMine.length && S._snShared.length) for (const src of [S._snShared, S._snMine]) {
+    const have = new Set(src.map(x => x.id)), old = src.filter(x => x.date).sort((a, b) => a.date < b.date ? -1 : 1);
+    for (const x of m.values()) if (!have.has(x.id)) { const p = old.filter(o => o.date < x.date).pop(); if (p) x.values = { ...(p.values || {}), ...x.values }; }
   }
   S.asnap = [...m.values()];
 }
@@ -2609,12 +2788,11 @@ async function migrateMine(){
   const home = FS.collection('users').doc(S.user.uid), pr = FS.collection('personal').doc(S.user.uid);
   try {
     const [t, a, sn] = await Promise.all(['mtx', 'massets', 'masnap'].map(c => home.collection(c).get()));
-    for (const d of t.docs) await pr.collection('tx').doc(d.id).set(d.data());
+    if (t.size) await db.bulk('tx', t.docs.map(d => ({ id: d.id, body: d.data() })));
     for (const d of a.docs) await pr.collection('assets').doc(d.id).set(d.data());
     for (const d of sn.docs) {
-      const ex = await pr.collection('asnap').doc(d.id).get();
-      const base = ex.exists ? ex.data() : {};
-      await pr.collection('asnap').doc(d.id).set({ ...base, ...d.data(), values: { ...(base.values || {}), ...(d.data().values || {}) } });
+      const { id: _i, ...base } = S._snShared.find(x => x.id === d.id) || {};
+      await db.collection('asnap').doc(d.id).set({ ...base, ...d.data(), values: { ...(base.values || {}), ...(d.data().values || {}) } });
     }
     for (const d of [...t.docs, ...a.docs, ...sn.docs]) await d.ref.delete();
     S.leftMine = { tx: 0, assets: 0 };
@@ -3122,6 +3300,7 @@ async function putItem(col, item){
   if (S.mode === 'cloud') await db.collection(col).doc(id).set(body);
   else { const arr = S[col]; const i = arr.findIndex(x => x.id === id); if (i >= 0) arr[i] = { ...item }; else arr.push({ ...item }); saveLocal(); render(); }
 }
+async function delItems(col, ids){ if (S.mode === 'cloud' && db.bulk) return db.bulk(col, ids.map(id => ({ id }))); return Promise.all(ids.map(id => delItem(col, id))); }
 async function delItem(col, id){
   if (S.mode === 'cloud') await db.collection(col).doc(id).delete();
   else { S[col] = S[col].filter(x => x.id !== id); saveLocal(); render(); }
@@ -3155,7 +3334,7 @@ function purgeTrash(){
   const old = S.trash.filter(x => (x.deletedAt || 0) < Date.now() - TRASH_DAYS * DAY);
   if (!old.length) return;
   purging = true;
-  Promise.all(old.map(x => S.mode === 'cloud' ? db.collection('trash').doc(x.id).delete() : null)).catch(() => {}).finally(() => { purging = false; });
+  (S.mode === 'cloud' ? delItems('trash', old.map(x => x.id)) : Promise.resolve()).catch(() => {}).finally(() => { purging = false; });
   if (S.mode !== 'cloud') { S.trash = S.trash.filter(x => !old.includes(x)); saveLocal(); }
 }
 
@@ -3259,7 +3438,7 @@ const TOOLS = [
   { k: 'cards', n: '카드 실적·결제', d: '혜택 조건과 결제 예정액', i: 'card' },
   { k: 'tax', n: '연말정산', d: '카드·현금 소득공제 미리 보기', i: 'receipt' },
   { k: 'kids', n: '자녀 용돈', d: '아이별 용돈과 사용 기록', i: 'kid' },
-  { k: 'import', n: '거래내역 가져오기', d: '은행·카드 엑셀(CSV) 불러오기', i: 'upload', edit: true },
+  { k: 'import', n: '파일로 기록하기', d: '엑셀·CSV·다른 가계부 파일 올리기', i: 'upload', edit: true },
   { k: 'print', n: '인쇄 보고서', d: '한 달 내역을 한 장으로', i: 'print' },
   { k: 'trash', n: '휴지통', d: '지운 내역 30일 보관', i: 'trash' },
   { k: 'backup', n: '자동 백업', d: '구글 드라이브에 매주 저장', i: 'cloud' }
@@ -3277,6 +3456,7 @@ function toolsView(){
   return `<div class="stack"><div class="tools-grid">${list.map(t => `<button class="tool" data-action="tool" data-v="${t.k}"><span class="tool-ic">${ico(t.i)}</span><b>${t.n}</b><small>${t.d}</small></button>`).join('')}</div></div>`;
 }
 function openTool(k){
+  if (openSheetEl) closeSheet();
   S.view = 'tools'; S.tool = k || null; S.searchOpen = false; S.q = ''; const q = $('#q'); if (q) q.value = '';
   render(); window.scrollTo({ top: 0 });
 }
@@ -4353,144 +4533,715 @@ ACT.taxcard = el => {
 document.addEventListener('change', e => { if (e.target && e.target.id === 'tx-cash') putPrefs({ taxCash: e.target.checked }); });
 document.addEventListener('input', e => { if (e.target && e.target.id === 'tx-salary') { const r = e.target.value.replace(/\D/g, '').slice(0, 12); e.target.value = r ? fmtInput(+r) : ''; } });
 
-/* ---------- 거래내역 가져오기 (CSV) ---------- */
-S.imp = null;
+/* ---------- 파일 읽기: 엑셀(xlsx·xls) · CSV · 웹 표 · 압축파일 → 표(시트) 목록 ----------
+   파일은 이 기기 안에서만 읽어요. 어디로도 보내지 않아요. */
+const fileErr = msg => Object.assign(new Error(msg), { user: true });
+const PW_MSG = '비밀번호가 걸린 파일이에요. 엑셀에서 파일을 열어 비밀번호를 없앤 뒤 다시 저장해서 올려 주세요.';
+function inflateSlow(src, size){            // DecompressionStream 이 없는 오래된 브라우저용
+  let out = new Uint8Array(size || src.length * 4), op = 0, ip = 0, bb = 0, bn = 0;
+  const bits = n => { while (bn < n) { bb |= (src[ip++] || 0) << bn; bn += 8; } const v = bb & ((1 << n) - 1); bb >>>= n; bn -= n; return v; };
+  const put = b => { if (op >= out.length) { const o = new Uint8Array(out.length * 2 + 1024); o.set(out); out = o; } out[op++] = b; };
+  const tree = lens => { const cnt = new Uint16Array(16), off = new Uint16Array(16), sym = new Uint16Array(lens.length); for (const l of lens) cnt[l]++; cnt[0] = 0; for (let i = 1; i < 16; i++) off[i] = off[i - 1] + cnt[i - 1]; lens.forEach((l, i) => { if (l) sym[off[l]++] = i; }); return { cnt, sym }; };
+  const dec = t => { let code = 0, first = 0, idx = 0; for (let l = 1; l < 16; l++) { code |= bits(1); const c = t.cnt[l]; if (code - c < first) return t.sym[idx + (code - first)]; idx += c; first += c; first <<= 1; code <<= 1; } throw fileErr('압축을 풀지 못했어요.'); };
+  const LB = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258], LX = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+  const DB = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577], DX = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  const fixL = tree([...Array(144).fill(8), ...Array(112).fill(9), ...Array(24).fill(7), ...Array(8).fill(8)]), fixD = tree(Array(30).fill(5));
+  for (let last = 0; !last;) {
+    last = bits(1); const type = bits(2);
+    if (type === 0) { bb = 0; bn = 0; const n = src[ip] | src[ip + 1] << 8; ip += 4; for (let i = 0; i < n; i++) put(src[ip++]); continue; }
+    if (type === 3) throw fileErr('압축을 풀지 못했어요.');
+    let L = fixL, D = fixD;
+    if (type === 2) {
+      const nl = bits(5) + 257, nd = bits(5) + 1, nc = bits(4) + 4, cl = Array(19).fill(0), ord = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+      for (let i = 0; i < nc; i++) cl[ord[i]] = bits(3);
+      const ct = tree(cl), ls = [];
+      while (ls.length < nl + nd) { const s = dec(ct); if (s < 16) ls.push(s); else { const p = s === 16 ? ls[ls.length - 1] : 0; let r = s === 16 ? 3 + bits(2) : s === 17 ? 3 + bits(3) : 11 + bits(7); while (r--) ls.push(p); } }
+      L = tree(ls.slice(0, nl)); D = tree(ls.slice(nl, nl + nd));
+    }
+    for (;;) { const s = dec(L); if (s === 256) break; if (s < 256) { put(s); continue; } const n = LB[s - 257] + bits(LX[s - 257]), ds = dec(D), d = DB[ds] + bits(DX[ds]); for (let i = 0; i < n; i++) put(out[op - d]); }
+  }
+  return out.slice(0, op);
+}
+async function inflate(u8, size){
+  if (typeof DecompressionStream === 'function') { try { return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); } catch(e) {} }
+  return inflateSlow(u8, size);
+}
+function openZip(u8){
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength); let e = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65600); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw fileErr('파일이 손상된 것 같아요. 다시 내려받아 올려 주세요.');
+  const n = dv.getUint16(e + 10, true), m = new Map(); let p = dv.getUint32(e + 16, true), locked = false;
+  for (let i = 0; i < n && p + 46 <= u8.length && dv.getUint32(p, true) === 0x02014b50; i++) {
+    const fl = dv.getUint16(p + 8, true), nl = dv.getUint16(p + 28, true), nb = u8.subarray(p + 46, p + 46 + nl);
+    let name; try { name = new TextDecoder('utf-8', { fatal: true }).decode(nb); } catch(x) { name = new TextDecoder('euc-kr').decode(nb); }
+    if (fl & 1) locked = true;
+    m.set(name.replace(/\\/g, '/'), { method: dv.getUint16(p + 10, true), cs: dv.getUint32(p + 20, true), us: dv.getUint32(p + 24, true), off: dv.getUint32(p + 42, true) });
+    p += 46 + nl + dv.getUint16(p + 30, true) + dv.getUint16(p + 32, true);
+  }
+  const key = k => m.has(k) ? k : [...m.keys()].find(x => x.toLowerCase() === k.toLowerCase());
+  return { names: [...m.keys()], locked, has: k => !!key(k), get: async k => {
+    const f = m.get(key(k)); if (!f) return null;
+    if (f.us > 150e6) throw fileErr('파일이 너무 커요. 기간을 나눠서 올려 주세요.');
+    const s = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true), raw = u8.subarray(s, s + f.cs);
+    return f.method === 0 ? raw : inflate(raw, f.us);
+  } };
+}
+/* 날짜 서식 판별 · 엑셀 날짜 숫자 → 글자 */
+function fmtKind(id, code){
+  if ((id >= 14 && id <= 17) || id === 22 || (id >= 27 && id <= 36) || (id >= 50 && id <= 58)) return 'date';
+  if ((id >= 18 && id <= 21) || (id >= 45 && id <= 47)) return 'time';
+  if (!code) return '';
+  const c = code.split(';')[0].replace(/"[^"]*"/g, '').replace(/\[(h+|m+|s+)\]/gi, '$1').replace(/\[[^\]]*\]/g, '').replace(/\\./g, '').replace(/general|standard/gi, '').toLowerCase();
+  if (/[yd]/.test(c) || (/m/.test(c) && !/[hs]/.test(c))) return 'date';
+  return /[hs]/.test(c) ? 'time' : '';
+}
+function xlDateStr(n, kind, d1904){
+  const day = Math.floor(n + 1e-9), min = Math.round((n - day) * 1440), hm = min > 0 && min < 1440 ? `${pad(Math.floor(min / 60))}:${pad(min % 60)}` : '';
+  if (kind === 'time' && day < 1) return hm || '00:00';
+  if (day < 1 || day > 90000) return n;
+  return new Date(Date.UTC(1899, 11, 30) + (day + (d1904 ? 1462 : 0)) * 86400000).toISOString().slice(0, 10) + (hm ? ' ' + hm : '');
+}
+const isNumTxt = v => typeof v === 'number' || /^[-+₩￦(△▲]?\s*[\d,.]+\s*[)원%]?$/.test(String(v).trim());
+function squareRows(rows, merges){          // 빈칸 채우기 + 가로로 합친 머리글 펼치기
+  const w = Math.min(120, rows.reduce((m, r) => Math.max(m, r ? r.length : 0), 0)), out = [];
+  for (let i = 0; i < rows.length; i++) { const r = rows[i] || [], o = new Array(w); for (let j = 0; j < w; j++) { const v = r[j]; o[j] = v === undefined || v === null ? '' : typeof v === 'string' ? v.replace(/[\u00a0\s]+/g, ' ').trim() : v; } out.push(o); }
+  for (const [r1, , c1, c2] of merges || []) { const r = out[r1]; if (!r || c2 <= c1) continue; const v = r[c1]; if (v !== '' && typeof v === 'string' && !isNumTxt(v)) for (let c = c1 + 1; c <= Math.min(c2, w - 1); c++) if (r[c] === '') r[c] = v; }
+  return out;
+}
+async function readXlsx(zip){
+  const xml = async n => { const b = await zip.get(n); return b ? new DOMParser().parseFromString(new TextDecoder().decode(b), 'application/xml') : null; };
+  const els = (n, t) => n ? [...n.getElementsByTagNameNS('*', t)] : [];
+  const wb = await xml('xl/workbook.xml'), rels = new Map();
+  for (const r of els(await xml('xl/_rels/workbook.xml.rels'), 'Relationship')) { const t = r.getAttribute('Target') || ''; rels.set(r.getAttribute('Id'), t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, '')); }
+  const sst = els(await xml('xl/sharedStrings.xml'), 'si').map(si => els(si, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join(''));
+  const st = await xml('xl/styles.xml'), codes = new Map(); for (const f of els(st, 'numFmt')) codes.set(+f.getAttribute('numFmtId'), f.getAttribute('formatCode') || '');
+  const xfs = els(els(st, 'cellXfs')[0], 'xf').map(x => { const id = +x.getAttribute('numFmtId') || 0; return fmtKind(id, codes.get(id)); });
+  const d1904 = els(wb, 'workbookPr').some(x => /^(1|true)$/.test(x.getAttribute('date1904') || ''));
+  const colOf = ref => { let n = 0; for (const ch of ref) { const c = ch.charCodeAt(0); if (c < 65 || c > 90) break; n = n * 26 + c - 64; } return n - 1; };
+  const out = []; let k = 0;
+  for (const sh of els(wb, 'sheet')) {
+    k++; if (/hidden/i.test(sh.getAttribute('state') || '')) continue;
+    const rid = sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id') || sh.getAttribute('r:id') || [...sh.attributes].filter(a => a.localName === 'id').map(a => a.value)[0];
+    const doc = await xml(rels.get(rid) || `xl/worksheets/sheet${k}.xml`); if (!doc) continue;
+    const rows = []; let ri = -1;
+    for (const r of els(doc, 'row')) {
+      const ra = +r.getAttribute('r'); ri = ra ? ra - 1 : ri + 1; if (ri > 60000) break;
+      const row = rows[ri] = []; let ci = -1;
+      for (let c = r.firstElementChild; c; c = c.nextElementSibling) {
+        if (c.localName !== 'c') continue;
+        const ref = c.getAttribute('r'); ci = ref ? colOf(ref) : ci + 1; if (ci > 200) break;
+        const t = c.getAttribute('t'); let v = null, is = null;
+        for (let x = c.firstElementChild; x; x = x.nextElementSibling) { if (x.localName === 'v') v = x.textContent; else if (x.localName === 'is') is = els(x, 't').map(y => y.textContent).join(''); }
+        if (is !== null) row[ci] = is; else if (v === null || t === 'e') continue;
+        else if (t === 's') row[ci] = sst[+v] ?? ''; else if (t === 'str') row[ci] = v; else if (t === 'b') row[ci] = v === '1' ? 'O' : ''; else if (t === 'd') row[ci] = v.slice(0, 16).replace('T', ' ');
+        else { const n = Number(v), kd = xfs[+c.getAttribute('s') || 0]; row[ci] = !isFinite(n) ? v : kd ? xlDateStr(n, kd, d1904) : n; }
+      }
+    }
+    const mg = els(doc, 'mergeCell').map(m => { const [a, b] = (m.getAttribute('ref') || '').split(':'); if (!b) return null; return [+a.replace(/\D/g, '') - 1, +b.replace(/\D/g, '') - 1, colOf(a), colOf(b)]; }).filter(Boolean);
+    out.push({ name: sh.getAttribute('name') || `시트 ${k}`, rows: squareRows([...rows].map(r => r || []), mg) });
+  }
+  return out;
+}
+/* 옛 엑셀(.xls, 97~2003) */
+function readXls(u8){
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), U16 = p => dv.getUint16(p, true), U32 = p => dv.getUint32(p, true);
+  const ss = 1 << U16(30), ms = 1 << U16(32), at = s => (s + 1) * ss, END = 0xFFFFFFFA;
+  const dif = []; for (let i = 0; i < 109; i++) { const v = U32(76 + i * 4); if (v < END) dif.push(v); }
+  for (let s = U32(68), g = 0; s < END && g++ < 1000; s = U32(at(s) + ss - 4)) for (let i = 0; i < ss / 4 - 1; i++) { const v = U32(at(s) + i * 4); if (v < END) dif.push(v); }
+  const fat = []; for (const s of dif) for (let i = 0; i < ss / 4; i++) { const p = at(s) + i * 4; fat.push(p + 4 <= u8.length ? U32(p) : 0xFFFFFFFF); }
+  const cat = (start, size, tbl, src, unit, pos) => { const ch = []; for (let s = start, g = 0; s < END && g++ < 2e6; s = tbl[s]) ch.push(s); const o = new Uint8Array(ch.length * unit); ch.forEach((s, i) => o.set(src.subarray(pos(s), pos(s) + unit), i * unit)); return size === null ? o : o.subarray(0, size); };
+  const dir = cat(U32(48), null, fat, u8, ss, at), dd = new DataView(dir.buffer), ents = [];
+  for (let p = 0; p + 128 <= dir.length; p += 128) { const nl = dd.getUint16(p + 64, true); if (!nl) continue; let n = ''; for (let i = 0; i < nl - 2; i += 2) n += String.fromCharCode(dd.getUint16(p + i, true)); ents.push({ n, t: dir[p + 66], s: dd.getUint32(p + 116, true), z: dd.getUint32(p + 120, true) }); }
+  if (ents.some(e => /^Encrypt(ion|ed)/i.test(e.n))) throw fileErr(PW_MSG);
+  const ent = ents.find(e => e.n === 'Workbook') || ents.find(e => e.n === 'Book'); if (!ent) throw fileErr('엑셀 표를 찾지 못했어요. 엑셀 파일이 맞는지 확인해 주세요.');
+  let wb;
+  if (ent.z >= U32(56)) wb = cat(ent.s, ent.z, fat, u8, ss, at);
+  else { const root = ents.find(e => e.t === 5), mini = cat(root.s, null, fat, u8, ss, at), mfb = cat(U32(60), null, fat, u8, ss, at), mv = new DataView(mfb.buffer), mf = []; for (let i = 0; i + 4 <= mfb.length; i += 4) mf.push(mv.getUint32(i, true)); wb = cat(ent.s, ent.z, mf, mini, ms, s => s * ms); }
+  wb = wb.slice(); const W = new DataView(wb.buffer), w16 = p => W.getUint16(p, true), w32 = p => W.getUint32(p, true);
+  const v8 = w16(4) >= 0x600, kr = new TextDecoder('euc-kr');
+  const str = (p, len) => { if (!v8) return kr.decode(wb.subarray(p, p + len)); const wide = wb[p] & 1; let s = ''; for (let i = 0; i < len; i++) s += String.fromCharCode(wide ? w16(p + 1 + i * 2) : wb[p + 1 + i]); return s; };
+  const sheets = [], codes = new Map(), xf = []; let sst = [], d1904 = false;
+  const parseSST = segs => {
+    const out = [], n = segs[0][4] | segs[0][5] << 8 | segs[0][6] << 16; let si = 0, p = 8;
+    const byte = () => { while (p >= segs[si].length) { si++; p = 0; if (si >= segs.length) throw 0; } return segs[si][p++]; }, u16 = () => byte() | byte() << 8;
+    try { for (let i = 0; i < n; i++) {
+      let left = u16(); const fl = byte(), rich = fl & 8 ? u16() : 0, ext = fl & 4 ? u16() + u16() * 65536 : 0; let wide = fl & 1, s = '';
+      while (left > 0) { if (p >= segs[si].length) { si++; p = 0; if (si >= segs.length) break; wide = segs[si][p++] & 1; } if (wide) { s += String.fromCharCode(segs[si][p] | segs[si][p + 1] << 8); p += 2; } else s += String.fromCharCode(segs[si][p++]); left--; }
+      for (let j = rich * 4 + ext; j > 0; j--) byte(); out.push(s);
+    } } catch(e) {}
+    return out;
+  };
+  for (let p = 0; p + 4 <= wb.length;) {
+    const id = w16(p), len = w16(p + 2), q = p + 4; p = q + len;
+    if (id === 0x2F) throw fileErr(PW_MSG);
+    if (id === 0x85) { if (!(wb[q + 5] & 15)) sheets.push({ off: w32(q), hid: wb[q + 4] & 3, name: str(q + 7, wb[q + 6]) }); }
+    else if (id === 0x22) d1904 = w16(q) === 1;
+    else if (id === 0x41E) codes.set(w16(q), v8 ? str(q + 4, w16(q + 2)) : str(q + 3, wb[q + 2]));
+    else if (id === 0xE0) xf.push(w16(q + 2));
+    else if (id === 0xFC) { const segs = [wb.subarray(q, q + len)]; while (p + 4 <= wb.length && w16(p) === 0x3C) { const l = w16(p + 2); segs.push(wb.subarray(p + 4, p + 4 + l)); p += 4 + l; } sst = parseSST(segs); }
+    else if (id === 0x0A) break;
+  }
+  const kd = xf.map(i => fmtKind(i, codes.get(i)));
+  const rk = v => { let n; if (v & 2) n = v >> 2; else { const b = new DataView(new ArrayBuffer(8)); b.setUint32(4, v & 0xFFFFFFFC, true); n = b.getFloat64(0, true); } return v & 1 ? n / 100 : n; };
+  return sheets.filter(s => !s.hid).map(s => {
+    const rows = [], mg = []; let depth = 0, pend = null;
+    const put = (r, c, v) => { if (r < 60000 && c < 200) (rows[r] = rows[r] || [])[c] = v; }, num = (r, c, x, n) => put(r, c, kd[x] ? xlDateStr(n, kd[x], d1904) : n);
+    for (let p = s.off; p + 4 <= wb.length;) {
+      const id = w16(p), len = w16(p + 2), q = p + 4; p = q + len;
+      if (id === 0x809) { depth++; continue; } if (id === 0x0A) { if (--depth <= 0) break; continue; } if (depth !== 1) continue;
+      const r = w16(q), c = w16(q + 2), x = w16(q + 4);
+      if (id === 0xFD) put(r, c, sst[w32(q + 6)] ?? '');
+      else if (id === 0x203) num(r, c, x, W.getFloat64(q + 6, true));
+      else if (id === 0x27E) num(r, c, x, rk(W.getInt32(q + 6, true)));
+      else if (id === 0xBD) { for (let i = 0, o = q + 4; o + 6 <= q + len - 2; i++, o += 6) num(r, c + i, w16(o), rk(W.getInt32(o + 2, true))); }
+      else if (id === 0x204 || id === 0xD6) put(r, c, str(q + 8, w16(q + 6)));
+      else if (id === 0x06) { if (w16(q + 12) === 0xFFFF) { pend = wb[q + 6] === 0 ? [r, c] : null; } else num(r, c, x, W.getFloat64(q + 6, true)); }
+      else if (id === 0x207 && pend) { put(pend[0], pend[1], str(q + 2, w16(q))); pend = null; }
+      else if (id === 0xE5) for (let i = 0; i < r; i++) mg.push([0, 2, 4, 6].map(o => w16(q + 2 + i * 8 + o)));
+    }
+    return { name: s.name, rows: squareRows([...rows].map(r => r || []), mg) };
+  });
+}
+function decodeText(u8){
+  if (u8[0] === 0xFF && u8[1] === 0xFE) return new TextDecoder('utf-16le').decode(u8.subarray(2));
+  if (u8[0] === 0xFE && u8[1] === 0xFF) return new TextDecoder('utf-16be').decode(u8.subarray(2));
+  let t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(u8); } catch(e) { t = new TextDecoder('euc-kr').decode(u8); if ((t.match(/\uFFFD/g) || []).length > 20) t = new TextDecoder('utf-8').decode(u8); }
+  return t.replace(/^\uFEFF/, '');
+}
 function parseCSV(text){
-  const rows = []; let row = [], cur = '', q = false;
-  const sep = (text.split('\n')[0].match(/\t/g) || []).length > (text.split('\n')[0].match(/,/g) || []).length ? '\t' : ',';
+  text = text.replace(/^sep=(.)\r?\n/i, ''); const top = text.split(/\r?\n/).slice(0, 15).join('\n'), cnt = c => top.split(c).length - 1;
+  const sep = ['\t', ';', '|', ','].reduce((a, b) => cnt(b) > cnt(a) ? b : a, ','), rows = []; let row = [], cur = '', q = false;
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
     if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
-    else if (c === '"') q = true;
+    else if (c === '"' && !cur.trim()) { q = true; cur = ''; }
     else if (c === sep) { row.push(cur); cur = ''; }
     else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
     else cur += c;
   }
   if (cur || row.length) { row.push(cur); rows.push(row); }
-  return rows.map(r => r.map(x => x.trim())).filter(r => r.some(x => x));
+  return rows.map(r => r.map(x => x.trim().replace(/^="?(.*?)"?$/, '$1')));
 }
-function decodeBytes(buf){
-  let t = new TextDecoder('utf-8').decode(buf);
-  if ((t.match(/\uFFFD/g) || []).length > 2) { try { t = new TextDecoder('euc-kr').decode(buf); } catch(e) {} }
-  return t.replace(/^﻿/, '');
-}
-function parseDateCell(v){
-  const s = String(v || '').trim();
-  let m = s.match(/(20\d{2})[.\-\/년\s]*(\d{1,2})[.\-\/월\s]*(\d{1,2})/);
-  if (m) return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
-  m = s.match(/^(20\d{2})(\d{2})(\d{2})/); if (m) return `${m[1]}-${m[2]}-${m[3]}`;
-  m = s.match(/^(\d{2})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/); if (m) return `20${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
-  m = s.match(/^(\d{1,2})[.\-\/월](\d{1,2})/); if (m) return `${now.getFullYear()}-${pad(+m[1])}-${pad(+m[2])}`;
-  return '';
-}
-const parseNum = v => { const s = String(v || '').replace(/[,원\s₩]/g, ''); if (!/^[-+(]?\d/.test(s)) return 0; const n = parseFloat(s.replace(/[()]/g, '')); return isNaN(n) ? 0 : (/^\(.*\)$/.test(s) ? -n : n); };
-function guessCols(head, body){
-  const H = head.map(h => h.replace(/\s/g, ''));
-  const find = re => H.findIndex(h => re.test(h));
-  const g = {
-    date: find(/거래일|이용일|승인일|일자|날짜|거래일시|date/i),
-    out: find(/출금|지급|찾으신|인출/),
-    inc: find(/입금|맡기신/),
-    amt: find(/이용금액|승인금액|결제금액|거래금액|금액|amount/i),
-    memo: [/가맹점|이용하신곳|이용처|상호|사용처/, /기재내용|거래내용|받는분|보낸분|입금자|description/i, /내용|메모|적요/].map(find).find(i => i >= 0) ?? -1,
-    time: find(/시간|시각|time/i)
-  };
-  if (g.date < 0) g.date = head.findIndex((_, i) => body.slice(0, 5).every(r => parseDateCell(r[i])));
-  if (g.amt === g.out || g.amt === g.inc) g.amt = -1;
-  return g;
-}
-async function impLoad(file){
-  const buf = await file.arrayBuffer();
-  let rows = parseCSV(decodeBytes(buf));
-  // 맨 위 안내 줄 건너뛰기: 날짜처럼 보이는 줄이 나오기 직전 줄을 머리글로
-  let hi = 0;
-  const hasD = r => r && r.some(c => parseDateCell(c));
-  for (let i = 0; i < Math.min(rows.length - 1, 25); i++) {
-    const r = rows[i], n = rows[i + 1];
-    if (r.length >= 3 && !hasD(r) && n.length >= r.length - 1 && hasD(n) && (!rows[i + 2] || hasD(rows[i + 2]))) { hi = i; break; }
-  }
-  const head = rows[hi] || [], body = rows.slice(hi + 1).filter(r => r.length >= 2);
-  if (!body.length) { toast('읽을 수 있는 거래 줄이 없어요. CSV 파일이 맞는지 확인해 주세요'); return; }
-  const g = guessCols(head, body);
-  S.imp = { name: file.name, head, body, map: g, mode: g.out >= 0 || g.inc >= 0 ? 'split' : 'single', sign: 'plusexp', method: activeCards().length ? '카드' : '계좌이체', card: activeCards()[0]?.k || '' };
-  render();
-}
-function impRows(){
-  const I = S.imp; if (!I) return [];
-  const mstats = memoStats();
-  const out = [];
-  for (const r of I.body) {
-    const date = parseDateCell(r[I.map.date]); if (!date) continue;
-    let type = 'expense', amount = 0;
-    if (I.mode === 'split') {
-      const o = Math.abs(parseNum(r[I.map.out])), i = Math.abs(parseNum(r[I.map.inc]));
-      if (o) { amount = o; } else if (i) { amount = i; type = 'income'; } else continue;
-    } else {
-      const n = parseNum(r[I.map.amt]); if (!n) continue;
-      amount = Math.abs(n); type = (n > 0) === (I.sign === 'plusexp') ? 'expense' : 'income';
-    }
-    const memo = I.map.memo >= 0 ? String(r[I.map.memo] || '').slice(0, 40) : '';
-    const hit = memo && mstats.get(memo);
-    const category = hit && hit.t.type === type ? hit.t.category : type === 'income' ? guessIncomeCategory(memo, r.join(' ')) : guessCategory(memo);
-    const time = I.map.time >= 0 ? (String(r[I.map.time]).match(/(\d{1,2}):(\d{2})/) || [])[0] : (String(r[I.map.date]).match(/\d{1,2}:\d{2}/) || [])[0];
-    const dup = S.txs.some(t => t.date === date && amt(t) === Math.round(amount) && t.type === type && (!memo || merchantKey(t).replace(/\s/g, '') === memo.replace(/\s/g, '')));
-    out.push({ date, type, amount: Math.round(amount), memo, category, time: time || '', dup });
+function readHtml(text){
+  const doc = new DOMParser().parseFromString(text, 'text/html'), out = [];
+  for (const tb of doc.querySelectorAll('table')) {
+    if (tb.querySelector('table')) continue;
+    const rows = [];
+    [...tb.rows].forEach((tr, r) => { let c = 0; rows[r] = rows[r] || []; for (const td of tr.cells) {
+      while (rows[r][c] !== undefined) c++;
+      td.querySelectorAll('br').forEach(b => b.replaceWith(' ')); const v = td.textContent.replace(/\s+/g, ' ').trim(), cs = Math.min(td.colSpan || 1, 60), rs = Math.min(td.rowSpan || 1, 200);
+      for (let y = 0; y < rs; y++) for (let x = 0; x < cs; x++) (rows[r + y] = rows[r + y] || [])[c + x] = (!x && !y) || (v && !isNumTxt(v)) ? v : '';
+      c += cs; } });
+    const sq = squareRows(rows.filter(Boolean)), prev = out[out.length - 1];
+    if (!sq.length || sq[0].length < 2) continue;
+    if (prev && prev.rows.length <= 2 && prev.rows[0].length === sq[0].length) prev.rows.push(...sq); else out.push({ name: `표 ${out.length + 1}`, rows: sq });
   }
   return out;
 }
+function readXml2003(text){
+  const doc = new DOMParser().parseFromString(text, 'application/xml'), els = (n, t) => [...n.getElementsByTagNameNS('*', t)], att = (n, k) => { const a = [...n.attributes].find(x => x.localName === k); return a ? a.value : ''; };
+  return els(doc, 'Worksheet').map((ws, i) => { const rows = []; let r = -1; for (const tr of els(ws, 'Row')) { r = att(tr, 'Index') ? +att(tr, 'Index') - 1 : r + 1; const row = rows[r] = []; let c = -1;
+    for (const td of els(tr, 'Cell')) { c = att(td, 'Index') ? +att(td, 'Index') - 1 : c + 1; const d = els(td, 'Data')[0]; if (d) row[c] = att(d, 'Type') === 'Number' ? Number(d.textContent) : att(d, 'Type') === 'DateTime' ? d.textContent.slice(0, 16).replace('T', ' ').replace(' 00:00', '') : d.textContent; c += +att(td, 'MergeAcross') || 0; } }
+    return { name: att(ws, 'Name') || `시트 ${i + 1}`, rows: squareRows([...rows].map(x => x || [])) }; });
+}
+async function readBook(name, u8, depth = 0){
+  if (!u8.length) throw fileErr('빈 파일이에요.');
+  if (u8.length > 40e6) throw fileErr('파일이 너무 커요. 기간을 나눠서 올려 주세요.');
+  if (new TextDecoder().decode(u8.subarray(0, 15)) === 'SQLite format 3') return readMm(u8);
+  if (u8[0] === 0x50 && u8[1] === 0x4B) {
+    const z = openZip(u8);
+    if (z.has('xl/workbook.xml')) return { sheets: await readXlsx(z) };
+    if (z.locked) throw fileErr('비밀번호가 걸린 압축파일이에요. 압축을 먼저 풀고, 안에 있는 파일을 올려 주세요.');
+    if (z.names.some(n => /^xl\/.*\.bin$/i.test(n))) throw fileErr("엑셀 바이너리(.xlsb) 파일은 읽을 수 없어요. 엑셀에서 '통합 문서(.xlsx)'로 저장해서 올려 주세요.");
+    if (z.has('content.xml')) throw fileErr("엑셀이 아닌 문서예요. '엑셀(.xlsx)'이나 'CSV'로 저장해서 올려 주세요.");
+    const inner = z.names.filter(n => /\.(xlsx|xls|csv|tsv|txt|html?|json|mmbak|sqlite|db)$/i.test(n) && !/(^|\/)(\.|__MACOSX)/.test(n)); if (!inner.length || depth) throw fileErr('압축파일 안에 엑셀이나 CSV 파일이 없어요.');
+    const out = []; for (const n of inner.slice(0, 20)) { const r = await readBook(n, (await z.get(n)).slice(), 1); if (r.backup) return r; const base = n.split('/').pop().replace(/\.\w+$/, ''); out.push(...r.sheets.map(s => ({ ...s, name: r.sheets.length > 1 ? `${base} · ${s.name}` : base }))); }
+    return { sheets: out };
+  }
+  if (u8[0] === 0xD0 && u8[1] === 0xCF && u8[2] === 0x11 && u8[3] === 0xE0) return { sheets: readXls(u8) };
+  if (u8[0] === 0x25 && u8[1] === 0x50 && u8[2] === 0x44) throw fileErr('PDF는 읽을 수 없어요. 은행·카드사에서 엑셀이나 CSV로 내려받아 올려 주세요.');
+  if ((u8[0] === 0xFF && u8[1] === 0xD8) || (u8[0] === 0x89 && u8[1] === 0x50)) throw fileErr('사진은 읽을 수 없어요. 엑셀이나 CSV 파일을 올려 주세요.');
+  const text = decodeText(u8), t0 = text.slice(0, 3000).trim();
+  if (t0[0] === '{' || t0[0] === '[') { if (/"app"\s*:\s*"sterling-ledger"/.test(text.slice(0, 5000))) return { backup: text }; throw fileErr('이 가계부에서 저장한 백업 파일이 아니에요.'); }
+  if (/<(\?xml|Workbook)/i.test(t0) && /schemas-microsoft-com:office:spreadsheet/i.test(text.slice(0, 5000)) && !/<html/i.test(t0)) return { sheets: readXml2003(text) };
+  if (/^<|<(html|table|tr)\b/i.test(t0)) { const s = readHtml(text); if (!s.length) throw fileErr('파일 안에서 표를 찾지 못했어요.'); return { sheets: s }; }
+  if ((text.match(/\u0000/g) || []).length > 5) throw fileErr('읽을 수 없는 파일이에요. 엑셀(.xlsx, .xls)이나 CSV 파일을 올려 주세요.');
+  return { sheets: [{ name: name.replace(/\.\w+$/, ''), rows: squareRows(parseCSV(text)) }] };
+}
+
+/* ---------- 편한가계부 백업(.mmbak) 읽기 ----------
+   백업은 SQLite 파일이에요. 내역·분류·자산·반복 표만 읽고, 함께 들어 있는 문자·알림 원문은 열지 않아요. */
+function openSqlite(u8){
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), ps = dv.getUint16(16) === 1 ? 65536 : dv.getUint16(16), us = ps - u8[20], enc = dv.getUint32(56), td = new TextDecoder(enc === 2 ? 'utf-16le' : enc === 3 ? 'utf-16be' : 'utf-8');
+  const vi = (b, p) => { let v = 0; for (let i = 0; i < 8; i++) { const x = b[p + i]; v = v * 128 + (x & 127); if (x < 128) return [v, p + i + 1]; } return [v * 256 + b[p + 8], p + 9]; };
+  const cell = p => {
+    let len, rid; [len, p] = vi(u8, p); [rid, p] = vi(u8, p);
+    const X = us - 35; if (len <= X) return [rid, u8.subarray(p, p + len)];
+    const M = Math.floor((us - 12) * 32 / 255) - 23, K = M + (len - M) % (us - 4), loc = K <= X ? K : M, out = new Uint8Array(len);
+    out.set(u8.subarray(p, p + loc)); let n = loc, ov = dv.getUint32(p + loc);
+    for (let g = 0; ov && n < len && g < 1e5; g++) { const o = (ov - 1) * ps, k = Math.min(us - 4, len - n); out.set(u8.subarray(o + 4, o + 4 + k), n); n += k; ov = dv.getUint32(o); }
+    return [rid, out];
+  };
+  const rec = b => {
+    const d = new DataView(b.buffer, b.byteOffset, b.byteLength), out = []; let [h, p] = vi(b, 0), q = h, t;
+    while (p < h) {
+      [t, p] = vi(b, p);
+      if (t === 0) out.push(null); else if (t === 8 || t === 9) out.push(t - 8);
+      else if (t < 7) { const n = [0, 1, 2, 3, 4, 6, 8][t]; let v = d.getInt8(q); for (let i = 1; i < n; i++) v = v * 256 + b[q + i]; out.push(v); q += n; }
+      else if (t === 7) { out.push(d.getFloat64(q)); q += 8; }
+      else { const n = Math.floor((t - 12) / 2); out.push(t % 2 ? td.decode(b.subarray(q, q + n)) : null); q += n; }
+    }
+    return out;
+  };
+  const walk = (pg, f, dep = 0) => {
+    if (!pg || pg * ps > u8.length || dep > 40) return; const o = (pg - 1) * ps, h = o + (pg === 1 ? 100 : 0), ty = u8[h], n = dv.getUint16(h + 3);
+    if (ty === 13) for (let i = 0; i < n; i++) f(...cell(o + dv.getUint16(h + 8 + i * 2)));
+    else if (ty === 5) { for (let i = 0; i < n; i++) walk(dv.getUint32(o + dv.getUint16(h + 12 + i * 2)), f, dep + 1); walk(dv.getUint32(h + 8), f, dep + 1); }
+  };
+  const tabs = new Map(); walk(1, (_, b) => { const r = rec(b); if (r[0] === 'table') tabs.set(String(r[1]).toUpperCase(), { root: r[3], sql: r[4] || '' }); });
+  return { has: n => tabs.has(n), table: (name, want) => {
+    const t = tabs.get(name); if (!t) return [];
+    const body = t.sql.slice(t.sql.indexOf('(') + 1, t.sql.lastIndexOf(')')), parts = []; let dep = 0, cur = '';
+    for (const ch of body) { if (ch === '(') dep++; if (ch === ')') dep--; if (ch === ',' && !dep) { parts.push(cur); cur = ''; } else cur += ch; } parts.push(cur);
+    const cols = parts.map(s => s.trim()).filter(s => s && !/^(primary|unique|check|foreign|constraint)\b/i.test(s)).map(s => ({ n: s.match(/^["'`[]?([^\s"'`\]]+)/)[1], pk: /integer\s+primary\s+key/i.test(s) }));
+    const out = []; walk(t.root, (rid, b) => { const r = rec(b), o = {}; cols.forEach((c, i) => { if (want.includes(c.n)) o[c.n] = r[i] === undefined || r[i] === null ? (c.pk ? rid : null) : r[i]; }); out.push(o); });
+    return out;
+  } };
+}
+function readMm(u8){
+  let db; try { db = openSqlite(u8); } catch(e) { throw fileErr('백업 파일이 손상된 것 같아요. 편한가계부에서 다시 백업해서 올려 주세요.'); }
+  if (!db.has('INOUTCOME')) throw fileErr('편한가계부 백업 파일이 아니에요.');
+  const S0 = v => String(v ?? '').replace(/\s+/g, ' ').trim(), key = (r, id) => S0(r.uid) || S0(r[id]), day = ms => { const d = new Date(ms); return ymd(d); };
+  const cat = new Map(), byId = new Map(); for (const c of db.table('ZCATEGORY', ['ID', 'NAME', 'PID', 'uid', 'pUid'])) { cat.set(key(c, 'ID'), c); byId.set(S0(c.ID), c); }
+  const grp = new Map(db.table('ASSETGROUP', ['DEVICE_ID', 'ACC_GROUP_NAME', 'uid']).map(g => [key(g, 'DEVICE_ID'), S0(g.ACC_GROUP_NAME)]));
+  const assets = new Map(), cards = {};
+  for (const a of db.table('ASSETS', ['ID', 'NIC_NAME', 'GROUP_ID', 'groupUid', 'CARD_DAY_PAY', 'uid'])) {
+    const g = grp.get(S0(a.groupUid)) || grp.get(S0(a.GROUP_ID)) || '', name = S0(a.NIC_NAME), kind = /체크|선불/.test(g) ? 'check' : /카드|card/i.test(g) ? 'credit' : '';
+    assets.set(key(a, 'ID'), { name, kind, pay: kind ? '카드' : /현금|cash/i.test(g + name) ? '현금' : '계좌이체' }); if (kind) cards[catNorm(name)] = { kind, payDay: +a.CARD_DAY_PAY || 0 };
+  }
+  const names = r => { const c = cat.get(S0(r.ctgUid)) || cat.get(S0(r.categoryUid)) || byId.get(S0(r.CATEGORY_ID)); if (!c) return ['', '']; const p = cat.get(S0(c.pUid)) || (+c.PID ? byId.get(S0(c.PID)) : null); return p ? [S0(p.NAME), S0(c.NAME)] : [S0(c.NAME), '']; };
+  const src = db.table('INOUTCOME', ['ASSET_ID', 'CATEGORY_ID', 'ZCONTENT', 'ZDATE', 'WDATE', 'DO_TYPE', 'ZMONEY', 'ZDATA', 'IN_ZMONEY', 'CURRENCY', 'IS_DEL', 'assetUid', 'categoryUid', 'ctgUid', 'currencyUid']).filter(r => !+r.IS_DEL && ['0', '1', '3'].includes(S0(r.DO_TYPE)));
+  const tod = new Map(); for (const r of src) { const k = +r.ZDATE % DAY; tod.set(k, (tod.get(k) || 0) + 1); }   // 앱이 임시로 넣은 똑같은 시각은 진짜 시각이 아니라서 빼요
+  const rows = [['날짜', '시간', '수입/지출', '분류', '소분류', '내용', '메모', '금액', '결제수단', '카드']];
+  for (const r of src) {
+    const ms = +r.ZDATE, d = /^\d{4}-\d{2}-\d{2}/.test(S0(r.WDATE)) ? S0(r.WDATE).slice(0, 10) : ms ? day(ms) : '', a = assets.get(S0(r.assetUid)) || assets.get(S0(r.ASSET_ID)) || { name: '', kind: '', pay: '' }, [c1, c2] = names(r), t = new Date(ms), real = ms && tod.get(ms % DAY) <= 4 && (t.getHours() || t.getMinutes());
+    rows.push([d, real ? `${pad(t.getHours())}:${pad(t.getMinutes())}` : '', { 0: '수입', 1: '지출', 3: '이체' }[S0(r.DO_TYPE)], c1, c2, S0(r.ZCONTENT), S0(r.ZDATA), Math.round(parseFloat(S0(r.IN_ZMONEY) || r.ZMONEY) || parseFloat(r.ZMONEY) || 0), a.pay, a.kind ? a.name : '']);
+  }
+  rows.splice(1, rows.length - 1, ...rows.slice(1).sort((a, b) => a[0] + a[1] < b[0] + b[1] ? -1 : 1));
+  const rules = [];
+  for (const r of db.table('REPEATTRANSACTION', ['IS_DEL', 'END_DATE', 'NEXT_DATE', 'DO_TYPE', 'REPEAT_TYPE', 'ACCOUNT_ID', 'CATEGORY_ID', 'AMOUNT_SUB', 'MEMO', 'PAYEE', 'assetUid', 'categoryUid', 'ctgUid'])) {
+    if (+r.IS_DEL || +r.REPEAT_TYPE !== 1 || ![0, 1].includes(+r.DO_TYPE) || !(+r.AMOUNT_SUB > 0) || !+r.NEXT_DATE || (+r.END_DATE && +r.END_DATE < Date.now())) continue;
+    const n = day(+r.NEXT_DATE), a = assets.get(S0(r.assetUid)) || assets.get(S0(r.ACCOUNT_ID)) || { name: '', kind: '', pay: '계좌이체' }, m = S0(r.PAYEE), o = S0(r.MEMO);
+    rules.push({ type: +r.DO_TYPE ? 'expense' : 'income', amount: Math.round(+r.AMOUNT_SUB), fcat: names(r)[0], memo: (m && o ? `${m} (${o})` : m || o).slice(0, 80), day: +n.slice(8), startMonth: n.slice(0, 7), pay: a.pay || '계좌이체', fcard: a.kind ? a.name : '' });
+  }
+  return { sheets: [{ name: '편한가계부', rows, mm: { cards, rules } }] };
+}
+/* 다른 가계부에서 옮겨 올 때는 뜻이 똑같은 분류만 합치고, 나머지는 쓰던 이름 그대로 새로 만들어요 */
+const MOVE_SYN = { expense: [['cafe', /카페|커피|간식|군것질|음료|디저트/], ['food', /^(식비|식사|외식)/], ['transport', /^교통/], ['living', /^(주거|통신|관리비|공과금|월세)/], ['health', /^(건강|의료|병원)/], ['culture', /^문화/], ['gift', /^경조/], ['edu', /^(교육|학습|학원)/], ['shopping', /^쇼핑/], ['etc', /^기타$/]], income: [['salary', /^(월급|급여|봉급)/], ['allowance', /^용돈/], ['interest', /^(이자|배당)/], ['side', /^부수입/], ['etc_in', /^기타$/]] };
+function moveCat(type, name){
+  const act = activeCats(type), n = catNorm(name), mem = (prefs().impCats || {})[type + ':' + n]; if (mem && act.some(c => c.k === mem)) return mem;
+  const same = act.find(c => catNorm(c.n) === n); if (same) return same.k;
+  const hit = MOVE_SYN[type].find(([k, re]) => re.test(n) && act.some(c => c.k === k)); return hit ? hit[0] : '';
+}
+
+/* ---------- 파일로 기록하기: 표에서 날짜·금액·내용·분류를 찾아 내역으로 바꿔요 ---------- */
+S.imp = null; S.impBusy = '';
+const IMP_KEEP = 8, IMP_MAX = 10000;
+const cellTxt = v => String(v ?? '').trim();
+const hnorm = h => { const a = cellTxt(h).replace(/[\s\u00a0·ㆍ.:*_■▶○●-]/g, '').toLowerCase(), b = a.replace(/\(.*?\)|\[.*?\]/g, ''); return b || a.replace(/[()[\]]/g, ''); };
+const catNorm = s => cellTxt(s).replace(/[\s\/·ㆍ,&+()\[\]._-]/g, '').toLowerCase();
+const okYmd = (y, m, d) => y >= 1990 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= daysIn(y, m) ? `${y}-${pad(m)}-${pad(d)}` : '';
+const TOTAL_RE = /^[\[(■▶<]*\s*(합\s*계|소\s*계|총\s*계|누\s*계|총\s*합|총\s*액|이월|전월\s*이월|월\s*계|일\s*계|주\s*계|평균|총\s*(수입|지출)|(수입|지출)\s*(합계|총계|계)|남은\s*돈|잔액\s*합계|(sub)?\s*total)/i;
+function impYear(m, d, ctx){ if (ctx.y) return ctx.y; const y = now.getFullYear(); return new Date(y, m - 1, d) > new Date(now.getTime() + 31 * DAY) ? y - 1 : y; }
+function impDate(v, ctx = {}){
+  if (v === '' || v === null || v === undefined) return '';
+  if (typeof v === 'number') {
+    if (Number.isInteger(v) && v >= 19900101 && v <= 21001231) return okYmd(Math.floor(v / 1e4), Math.floor(v / 100) % 100, v % 100);
+    if (v >= 20000 && v < 80000) return impDate(xlDateStr(v, 'date'));
+    return Number.isInteger(v) && v >= 1 && v <= 31 && ctx.m ? okYmd(ctx.y || impYear(ctx.m, v, ctx), ctx.m, v) : '';
+  }
+  const s = String(v).trim(); let m;
+  if ((m = s.match(/^\D{0,3}((?:19|20)\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})(?!\d)/))) return okYmd(+m[1], +m[2], +m[3]);
+  if ((m = s.match(/^((?:19|20)\d{2})(\d{2})(\d{2})(?!\d{1,3}$)/))) return okYmd(+m[1], +m[2], +m[3]);
+  if ((m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-]((?:19|20)\d{2})(?!\d)/))) return +m[1] > 12 ? okYmd(+m[3], +m[2], +m[1]) : okYmd(+m[3], +m[1], +m[2]);
+  if ((m = s.match(/^'?(\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})(?!\d)/))) { const cy = now.getFullYear() % 100; return +m[1] <= 12 && Math.abs(+m[1] - cy) > 10 && Math.abs(+m[3] - cy) <= 10 ? okYmd(2000 + +m[3], +m[1], +m[2]) : okYmd(2000 + +m[1], +m[2], +m[3]); }
+  if ((m = s.match(/^(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?\s*\.?\s*(?:[(\[]?[일월화수목금토][)\]]?(?:요일)?)?(?:\s+\d{1,2}:\d{2}.*)?$/))) return okYmd(impYear(+m[1], +m[2], ctx), +m[1], +m[2]);
+  if ((m = s.match(/^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2}),?\s+(20\d{2})/i))) return okYmd(+m[3], 'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m[1].toLowerCase()) / 3 + 1, +m[2]);
+  if (ctx.m && (m = s.match(/^(\d{1,2})(?:\s*일)?(?:\s*[(\[][일월화수목금토][)\]]|(?:\s*일)?\s+[일월화수목금토](?:요일)?)?$/))) return okYmd(ctx.y || impYear(ctx.m, +m[1], ctx), ctx.m, +m[1]);
+  return '';
+}
+function impNum(v){
+  if (typeof v === 'number') return isFinite(v) ? v : 0;
+  let s = cellTxt(v).replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/[₩￦,\s원]|krw/gi, ''), neg = false;
+  if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+  if (/^[-−–△▲▼]/.test(s)) { neg = true; s = s.slice(1); } else if (/[-−]$/.test(s) && s.length > 1) { neg = true; s = s.slice(0, -1); } else s = s.replace(/^\+/, '');
+  return /^\d+(\.\d+)?$/.test(s) ? (neg ? -1 : 1) * parseFloat(s) : 0;
+}
+/* 머리글 이름 → 칸의 뜻 (앞에 있는 것부터 먼저 골라요) */
+const NOAMT = /잔액|잔고|할인|수수료|포인트|적립|한도|부가세|외화|현지|취소금액|누적|예산|상환|미결제|이자/;
+const ROLE = {
+  date: [/^(거래|이용|승인|사용|매출|구매|지출|수입|입출금|기록|주문)(일자|일시|날짜|일)$/, /^(날짜|날자|일자|일시|년월일|연월일|date|datetime)$/, /거래일|이용일|승인일|사용일|날짜|일자|일시|date/],
+  out: [/^(출금|지출|인출|지급|찾으신|나간|차변)(액|금액|돈|금)?$/, /^(출금|지출|인출|지급|찾으신)(하신)?금액/, /^(withdrawals?|expenses?|debit)(amount)?$/],
+  inc: [/^(입금|수입|맡기신|들어온|대변)(액|금액|돈|금)?$/, /^(입금|수입|맡기신)(하신)?금액/, /^(deposits?|income|credit)(amount)?$/],
+  amt: [/^krw$|원화|국내이용금액/, /^(이용|승인|사용|거래|매출)(하신)?(금액|액)/, /^(금액|가격|비용|총액|합계금액|amount|price)$/, /금액|amount/],
+  type: [/수입.{0,2}지출|지출.{0,2}수입/, /^(구분|타입|유형|종류|거래구분|거래유형|입출금구분|입출구분|입출금|수지구분|내역구분|type)$/],
+  memo: [/가맹점명?$|이용하신곳|이용처|이용가맹점|사용처|구매처|거래처|상호|merchant|payee/, /^(내용|사용내용|지출내용|수입내용|상세내용|세부내용|기재내용|거래내용|거래기록사항|내역|사용내역|이용내역|거래내역|품목|품명|항목명|제목|description|content|item)$/, /받는분|보낸분|받으신분|보내신분|입금자|의뢰인|기재내용|내용/, /^(적요|내역|항목|거래명)/],
+  note: [/^(메모|비고|참고|기타사항|note|notes|memo|remark)$/, /메모|비고/],
+  cat: [/^(대분류|분류|카테고리|category|지출분류|수입분류|비목|계정과목|계정|지출항목|수입항목)$/, /분류|카테고리|category/],
+  sub: [/^(소분류|중분류|세부분류|세부항목|subcategory|하위분류)$/],
+  method: [/^(결제|지불|거래|사용)?(수단|방법|방식)$/, /^(결제수단|지불수단|자산|계좌|통장|출금계좌|계좌명|통장명|account|paymentmethod|method|현금카드|카드현금)$/, /결제수단|결제방법|지불/],
+  card: [/^(카드|카드명|카드이름|이용카드|이용카드명|사용카드|카드종류|카드구분|카드번호|이용카드번호|card)$/, /카드명|이용카드|카드번호/],
+  status: [/^(상태|거래상태|승인구분|승인여부|취소여부|취소구분|처리상태|처리결과|매출구분|매출종류|진행상태|승인상태|status)$/, /취소여부|취소구분|승인구분|거래상태/],
+  time: [/^(시간|시각|거래시간|거래시각|이용시간|승인시간|승인시각|사용시간|time)$/],
+  cur: [/^(화폐|통화|통화코드|화폐단위|currency)$/],
+  memoInc: [/^수입(내용|내역|항목|적요|명)$/], memoOut: [/^지출(내용|내역|항목|적요|명)$/], catInc: [/^수입(분류|구분)$/], catOut: [/^지출(분류|구분)$/]
+};
+const ROLE_NO = { date: /결제(예정)?일|매입|청구|입금예정|만기|취소일|생년|납부|최종/, amt: NOAMT, cat: /소분류|중분류/, memo: /번호|코드|시간|일자/, card: /금액|대금|수/, method: /금액|할부/ };
+const TYPE_IN = /수입|입금|income|deposit|소득|^\+$|^입$/i, TYPE_OUT = /지출|출금|expense|withdraw|결제|사용|승인|^-$|^출$/i, TYPE_TR = /이체|transfer|자산이동|충전/i, TYPE_RF = /환불|취소|refund/i;
+const share = (rows, c, f) => { let n = 0, ok = 0; for (const r of rows) { const v = r[c]; if (v === '' || v === undefined) continue; n++; if (f(v)) ok++; } return n ? ok / n : 0; };
+function impRoles(head, body, ctx){
+  const H = head.map(hnorm), used = new Set(), g = {}, smp = body.slice(0, 200);
+  const pick = (role, test, keep) => {
+    for (const re of ROLE[role]) for (let c = 0; c < H.length; c++) { if (!H[c] || (used.has(c) && !keep) || H[c].length > 16 || !re.test(H[c]) || (ROLE_NO[role] && ROLE_NO[role].test(H[c]))) continue; if (test && !test(c)) continue; if (!keep) used.add(c); return c; }
+    return -1;
+  };
+  const numCol = c => share(smp, c, v => typeof v === 'number' || impNum(v) !== 0 || /^[-0₩\s원]+$/.test(cellTxt(v))) >= .6;
+  g.date = pick('date', c => share(smp, c, v => impDate(v, ctx)) >= .5);
+  if (g.date < 0) { const c = H.findIndex((h, i) => /^(일|날|day)$/.test(h) && share(smp, i, v => impDate(v, ctx)) >= .5); if (c >= 0) { g.date = c; used.add(c); } }
+  g.time = pick('time'); g.cur = pick('cur');
+  g.memoInc = pick('memoInc'); g.memoOut = pick('memoOut'); g.catInc = pick('catInc'); g.catOut = pick('catOut');
+  g.out = pick('out', numCol); g.inc = pick('inc', numCol);
+  g.type = pick('type', c => { const isT = share(smp, c, v => TYPE_IN.test(v) || TYPE_OUT.test(v) || TYPE_TR.test(v) || TYPE_RF.test(v)); return isT >= .6 && smp.some(r => /수입|지출|입금|출금|income|expense|^[-+]$/i.test(cellTxt(r[c]))); });
+  g.amt = pick('amt', numCol);
+  g.status = pick('status', c => smp.some(r => /취소|승인|정상/.test(cellTxt(r[c]))));
+  g.sub = pick('sub'); g.cat = pick('cat');
+  g.card = pick('card'); g.method = pick('method');
+  g.memo = pick('memo', c => !numCol(c)); g.note = pick('note');
+  if (g.memo < 0) { const c = H.findIndex((h, i) => !used.has(i) && /항목|내역|적요/.test(h) && !numCol(i)); if (c >= 0) { g.memo = c; used.add(c); } }
+  if (g.cat < 0) { const c = H.findIndex((h, i) => !used.has(i) && /^(항목|구분|종류|유형)$/.test(h) && !numCol(i) && new Set(smp.map(r => cellTxt(r[i])).filter(Boolean)).size <= 40); if (c >= 0) { g.cat = c; used.add(c); } }
+  if (g.memo < 0 && g.memoInc < 0 && g.memoOut < 0 && g.note >= 0) { g.memo = g.note; g.note = -1; }
+  g.alt = pick('memo', c => !numCol(c));   // 내용 칸이 비었을 때 대신 쓸 칸 (은행의 '적요' 등)
+  return g;
+}
+const headScore = h => { const H = h.map(hnorm).filter(x => x && x.length <= 16), has = r => H.some(x => ROLE[r].some(re => re.test(x)) && !(ROLE_NO[r] && ROLE_NO[r].test(x))); const d = has('date') || H.some(x => /^(일|날)$/.test(x)), m = has('amt') || has('out') || has('inc'); return (d ? 4 : 0) + (m ? 4 : 0) + ['memo', 'cat', 'type', 'method', 'note', 'card'].filter(has).length; };
+const rowHasDate = (r, ctx) => r.some(v => impDate(v, { y: ctx.y }) && !(typeof v === 'number' && v < 1e7 && v > 80000));
+function impCtx(texts){
+  const c = {}; let m;
+  const okY = y => y >= 2000 && y <= now.getFullYear() + 1;
+  for (const t of texts) { if (!c.y && (m = t.match(/(?:^|\D)(20\d{2})\s*[년.\-\/_ ]\s*(\d{1,2})(?!\d)\s*월?/)) && okY(+m[1]) && +m[2] >= 1 && +m[2] <= 12) { c.y = +m[1]; if (!c.m) c.m = +m[2]; }
+    if (!c.y && (m = t.match(/(?:^|\D)(20\d{2})(?!\d)/)) && okY(+m[1])) c.y = +m[1]; if (!c.m && (m = t.match(/(?:^|[^\d])(\d{1,2})\s*월(?!\s*\d{1,2}\s*일)/)) && +m[1] >= 1 && +m[1] <= 12) c.m = +m[1]; }
+  return c;
+}
+const impForce = t => { const a = /수입|입금|income/i.test(t), b = /지출|출금|소비|expense/i.test(t); return a === b ? '' : a ? 'income' : 'expense'; };
+const rowTxt = r => r.filter(v => typeof v === 'string').join(' ');
+/* 시트 하나에서 내역 표를 모두 찾아요 */
+function impTables(sheet, fname){
+  const rows = sheet.rows.filter(r => r.some(v => v !== '')); if (rows.length < 2) return [];
+  const headRow = i => {   // 머리글이 두 줄인 표(수입: 내용·금액 / 지출: 내용·금액)도 한 줄로 합쳐요
+    const a = rows[i], up = i ? rows[i - 1] : null; let best = { h: a, s: headScore(a) };
+    if (up && !up.some(v => typeof v === 'number') && a.filter(v => v !== '').length >= 2 && up.some((v, c) => v !== '' && (a[c] === '' || /수입|지출/.test(cellTxt(v))))) {
+      const dup = new Set(a.filter(v => v !== '')).size < a.filter(v => v !== '').length, h = a.map((v, c) => v === '' ? up[c] : dup && /수입|지출/.test(cellTxt(up[c])) && !/수입|지출/.test(cellTxt(v)) && !ROLE.date[1].test(hnorm(v)) ? (/수입/.test(up[c]) ? '수입' : '지출') + v : v), s = headScore(h);
+      if (s >= 8 && (s > best.s || dup)) best = { h, s: Math.max(s, best.s + 1), two: true };
+    }
+    return best;
+  };
+  const heads = [];
+  for (let i = 0; i < rows.length - 1; i++) { if (i > 60 && !heads.length) break; if (rows[i].filter(v => v !== '').length < 2 || rowHasDate(rows[i], {})) continue; const h = headRow(i); if (h.s >= 8) { if (heads.length && heads[heads.length - 1].i === i - 1) heads[heads.length - 1] = { i, ...h }; else heads.push({ i, ...h }); } }
+  const out = [], title = (i, c1, c2) => { for (let k = i - 1; k >= Math.max(0, i - 3); k--) { const t = rows[k].slice(c1, c2).map(cellTxt).filter(Boolean); if (t.length && !rowHasDate(rows[k], {})) { const f = impForce(t.join(' ')); if (f) return f; } } return ''; };
+  heads.forEach((hd, k) => {
+    const end = k + 1 < heads.length ? heads[k + 1].i - (heads[k + 1].two ? 1 : 0) : rows.length, body = rows.slice(hd.i + 1, end);
+    const ctx = impCtx([sheet.name, ...rows.slice(Math.max(0, hd.i - 4), hd.i).map(rowTxt), fname]);
+    // 수입 표와 지출 표가 옆으로 나란히 있으면 따로 읽어요
+    const dcs = hd.h.map((h, c) => ROLE.date.some(re => re.test(hnorm(h))) && !ROLE_NO.date.test(hnorm(h)) && share(body, c, v => impDate(v, ctx)) >= .5 ? c : -1).filter(c => c >= 0), cuts = dcs.length > 1 ? dcs : [0];
+    const blocks = cuts.map((c, j) => [j ? c : 0, j + 1 < cuts.length ? cuts[j + 1] : hd.h.length]);
+    const okBlocks = blocks.length > 1 && blocks.every(([a, b]) => headScore(hd.h.slice(a, b)) >= 8) ? blocks : [[0, hd.h.length]];
+    for (const [a, b] of okBlocks) {
+      const head = hd.h.slice(a, b), bd = body.map(r => r.slice(a, b)), map = impRoles(head, bd, ctx);
+      if (map.date < 0 || (map.amt < 0 && map.out < 0 && map.inc < 0)) continue;
+      const force = map.type >= 0 || (map.out >= 0 && map.inc >= 0) ? '' : impForce(head.map(cellTxt).filter(h => /수입|지출/.test(h)).join(' ')) || title(hd.i, a, b) || impForce(sheet.name);
+      out.push({ name: sheet.name, head, body: bd, map, ctx, force, mode: map.out >= 0 && map.inc >= 0 ? 'split' : map.amt >= 0 ? 'single' : 'split', at: hd.i });
+    }
+  });
+  const merged = [];
+  for (const t of out) { const p = merged.find(x => x.force === t.force && x.head.map(hnorm).join('|') === t.head.map(hnorm).join('|')); if (p) p.body.push(...t.body); else merged.push(t); }
+  if (merged.length) return merged;
+  return impMatrix(rows, sheet, fname) || impGuess(rows, sheet, fname);
+}
+/* 날짜 × 분류 표 (칸마다 금액만 적은 가계부) */
+function impMatrix(rows, sheet, fname){
+  const ctxAt = i => impCtx([sheet.name, ...rows.slice(Math.max(0, i - 4), i).map(rowTxt), cellTxt(rows[i][0]), fname]);
+  const tryIt = (R, i, ctx) => {
+    const head = R[i], body = R.slice(i + 1); let dc = -1;
+    for (let c = 0; c < Math.min(3, head.length); c++) if (share(body.filter(r => !r.some(v => TOTAL_RE.test(cellTxt(v)))), c, v => impDate(v, ctx)) >= .7 && body.filter(r => impDate(r[c], ctx)).length >= 2) { dc = c; break; }
+    if (dc < 0) return null;
+    const cols = head.map((h, c) => { const t = cellTxt(h); return c !== dc && t && t.length <= 14 && typeof h !== 'number' && !impDate(h, ctx) && !/합계|총계|소계|누계|총합|잔액|요일|날씨|비고|메모|차액|예산|잔고|^계$/.test(t) && body.some(r => impNum(r[c])) && share(body, c, v => typeof v === 'number' || impNum(v) !== 0) >= .8 ? c : -1; }).filter(c => c >= 0);
+    return cols.length >= 2 ? { name: sheet.name, head, body, map: { date: dc }, cols, ctx, force: '', mode: 'matrix' } : null;
+  };
+  for (let i = 0; i < Math.min(rows.length - 2, 12); i++) {
+    if (rows[i].filter(v => cellTxt(v)).length < 2) continue;
+    const ctx = ctxAt(i), a = tryIt(rows, i, ctx); if (a) return [a];
+    if (rows[i].filter(v => impDate(v, ctx)).length >= 5) { const sub = rows.slice(i), T = sub[0].map((_, c) => sub.map(r => r[c])), b = tryIt(T, 0, ctx); if (b) return [b]; }
+  }
+  return null;
+}
+/* 머리글이 없거나 낯선 표: 날짜처럼 보이는 칸과 금액처럼 보이는 칸을 짐작해요 */
+function impGuess(rows, sheet, fname){
+  const ctx = impCtx([sheet.name, fname]), i = rows.findIndex((r, k) => rowHasDate(r, {}) && r.some(v => Math.abs(impNum(v)) >= 10) && (!rows[k + 1] || rowHasDate(rows[k + 1], {}) || k === rows.length - 1)); if (i < 0) return [];
+  const body = rows.slice(i), up = i ? rows[i - 1] : [], w = body[0].length, head = body[0].map((_, c) => cellTxt(up[c]) || `${c + 1}번째 칸`);
+  const dc = head.findIndex((_, c) => share(body, c, v => impDate(v, {})) >= .6); if (dc < 0) return [];
+  let ac = -1, mc = -1, bl = 0;
+  for (let c = 0; c < w; c++) { if (c === dc) continue; const nums = share(body, c, v => (typeof v === 'number' || impNum(v)) && Math.abs(impNum(v)) >= 10); if (ac < 0 && nums >= .6 && !NOAMT.test(head[c])) ac = c; const len = body.slice(0, 50).reduce((s, r) => s + (impNum(r[c]) || impDate(r[c], {}) ? 0 : cellTxt(r[c]).length), 0); if (len > bl) { bl = len; mc = c; } }
+  if (ac < 0) return [];
+  return [{ name: sheet.name, head, body, map: { date: dc, amt: ac, memo: mc, out: -1, inc: -1, type: -1, cat: -1, sub: -1, note: -1, method: -1, card: -1, status: -1, time: -1, cur: -1, alt: -1, memoInc: -1, memoOut: -1, catInc: -1, catOut: -1 }, ctx, force: '', mode: 'single', unsure: true }];
+}
+
+/* 파일의 분류 이름 → 가계부 분류 */
+const CAT_SYN = {
+  expense: [['cafe', /카페|커피|간식|디저트|음료/], ['food', /식비|식사|외식|식료|식자재|장보기|마트|배달|음식|점심|저녁|아침|주식|부식|식대|밥값|유흥|^술|편의점/], ['transport', /교통|차량|자동차|주유|택시|유류|주차|차비/], ['living', /주거|통신|관리비|공과금|월세|전기|가스|수도|인터넷|휴대폰|핸드폰|렌탈|집세/], ['health', /의료|건강|병원|약국|약값|운동|헬스/], ['edu', /교육|학습|학원|도서|자기계발|학비|^책$/], ['gift', /경조|선물|부조|축의|조의|모임|회비|기부|헌금/], ['culture', /문화|여가|취미|영화|여행|숙박|레저|구독|게임/], ['shopping', /쇼핑|의류|패션|^옷|뷰티|미용|화장품|생활용품|잡화|생필품|^생활$|생활비/], ['etc', /^기타|그외|잡비/]],
+  income: [['salary', /급여|월급|근로소득|봉급|상여|보너스|성과급/], ['interest', /이자|배당|금융수입|금융소득|투자/], ['allowance', /용돈/], ['side', /부수입|부업|알바|아르바이트|사업|프리랜서|앱테크|중고|판매/], ['etc_in', /기타|환급|캐시백|그외/]]
+};
+const isBlankCat = n => !n || /^(미분류|분류없음|없음|-|기타지출)$/.test(n);
+function catFor(type, name){
+  const act = activeCats(type), n = catNorm(name); if (!n) return '';
+  const mem = (prefs().impCats || {})[type + ':' + n]; if (mem && act.some(c => c.k === mem)) return mem;
+  const same = act.find(c => catNorm(c.n) === n); if (same) return same.k;
+  const part = n.length >= 2 && act.find(c => { const a = catNorm(c.n); return a.length >= 2 && (n.startsWith(a) || a.startsWith(n)); }); if (part) return part.k;
+  for (const [k, re] of CAT_SYN[type]) if (re.test(n) && act.some(c => c.k === k)) return k;
+  return '';
+}
+const fallbackCat = type => { const k = type === 'income' ? 'etc_in' : 'etc', act = activeCats(type); return act.some(c => c.k === k) ? k : (act[act.length - 1] || {}).k || ''; };
+function cardFor(name){ const n = catNorm(name).replace(/카드$/, ''); if (n.length < 2) return ''; const mem = (prefs().impCards || {})[catNorm(name)]; if (mem && cardOf(mem) && !cardOf(mem).deleted) return mem; const c = activeCards().find(x => { const a = catNorm(x.n).replace(/카드$/, ''); return a === n || (a.length >= 2 && (n.includes(a) || a.includes(n))); }); return c ? c.k : ''; }
+const BILL_RE = /카드\s*대금|카드\s*결제\s*대금|신용카드\s*대금|(신한|국민|KB|삼성|현대|롯데|하나|우리|비씨|BC|농협|NH|씨티)\s*카드(\s*\(주\)|㈜)?$/i;
+
+/* 표 → 내역 목록. 고른 설정이 그대로면 다시 계산하지 않아요 */
+function impParse(T){
+  const g = T.map, out = [], at = (r, c) => c >= 0 && c !== undefined ? r[c] : '', cardish = T.head.some(h => /가맹점|승인번호|할부|이용하신/.test(hnorm(h)));
+  let last = '';
+  const push = (o, r) => { if (out.length < IMP_MAX * 2) out.push(o); };
+  const negOut = T.mode === 'single' && g.type >= 0 ? T.body.filter(r => TYPE_OUT.test(cellTxt(at(r, g.type))) && !TYPE_TR.test(cellTxt(at(r, g.type))) && impNum(at(r, g.amt)) < 0).length > T.body.filter(r => TYPE_OUT.test(cellTxt(at(r, g.type))) && impNum(at(r, g.amt)) > 0).length : false;
+  for (const r of T.body) {
+    if (r.some((v, i) => i < 6 && typeof v === 'string' && TOTAL_RE.test(v) && !(g.memo === i && impDate(at(r, g.date), T.ctx)))) continue;
+    const dv = at(r, g.date); let date = impDate(dv, T.ctx);
+    if (!date) { if (cellTxt(dv) || !last) continue; date = last; } else last = date;
+    if (T.mode === 'matrix') { for (const c of T.cols) { const n = Math.round(impNum(r[c])); if (n) push({ date, type: '', amount: Math.abs(n), refund: n < 0, memo: '', fcat: cellTxt(T.head[c]), method: '', fcard: '', time: '' }); } continue; }
+    const time = (cellTxt(at(r, g.time)).match(/(\d{1,2}):(\d{2})/) || cellTxt(dv).match(/(\d{1,2}):(\d{2})/) || [])[0] || (/^\d{6}$/.test(cellTxt(at(r, g.time))) ? cellTxt(at(r, g.time)).replace(/^(\d\d)(\d\d)\d\d$/, '$1:$2') : '');
+    const tv = cellTxt(at(r, g.type)), sv = cellTxt(at(r, g.status)), cur = cellTxt(at(r, g.cur)), mv = cellTxt(at(r, g.method)), cv = cellTxt(at(r, g.card));
+    const base = { date, time: time.padStart(time ? 5 : 0, '0'), method: mv, fcard: cv || (/카드/.test(mv) ? mv : ''), why: '' };
+    const memoOf = type => { const m = cellTxt(at(r, type === 'income' && g.memoInc >= 0 ? g.memoInc : type === 'expense' && g.memoOut >= 0 ? g.memoOut : g.memo)), n = cellTxt(at(r, g.note)) || (m ? '' : cellTxt(at(r, g.alt))); return (m && n && m !== n ? `${m} (${n})` : m || n).slice(0, 80); };
+    const catOfRow = type => { const a = cellTxt(at(r, type === 'income' && g.catInc >= 0 ? g.catInc : type === 'expense' && g.catOut >= 0 ? g.catOut : g.cat)), b = cellTxt(at(r, g.sub)); return isBlankCat(a) || (type === 'expense' && /^식|음식/.test(a) && /카페|커피|음료|간식|디저트/.test(b)) ? b || a : a; };
+    const subOfRow = type => { const b = cellTxt(at(r, g.sub)); return isBlankCat(b) || b === catOfRow(type) ? '' : b.slice(0, 20); };
+    const add = (type, amount, x = {}) => push({ ...base, type, amount, memo: memoOf(type), fcat: catOfRow(type), fsub: subOfRow(type), hint: cellTxt(at(r, g.alt)), ...x });
+    if (T.mode === 'split') {
+      const o = Math.round(impNum(at(r, g.out))), i = Math.round(impNum(at(r, g.inc)));
+      if (o) add('expense', Math.abs(o), { refund: o < 0, why: g.inc >= 0 && BILL_RE.test(memoOf('expense')) ? 'bill' : '' }); if (i) add('income', Math.abs(i)); continue;
+    }
+    const n = Math.round(impNum(at(r, g.amt))); if (!n) continue;
+    if (cur && !/krw|원|₩|￦/i.test(cur)) { add('expense', Math.abs(n), { why: 'foreign' }); continue; }
+    if (g.type >= 0) {
+      if (TYPE_TR.test(tv)) add(TYPE_IN.test(tv) || (n > 0 && negOut) ? 'income' : 'expense', Math.abs(n), { why: 'transfer' });
+      else if (TYPE_RF.test(tv)) add('expense', Math.abs(n), { refund: true });
+      else if (TYPE_IN.test(tv)) add('income', Math.abs(n));
+      else add('expense', Math.abs(n), { refund: negOut ? n > 0 : n < 0 });
+      continue;
+    }
+    if (/취소|거절|실패/.test(sv) && n > 0) { add('expense', n, { why: 'cancel' }); continue; }
+    if (T.force) { add(T.force, Math.abs(n), { refund: T.force === 'expense' && n < 0 }); continue; }
+    const sign = T.sign || (T.sign = (() => { const a = T.body.map(x => impNum(at(x, g.amt))).filter(Boolean), neg = a.filter(x => x < 0).length; return neg && !cardish && neg >= a.length * .25 ? 'plusinc' : 'plusexp'; })());
+    if (sign === 'plusinc') add(n < 0 ? 'expense' : 'income', Math.abs(n)); else add(cardish || n < 0 ? 'expense' : '', Math.abs(n), { refund: n < 0 });
+  }
+  return out;
+}
+function impRows(){
+  const I = S.imp; if (!I) return [];
+  const sig = JSON.stringify([I.tables.map(t => [t.on, t.map, t.mode, t.sign, t.force, t.cols]), I.cats, I.cards, I.method, I.card]) + S.txs.length + CATS.expense.length + CATS.income.length + S.cards.length;
+  if (I.cache && I.sig === sig) return I.cache;
+  const mstats = memoStats(), actE = new Set(activeCats('expense').map(c => c.k)), actI = new Set(activeCats('income').map(c => c.k)), out = [];
+  I.fcats = new Map(); I.fcards = new Map(); const memoCat = new Map();
+  const byMemo = (type, memo, hint) => { const k = type + memo + '|' + (hint || ''); if (memoCat.has(k)) return memoCat.get(k); const hit = memo && mstats.get(memo); let c = ''; if (hit && hit.t.type === type && (type === 'income' ? actI : actE).has(hit.t.category)) c = hit.t.category; else if (memo) for (const [re, x] of type === 'income' ? INCOME_HINTS : MERCHANT_HINTS) if (re.test(memo) && (type === 'income' ? actI : actE).has(x)) { c = x; break; }
+    if (!c) { const h = hint && type === 'income' ? INCOME_HINTS.find(([re, x]) => re.test(hint) && actI.has(x)) : null; if (h) c = h[1]; else if (memo) { const n = catNorm(memo), y = CAT_SYN[type].find(([x, re]) => re.test(n) && (type === 'income' ? actI : actE).has(x)); if (y) c = y[0]; } }
+    memoCat.set(k, c); return c; };
+  I.tables.forEach((T, ti) => { if (!T.on) return; impParse(T).forEach((x, ri) => {
+    const r = { ...x, key: ti + ':' + ri, ti };
+    if (!r.type) r.type = r.fcat && !catFor('expense', r.fcat) && (catFor('income', r.fcat) || /^수입/.test(r.fcat)) ? 'income' : 'expense';
+    if (r.type === 'income') r.refund = false;
+    const act = r.type === 'income' ? actI : actE; let cat = '';
+    if (r.fcat && !isBlankCat(r.fcat)) { const fk = r.type + ':' + catNorm(r.fcat); let e = I.fcats.get(fk); if (!e) { const auto = T.mm ? moveCat(r.type, r.fcat) : catFor(r.type, r.fcat); e = { fk, type: r.type, name: r.fcat, auto, n: 0 }; I.fcats.set(fk, e); } e.n++; const pick = I.cats[fk]; cat = pick !== undefined ? pick : e.auto || (T.mode === 'matrix' || act.size < 28 ? 'new:' + fk : ''); if (cat && !cat.startsWith('new:') && !act.has(cat)) cat = ''; }
+    r.category = cat || byMemo(r.type, r.memo, r.hint) || fallbackCat(r.type);
+    if (T.mode === 'matrix' && r.category && (r.category.startsWith('new:') || catNorm(catOf(r.category).n) !== catNorm(r.fcat))) r.memo = r.category.startsWith('new:') ? '' : r.fcat.slice(0, 40);
+    const m = r.method; r.pay = m ? (/현금|cash/i.test(m) ? '현금' : /카드|체크|신용|card/i.test(m) ? '카드' : cardFor(m) ? '카드' : '계좌이체') : r.type === 'income' ? '계좌이체' : r.fcard ? '카드' : I.method; if (r.pay === '카드' && m && !r.fcard) r.fcard = m; if (r.type === 'income' && r.pay === '카드') r.pay = '계좌이체';
+    r.card = '';
+    if (r.pay === '카드' && r.type === 'expense') { if (r.fcard && !/^(신용|체크)?카드$/.test(r.fcard)) { const ck = catNorm(r.fcard); let e = I.fcards.get(ck); if (!e) { e = { ck, name: r.fcard, auto: T.mm ? (activeCards().find(c => catNorm(c.n) === ck) || {}).k || (prefs().impCards || {})[ck] || 'new' : cardFor(r.fcard), n: 0 }; I.fcards.set(ck, e); } e.n++; r.card = I.cards[ck] !== undefined ? I.cards[ck] : e.auto; } if (!r.card && !r.fcard) r.card = I.card; }
+    out.push(r);
+  }); });
+  // 겹치는 내역 찾기: 이미 적은 내역, 그리고 다른 시트와 겹치는 줄
+  const nk = s => catNorm(s).replace(/\d+개월$/, ''), signed = r => r.refund ? -r.amount : r.amount, pool = new Map(), like = (a, b) => a === b || !a || !b || (a.length > 1 && b.length > 1 && (a.includes(b) || b.includes(a)));
+  for (const t of S.txs) { if (t.sample) continue; const k = t.date + t.type + Math.round(amt(t)); (pool.get(k) || pool.set(k, []).get(k)).push({ m: nk(t.memo) }); }
+  const take = (r, f) => { const l = pool.get(r.date + r.type + signed(r)); if (!l) return false; const h = l.find(x => !x.u && f(x, nk(r.memo))); if (h) h.u = true; return !!h; };
+  for (const r of out) if (!r.why && take(r, (x, m) => x.m === m)) r.why = 'dup';
+  for (const r of out) if (!r.why && take(r, (x, m) => like(x.m, m))) r.why = 'dup';
+  const seen = new Map();
+  for (const r of out) { const k = r.date + r.type + signed(r) + nk(r.memo); let e = seen.get(k); if (!e) seen.set(k, e = new Map()); e.set(r.ti, (e.get(r.ti) || 0) + 1); let mx = 0; for (const [ti, n] of e) if (ti < r.ti) mx = Math.max(mx, n); if (e.get(r.ti) <= mx) { r.other = true; if (!r.why) r.why = 'sheet'; } }
+  for (const r of out) if (!r.why && take(r, () => true)) r.why = 'near';
+  I.sig = sig; I.cache = out; return out;
+}
+const impOn = r => { const o = S.imp.ov[r.key]; return o && o.on !== undefined ? o.on : !r.why; };
+const impCat = r => { const o = S.imp.ov[r.key]; return o && o.cat ? o.cat : r.category; };
+const IMP_WHY = { dup: '이미 있는 내역', near: '같은 날 같은 금액이 있어요', sheet: '다른 시트와 겹쳐요', transfer: '내 계좌끼리 이체', cancel: '취소된 결제', foreign: '외화 금액', bill: '카드 대금 출금' };
+
+async function impLoad(files){
+  if (S.readOnly) { toast('보기 전용이라 기록할 수 없어요'); return; }
+  const list = [...files]; if (!list.length) return;
+  S.view = 'tools'; S.tool = 'import'; S.imp = null; S.impErr = ''; S.impBusy = '파일을 읽고 있어요…'; render();
+  const tables = [], errs = []; let sheetsN = 0;
+  for (const f of list.slice(0, 24)) {
+    try {
+      const b = await readBook(f.name, new Uint8Array(await f.arrayBuffer()));
+      if (b.backup) { S.impBusy = ''; render(); const p = parseBackup(b.backup); openSettings(); if (typeof ACT.stab === 'function') { const t = document.querySelector('#sTabs [data-v="data"]'); if (t) t.click(); } showImport(p); setTimeout(() => $('#imp-box').scrollIntoView({ block: 'center' }), 60); return; }
+      sheetsN += b.sheets.length;
+      for (const s of b.sheets) for (const t of impTables(s, f.name)) tables.push({ ...t, mm: s.mm, name: list.length > 1 ? `${f.name.replace(/\.\w+$/, '')}${b.sheets.length > 1 ? ' · ' + t.name : ''}` : t.name, on: true });
+    } catch(e) { errs.push((list.length > 1 ? f.name + ': ' : '') + (e && e.user ? e.message : '파일을 읽지 못했어요. 엑셀(.xlsx, .xls)이나 CSV 파일인지 확인해 주세요.')); }
+  }
+  S.impBusy = '';
+  if (!tables.length) { S.impErr = errs[0] || (sheetsN ? '날짜와 금액이 함께 적힌 표를 찾지 못했어요. 날짜별로 적은 내역이 있는 파일인지 확인해 주세요. 달별 합계만 있는 표는 날짜를 알 수 없어서 기록하지 못해요.' : '파일이 비어 있어요.'); render(); return; }
+  S.imp = { name: list.length > 1 ? `${list[0].name} 외 ${list.length - 1}개` : list[0].name, tables, cur: 0, cats: {}, cards: {}, ov: {}, method: '카드', card: '', filter: 'all', shown: 40, rules: tables.flatMap(t => t.mm ? t.mm.rules : []).map(x => ({ ...x, on: !S.rules.some(r => r.type === x.type && Number(r.amount) === x.amount && r.day === x.day) })), open: tables.some(t => t.unsure) ? 'cols' : '' };
+  if (tables.some(t => t.mode === 'split' && t.head.some(h => /(^|[^수])입금|출금|찾으신|맡기신/.test(hnorm(h))))) S.imp.method = '계좌이체';
+  if (S.imp.method === '카드' && activeCards().length === 1) S.imp.card = activeCards()[0].k;
+  // 다른 시트와 통째로 겹치는 시트(예: 전체 내역 + 달별 시트)는 처음부터 빼 둬요
+  const rows = impRows(); tables.forEach((t, ti) => { const a = rows.filter(r => r.ti === ti); if (!a.length || a.every(r => r.other)) t.on = false; });
+  if (!tables.some(t => t.on)) tables[0].on = true;
+  S.imp.cur = Math.max(0, tables.findIndex(t => t.on));
+  if (errs.length) toast(`읽지 못한 파일 ${errs.length}개는 뺐어요`);
+  render(); window.scrollTo({ top: 0 });
+}
+const impBook = () => S.platform === 'firebase' && S.mode === 'cloud' ? `<p class="imp-to${S.book === 'me' ? ' me' : ''}">${S.book === 'me' ? LOCK : ico('home')}<span><b>${esc(bookName(S.book === 'me' ? 'me' : 'home'))}</b>에 기록돼요${S.book === 'me' ? ' · 나만 보여요' : ''}</span><button class="link" data-action="books">바꾸기</button></p>` : '';
+const catOpts = (type, cur, extra = '') => extra + activeCats(type).map(c => `<option value="${esc(c.k)}" ${c.k === cur ? 'selected' : ''}>${esc(c.n)}</option>`).join('');
 TOOL_VIEWS.import = () => {
-  if (S.readOnly) return emptyArt('upload', '보기 전용이에요', '가져오기는 편집 권한이 있을 때만 쓸 수 있어요.');
+  if (S.readOnly) return emptyArt('upload', '보기 전용이에요', '파일로 기록하기는 편집 권한이 있을 때만 쓸 수 있어요.');
   const I = S.imp;
-  if (!I) return `<div class="stack">
-    ${emptyArt('upload', '은행·카드 거래내역을 한 번에', '인터넷뱅킹이나 카드사 홈페이지에서 거래내역을 <b>엑셀(CSV)</b>로 내려받아 올리면, 날짜·금액·내용을 읽어서 한꺼번에 기록해요.', `<label class="btn primary" style="flex:none;margin-top:6px;padding:0 22px;display:inline-flex;align-items:center;cursor:pointer">파일 고르기<input type="file" id="csv-file" accept=".csv,.txt,text/csv" hidden></label>`)}
-    <section class="card st rp-lines"><p><b>엑셀(.xlsx) 파일이라면</b> 엑셀에서 '다른 이름으로 저장 → CSV'로 바꿔서 올려 주세요.</p><p>이미 기록한 것과 날짜·금액·내용이 같은 줄은 <b>중복</b>으로 표시하고 건너뛰어요.</p><p>분류는 예전에 같은 내용으로 기록한 분류를 먼저 쓰고, 없으면 가게 이름으로 짐작해요.</p></section></div>`;
-  const rows = impRows(), fresh = rows.filter(r => !r.dup);
-  const opt = (k, allowNone) => `<select class="inp" data-imp="${k}">${allowNone ? '<option value="-1">없음</option>' : ''}${I.head.map((h, i) => `<option value="${i}" ${I.map[k] === i ? 'selected' : ''}>${esc(h || `${i + 1}번째 칸`)}</option>`).join('')}</select>`;
-  const cards = activeCards();
+  if (S.impBusy && !I) return `<div class="stack">${emptyArt('upload', S.impBusy, '잠깐만 기다려 주세요. 파일은 이 기기 안에서만 읽어요.')}</div>`;
+  if (!I) {
+    const past = (prefs().imports || []).map(x => ({ ...x, left: S.txs.filter(t => t.impId === x.id).length })).filter(x => x.left);
+    return `<div class="stack">
+      <section class="card empty art imp-drop" id="imp-drop"><div class="emb-art">${ico('upload')}</div><h3>파일을 올리면 알아서 적어 드려요</h3>
+        <p>엑셀, CSV, 다른 가계부 앱에서 내보낸 파일, 은행·카드사 거래내역을 그대로 올려 주세요. 날짜·금액·내용·분류를 읽어서 한꺼번에 기록해요.</p>
+        <label class="btn primary imp-pick" for="csv-file">파일 고르기</label><input type="file" id="csv-file" class="sr" multiple>
+        <small class="imp-dnd">PC에서는 여기에 끌어다 놓아도 돼요</small></section>
+      ${S.impErr ? `<p class="err imp-err" role="alert">${esc(S.impErr)}</p>` : ''}${impBook()}
+      <section class="card st rp-lines"><p><b>읽을 수 있는 파일</b> 엑셀(.xlsx, .xls), CSV, 편한가계부 백업(.mmbak), 은행에서 받은 표 파일, 압축파일(.zip)</p><p><b>기록 전에 먼저 보여 드려요.</b> 빼고 싶은 줄은 체크를 풀고, 분류도 그 자리에서 바꿀 수 있어요.</p><p><b>이미 적은 내역은 건너뛰어요.</b> 날짜·금액·내용을 비교해서 겹치는 줄은 빼 둬요.</p><p><b>파일은 이 기기 안에서만 읽어요.</b> 다른 곳으로 보내지 않아요.</p></section>
+      ${past.length ? `<section class="card st"><div class="st-head"><h3 class="sec-title">최근에 가져온 파일</h3></div>${past.map(x => `<div class="imp-past"><span><b>${esc(x.name)}</b><small>${fmtDate(x.at)} · ${x.left}건 (${esc(x.from)} ~ ${esc(x.to)})</small></span><button class="btn-sm danger-sm" data-action="impundo" data-id="${esc(x.id)}">모두 지우기</button></div>`).join('')}</section>` : ''}</div>`;
+  }
+  const rows = impRows(), on = rows.filter(impOn), off = rows.filter(r => !impOn(r)), sumOf = t => on.filter(r => r.type === t).reduce((s, r) => s + (r.refund ? -r.amount : r.amount), 0);
+  const dates = on.map(r => r.date).sort(), why = {}; for (const r of rows) if (r.why) why[r.why] = (why[r.why] || 0) + 1;
+  const T = I.tables[I.cur], opt = (k, none = true) => `<select class="inp" data-imp="${k}">${none ? '<option value="-1">없음</option>' : ''}${T.head.map((h, i) => `<option value="${i}" ${T.map[k] === i ? 'selected' : ''}>${esc(cellTxt(h) || `${i + 1}번째 칸`)}</option>`).join('')}</select>`;
+  const go = `<button class="btn primary imp-go" data-action="impgo" ${on.length && !S.impBusy ? '' : 'disabled'}>${S.impBusy || (on.length ? `${on.length.toLocaleString('ko-KR')}건 기록하기` : '기록할 내역이 없어요')}</button>`;
+  const used = new Set(on.filter(r => r.fcat && !isBlankCat(r.fcat)).map(r => r.type + ':' + catNorm(r.fcat))), fc = [...I.fcats.values()].filter(e => used.has(e.fk)), news = fc.filter(e => { const v = I.cats[e.fk]; return v !== undefined ? v.startsWith('new:') : !e.auto; }), usedC = new Set(on.filter(r => r.fcard).map(r => catNorm(r.fcard))), cds = [...I.fcards.values()].filter(e => usedC.has(e.ck));
+  const view = I.filter === 'on' ? on : I.filter === 'off' ? off : rows, chip = (v, t) => `<button class="chip" data-action="impfilter" data-v="${v}" aria-pressed="${I.filter === v}">${t}</button>`;
+  const fold = (k, title, sub, body) => `<section class="card st imp-fold"><button class="imp-fh" data-action="impfold" data-v="${k}" aria-expanded="${I.open === k}"><span><b>${title}</b><small>${sub}</small></span><span class="chev">${I.open === k ? '−' : '+'}</span></button>${I.open === k ? body : ''}</section>`;
+  const cards = activeCards(), roleN = [['date', '날짜'], ['amt', '금액'], ['out', '지출'], ['inc', '수입'], ['type', '구분'], ['memo', '내용'], ['memoOut', '지출 내용'], ['memoInc', '수입 내용'], ['cat', '분류'], ['method', '결제수단'], ['card', '카드']].filter(([k]) => T.map[k] >= 0 && !(T.mode === 'split' && k === 'amt') && !(T.mode === 'single' && (k === 'out' || k === 'inc'))).map(([k, n]) => `${n}=${cellTxt(T.head[T.map[k]]) || `${T.map[k] + 1}번째 칸`}`).join(' · ');
   return `<div class="stack">
-    <section class="card st"><div class="st-head"><h3 class="sec-title">${esc(I.name)}</h3><button class="link" data-action="impreset">다른 파일</button></div>
-      <div class="imp-grid">
-        <label><span class="flabel">날짜</span>${opt('date')}</label>
-        <label><span class="flabel">내용(가게)</span>${opt('memo', true)}</label>
-        <div class="imp-wide"><span class="flabel">금액 칸</span><div class="pill-tog vp-seg"><button data-action="impmode" data-v="single" aria-pressed="${I.mode === 'single'}">금액 한 칸</button><button data-action="impmode" data-v="split" aria-pressed="${I.mode === 'split'}">출금·입금 따로</button></div></div>
-        ${I.mode === 'single' ? `<label><span class="flabel">금액</span>${opt('amt')}</label><label><span class="flabel">+ 금액은</span><select class="inp" data-imp="sign"><option value="plusexp" ${I.sign === 'plusexp' ? 'selected' : ''}>지출 (카드 명세서)</option><option value="plusinc" ${I.sign === 'plusinc' ? 'selected' : ''}>수입 (통장)</option></select></label>`
-          : `<label><span class="flabel">출금(지출)</span>${opt('out', true)}</label><label><span class="flabel">입금(수입)</span>${opt('inc', true)}</label>`}
-        <label><span class="flabel">결제수단</span><select class="inp" data-imp="method">${['카드', '계좌이체', '현금'].map(m => `<option ${I.method === m ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
-        ${I.method === '카드' && cards.length ? `<label><span class="flabel">카드</span><select class="inp" data-imp="card"><option value="">선택 안 함</option>${cards.map(c => `<option value="${esc(c.k)}" ${I.card === c.k ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</select></label>` : ''}
-      </div></section>
-    <section class="card st"><div class="st-head"><h3 class="sec-title">미리 보기</h3><span class="hint" style="margin:0">${rows.length}줄 · 새로 ${fresh.length}건${rows.length - fresh.length ? ` · 중복 ${rows.length - fresh.length}건` : ''}</span></div>
-      ${rows.length ? `<div class="imp-prev">${rows.slice(0, 30).map(r => `<div class="ip${r.dup ? ' dup' : ''}"><span class="d">${+r.date.slice(5, 7)}/${+r.date.slice(8)}</span><span class="m"><b>${esc(r.memo || '(내용 없음)')}</b><small>${esc(catOf(r.category).n)}${r.dup ? ' · 이미 있음' : ''}</small></span><span class="a ${r.type === 'income' ? 'inc' : ''}">${r.type === 'income' ? '+' : MINUS}${won(r.amount)}</span></div>`).join('')}${rows.length > 30 ? `<p class="hint" style="margin:8px 0 0">외 ${rows.length - 30}줄</p>` : ''}</div>`
-        : '<p class="hint">날짜와 금액 칸을 맞게 골랐는지 확인해 주세요.</p>'}
-    </section>
-    <button class="btn primary" style="flex:none" data-action="impgo" ${fresh.length ? '' : 'disabled'}>새 내역 ${fresh.length}건 기록하기</button>
-  </div>`;
+    <section class="card st imp-sum"><div class="st-head"><h3 class="sec-title">${esc(I.name)}</h3><button class="link" data-action="impreset">다른 파일</button></div>
+      <div class="imp-big"><b>${on.length.toLocaleString('ko-KR')}건</b><span>${dates.length ? `${dates[0].replace(/-/g, '.')} ~ ${dates[dates.length - 1].replace(/-/g, '.')}` : ''}</span></div>
+      <div class="imp-tot"><span>지출 <b>${won(sumOf('expense'))}원</b></span><span>수입 <b class="inc">${won(sumOf('income'))}원</b></span></div>
+      ${Object.keys(why).length ? `<p class="hint imp-why">빼 둔 줄: ${Object.entries(why).map(([k, n]) => `${IMP_WHY[k]} ${n}건`).join(' · ')}. 아래에서 체크하면 넣을 수 있어요.</p>` : ''}${rows.length > IMP_MAX ? `<p class="err">한 번에 ${IMP_MAX.toLocaleString('ko-KR')}건까지 기록할 수 있어요. 기간을 나눠서 올려 주세요.</p>` : ''}
+      ${impBook()}${go}</section>
+    ${I.tables.length > 1 ? `<section class="card st"><div class="st-head"><h3 class="sec-title">시트 고르기</h3></div><div class="imp-sheets">${I.tables.map((t, i) => `<button class="chip" data-action="impsheet" data-v="${i}" aria-pressed="${!!t.on}">${t.on ? '✓ ' : ''}${esc(t.name)}${t.force ? ` (${t.force === 'income' ? '수입' : '지출'})` : ''}</button>`).join('')}</div></section>` : ''}
+    ${fc.length ? fold('cats', '분류 맞추기', news.length ? `새로 만들 분류 ${news.length}개: ${news.slice(0, 4).map(e => esc(e.name)).join(', ')}${news.length > 4 ? ' …' : ''}` : `파일 분류 ${fc.length}개를 모두 맞췄어요`, `<div class="imp-maps">${fc.sort((a, b) => b.n - a.n).slice(0, 60).map(e => { const cur = I.cats[e.fk] !== undefined ? I.cats[e.fk] : e.auto || 'new:' + e.fk; return `<label><span>${esc(e.name)}<small>${e.type === 'income' ? '수입' : '지출'} ${e.n}건</small></span><select class="inp" data-impcat="${esc(e.fk)}">${catOpts(e.type, cur, `<option value="new:${esc(e.fk)}" ${cur.startsWith('new:') ? 'selected' : ''}>+ 새 분류로 만들기</option>`)}</select></label>`; }).join('')}</div>`) : ''}
+    ${cds.length ? fold('cards', '카드 맞추기', (() => { const v = cds.map(e => I.cards[e.ck] !== undefined ? I.cards[e.ck] : e.auto), nw = cds.filter((e, i) => v[i] === 'new'); return nw.length ? `새로 등록할 카드 ${nw.length}장: ${nw.slice(0, 4).map(e => esc(e.name)).join(', ')}${nw.length > 4 ? ' …' : ''}` : v.some(x => !x) ? '어떤 카드인지 골라 주세요' : '모두 맞췄어요'; })(), `<div class="imp-maps">${cds.slice(0, 30).map(e => { const cur = I.cards[e.ck] !== undefined ? I.cards[e.ck] : e.auto; return `<label><span>${esc(e.name)}<small>${e.n}건</small></span><select class="inp" data-impcard="${esc(e.ck)}"><option value="">선택 안 함</option>${cards.map(c => `<option value="${esc(c.k)}" ${c.k === cur ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}<option value="new" ${cur === 'new' ? 'selected' : ''}>+ 새 카드로 등록</option></select></label>`; }).join('')}</div>`) : ''}
+    ${I.rules.length ? `<section class="card st"><div class="st-head"><h3 class="sec-title">매달 반복도 옮기기</h3></div><ul class="imp-list imp-rules">${I.rules.map((r, i) => `<li class="${r.on ? '' : 'off'}"><input type="checkbox" id="iu-${i}" data-imprule="${i}" ${r.on ? 'checked' : ''}><label for="iu-${i}" class="im"><b>${esc(r.memo || r.fcat)}</b><small>매달 ${r.day}일 · ${+r.startMonth.slice(0, 4)}년 ${+r.startMonth.slice(5)}월부터 · ${esc(r.pay)}${r.fcard ? ' ' + esc(r.fcard) : ''}</small></label><span class="ia ${r.type === 'income' ? 'inc' : ''}">${r.type === 'income' ? '+' : MINUS}${won(r.amount)}</span></li>`).join('')}</ul></section>` : ''}
+    ${fold('cols', '칸 맞추기', T.mode === 'matrix' ? '날짜마다 분류별 금액을 적은 표로 읽었어요' : esc(roleN), `${I.tables.filter(t => t.on).length > 1 ? `<div class="fv-cats" style="margin-bottom:4px">${I.tables.map((t, i) => t.on ? `<button class="chip" data-action="impcur" data-v="${i}" aria-pressed="${i === I.cur}">${esc(t.name)}</button>` : '').join('')}</div>` : ''}<div class="imp-grid">
+        <label><span class="flabel">날짜</span>${opt('date', false)}</label>${T.mode === 'matrix' ? '' : `<label><span class="flabel">내용(가게)</span>${opt('memo')}</label><label><span class="flabel">분류</span>${opt('cat')}</label><label><span class="flabel">메모</span>${opt('note')}</label>
+        <div class="imp-wide"><span class="flabel">금액 칸</span><div class="pill-tog vp-seg"><button data-action="impmode" data-v="single" aria-pressed="${T.mode === 'single'}">금액 한 칸</button><button data-action="impmode" data-v="split" aria-pressed="${T.mode === 'split'}">지출·수입 따로</button></div></div>
+        ${T.mode === 'single' ? `<label><span class="flabel">금액</span>${opt('amt', false)}</label><label><span class="flabel">지출·수입 나누기</span><select class="inp" data-imp="how"><option value="type" ${T.map.type >= 0 ? 'selected' : ''} ${T.typeCol >= 0 || T.map.type >= 0 ? '' : 'disabled'}>'구분' 칸을 보고</option><option value="expense" ${T.map.type < 0 && T.force === 'expense' ? 'selected' : ''}>모두 지출</option><option value="income" ${T.map.type < 0 && T.force === 'income' ? 'selected' : ''}>모두 수입</option><option value="plusexp" ${T.map.type < 0 && !T.force && T.sign !== 'plusinc' ? 'selected' : ''}>+는 지출, −는 환불</option><option value="plusinc" ${T.map.type < 0 && !T.force && T.sign === 'plusinc' ? 'selected' : ''}>+는 수입, −는 지출</option></select></label>`
+          : `<label><span class="flabel">지출(출금)</span>${opt('out')}</label><label><span class="flabel">수입(입금)</span>${opt('inc')}</label>`}<label><span class="flabel">결제수단 칸</span>${opt('method')}</label>`}
+        ${T.map.method >= 0 ? '' : `<label><span class="flabel">결제수단</span><select class="inp" data-imp="pay">${['카드', '계좌이체', '현금'].map(m => `<option ${I.method === m ? 'selected' : ''}>${m}</option>`).join('')}</select></label>${I.method === '카드' && cards.length ? `<label><span class="flabel">카드</span><select class="inp" data-imp="paycard"><option value="">선택 안 함</option>${cards.map(c => `<option value="${esc(c.k)}" ${I.card === c.k ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</select></label>` : ''}`}</div>`)}
+    <section class="card st"><div class="st-head"><h3 class="sec-title">미리 보기</h3></div>
+      ${rows.length ? `<div class="ltabs">${chip('all', `전체 <b>${rows.length}</b>`)}${chip('on', `기록할 것 <b>${on.length}</b>`)}${chip('off', `빼 둔 것 <b>${off.length}</b>`)}</div>
+        <ul class="imp-list">${view.slice(0, I.shown).map(r => { const o = impOn(r), ck = impCat(r), nw = ck.startsWith('new:'); return `<li class="${o ? '' : 'off'}"><input type="checkbox" id="ir-${r.key}" data-improw="${r.key}" ${o ? 'checked' : ''}><label for="ir-${r.key}" class="im"><b>${esc(r.memo || (nw ? r.fcat : catOf(ck).n))}</b><small>${r.date.slice(2).replace(/-/g, '.')}${r.time ? ' ' + r.time : ''} · ${esc(r.pay)}${r.card && r.card !== 'new' && cardOf(r.card) ? ' ' + esc(cardOf(r.card).n) : ''}${r.why ? ` · <em>${IMP_WHY[r.why]}</em>` : ''}</small></label><span class="ia ${r.type === 'income' || r.refund ? 'inc' : ''}">${r.type === 'income' || r.refund ? '+' : MINUS}${won(r.amount)}${r.refund ? '<small>환불</small>' : ''}</span>
+          <select class="ic" data-improwcat="${r.key}" aria-label="분류">${catOpts(r.type, ck, nw ? `<option value="${esc(ck)}" selected>${esc(r.fcat)} (새 분류)</option>` : '')}</select></li>`; }).join('')}</ul>${view.length > I.shown ? `<button class="more" data-action="impmore">${view.length - I.shown}줄 더 보기</button>` : ''}${view.length ? '' : '<p class="hint">여기에 해당하는 줄이 없어요.</p>'}`
+        : '<p class="hint">읽은 내역이 없어요. 위의 칸 맞추기에서 날짜와 금액 칸을 골라 주세요.</p>'}</section>
+    ${on.length > 12 ? go : ''}</div>`;
 };
 document.addEventListener('change', e => {
-  const t = e.target; if (!t) return;
-  if (t.id === 'csv-file' && t.files && t.files[0]) impLoad(t.files[0]).catch(() => toast('파일을 읽지 못했어요'));
-  if (t.dataset && t.dataset.imp && S.imp) {
-    const k = t.dataset.imp;
-    if (['sign', 'method', 'card'].includes(k)) S.imp[k] = t.value; else S.imp.map[k] = +t.value;
+  const t = e.target, I = S.imp; if (!t || !t.dataset) return;
+  if (t.id === 'csv-file' && t.files && t.files.length) { impLoad(t.files); return; }
+  if (!I) return; const d = t.dataset;
+  if (d.improw) { I.ov[d.improw] = { ...(I.ov[d.improw] || {}), on: t.checked }; render(); }
+  else if (d.imprule) { I.rules[+d.imprule].on = t.checked; render(); }
+  else if (d.improwcat) { I.ov[d.improwcat] = { ...(I.ov[d.improwcat] || {}), cat: t.value }; render(); }
+  else if (d.impcat) { I.cats[d.impcat] = t.value; render(); }
+  else if (d.impcard) { I.cards[d.impcard] = t.value; render(); }
+  else if (d.imp) {
+    const T = I.tables[I.cur], k = d.imp; I.ov = {};
+    if (k === 'pay') I.method = t.value; else if (k === 'paycard') I.card = t.value;
+    else if (k === 'how') { if (T.map.type >= 0) T.typeCol = T.map.type; T.map.type = t.value === 'type' ? T.typeCol : -1; T.force = t.value === 'expense' || t.value === 'income' ? t.value : ''; T.sign = t.value === 'plusinc' ? 'plusinc' : 'plusexp'; }
+    else { T.map[k] = +t.value; if (k === 'memo') T.map.memoInc = T.map.memoOut = -1; if (k === 'cat') T.map.catInc = T.map.catOut = -1; if (k === 'amt') T.sign = ''; }
     render();
   }
 });
-ACT.impreset = () => { S.imp = null; render(); };
-ACT.impmode = el => { S.imp.mode = el.dataset.v; render(); };
-ACT.impgo = async el => {
-  const I = S.imp, rows = impRows().filter(r => !r.dup);
-  el.disabled = true; el.textContent = '기록하는 중…';
-  const ids = [];
+for (const ev of ['dragover', 'dragleave', 'drop']) document.addEventListener(ev, e => {
+  if (S.view !== 'tools' || S.tool !== 'import' || !e.dataTransfer || ![...(e.dataTransfer.types || [])].includes('Files')) return;
+  e.preventDefault(); const z = $('#imp-drop'); if (z) z.classList.toggle('over', ev === 'dragover'); if (ev === 'drop' && e.dataTransfer.files.length) impLoad(e.dataTransfer.files);
+});
+ACT.impreset = () => { S.imp = null; S.impErr = ''; render(); window.scrollTo({ top: 0 }); };
+ACT.impmode = el => { const T = S.imp.tables[S.imp.cur]; T.mode = el.dataset.v; if (T.mode === 'single' && T.map.amt < 0) T.map.amt = Math.max(T.map.out, T.map.inc, 0); S.imp.ov = {}; render(); };
+ACT.impsheet = el => { const I = S.imp, t = I.tables[+el.dataset.v]; t.on = !t.on; if (!I.tables[I.cur].on) I.cur = Math.max(0, I.tables.findIndex(x => x.on)); render(); };
+ACT.impcur = el => { S.imp.cur = +el.dataset.v; render(); };
+ACT.impfold = el => { S.imp.open = S.imp.open === el.dataset.v ? '' : el.dataset.v; render(); };
+ACT.impfilter = el => { S.imp.filter = el.dataset.v; S.imp.shown = 40; render(); };
+ACT.impmore = () => { S.imp.shown += 100; render(); };
+/* 한꺼번에 저장·삭제 */
+async function bulkPutTx(list, prog){
+  if (S.mode !== 'cloud') { S.txs = S.txs.concat(list); saveLocal(); render(); return; }
+  if (db.bulk) return db.bulk('tx', list.map(({ id, ...body }) => ({ id, body })), prog);
+  const jobs = list.slice(); let done = 0; await Promise.all(Array.from({ length: 6 }, async () => { while (jobs.length) { await putTx(jobs.shift()); if (++done % 20 === 0) prog(done); } }));
+}
+async function bulkDelTx(ids, prog = () => {}){
+  if (S.mode !== 'cloud') { const s = new Set(ids); S.txs = S.txs.filter(t => !s.has(t.id)); saveLocal(); render(); return; }
+  if (db.bulk) return db.bulk('tx', ids.map(id => ({ id })), prog);
+  const jobs = ids.slice(); let done = 0; await Promise.all(Array.from({ length: 6 }, async () => { while (jobs.length) { await db.collection('tx').doc(jobs.shift()).delete(); if (++done % 20 === 0) prog(done); } }));
+}
+ACT.impgo = async () => {
+  const I = S.imp; if (!I || S.impBusy) return;
+  const rows = impRows().filter(impOn).slice(0, IMP_MAX).map(r => ({ ...r, category: impCat(r) })); if (!rows.length) return;
+  const say = t => { S.impBusy = t; $$('.imp-go').forEach(b => { b.textContent = t; b.disabled = true; }); }; say('기록하는 중…');
+  const impId = newId('m'), book = S.ledgerId + S.book;
   try {
-    for (const r of rows) {
-      const id = newId('t'); ids.push(id);
-      await putTx({ id, type: r.type, amount: r.amount, category: r.category, method: r.type === 'income' ? '계좌이체' : I.method, ...(I.method === '카드' && I.card && r.type === 'expense' ? { card: I.card } : {}), memo: r.memo, date: r.date, ...(r.time ? { time: r.time } : {}), createdAt: Date.now(), src: 'import' });
+    // 새 분류·새 카드 먼저 만들기
+    const cats = clone(CATS), made = {}; let nc = false;
+    for (const r of rows) if (r.category.startsWith('new:')) {
+      if (!made[r.category]) { const n = r.fcat.slice(0, 10), have = cats[r.type].find(c => !c.deleted && c.n === n);
+        if (have) made[r.category] = have.k; else if (cats[r.type].filter(c => !c.deleted).length >= 30) made[r.category] = fallbackCat(r.type);
+        else { const k = newId('u'), used = new Set(cats[r.type].filter(c => !c.deleted).map(c => c.c)); let c = 1; while (used.has(c) && c < 10) c++; if (used.has(c)) c = cats[r.type].length % 10 + 1; cats[r.type].push({ k, n, c }); made[r.category] = k; nc = true; } }
+      r.category = made[r.category];
     }
-  } catch(e) { toast(`${ids.length - 1}건까지 기록하고 멈췄어요. 다시 시도해 주세요`); render(); return; }
-  S.imp = null; buzz();
-  const last = rows.map(r => r.date).sort().pop();
-  if (last) { const [y, m] = last.split('-').map(Number); S.y = y; S.m = m; }
-  S.view = 'list'; render();
-  toastUndo(`${rows.length}건을 가져왔어요`, '되돌리기', async () => { for (const id of ids) await removeTx(id); toast('가져온 내역을 지웠어요'); });
+    if (nc) await putCats(cats);
+    const list = clone(S.cards), mk = {}; let nk = false;
+    for (const r of rows) if (r.card === 'new') { const ck = catNorm(r.fcard); if (!mk[ck]) { const n = r.fcard.slice(0, 16), have = list.find(c => !c.deleted && c.n === n); if (have) mk[ck] = have.k; else { mk[ck] = newId('k'); list.push({ k: mk[ck], n, c: (list.length * 3 + 2) % 10 + 1 }); nk = true; } } r.card = mk[ck]; }
+    if (nk) await putCards(list);
+    const t0 = Date.now(), sorted = rows.sort((a, b) => a.date + (a.time || '') < b.date + (b.time || '') ? -1 : 1);
+    const txs = sorted.map((r, i) => ({ id: newId('t') + i.toString(36), type: r.type, amount: r.refund ? -r.amount : r.amount, category: r.category, method: r.pay, ...(r.pay === '카드' && r.card && r.type === 'expense' ? { card: r.card } : {}), memo: r.memo, date: r.date, ...(r.fsub ? { sub: r.fsub } : {}), ...(r.time ? { time: r.time } : {}), ...(r.refund ? { refund: true } : {}), createdAt: t0 + i, src: 'import', impId }));
+    await bulkPutTx(txs, n => say(`기록하는 중… ${n}/${txs.length}`));
+    if (book !== S.ledgerId + S.book) return;
+    const impCats = { ...(prefs().impCats || {}) }, impCards = { ...(prefs().impCards || {}) };
+    for (const [k, v] of Object.entries(I.cats)) if (v && !v.startsWith('new:')) impCats[k] = v; for (const [k, v] of Object.entries(I.cards)) if (v) impCards[k] = v === 'new' ? mk[k] || '' : v;
+    const info = { ...(prefs().cardInfo || {}) }; for (const t of I.tables) if (t.mm) for (const [ck, v] of Object.entries(t.mm.cards)) if (mk[ck]) info[mk[ck]] = { ...cardInfo(mk[ck]), kind: v.kind, ...(v.kind === 'credit' && v.payDay >= 1 && v.payDay <= 31 ? { payDay: v.payDay } : {}) };
+    const rids = [];
+    for (const r of I.rules) if (r.on) {
+      const fk = r.type + ':' + catNorm(r.fcat), pick = I.cats[fk] || moveCat(r.type, r.fcat) || made['new:' + fk] || '', ck = catNorm(r.fcard), cd = r.fcard ? mk[ck] || (I.cards[ck] && I.cards[ck] !== 'new' ? I.cards[ck] : '') || (activeCards().find(c => catNorm(c.n) === ck) || {}).k || '' : '', id = newId('r');
+      await putRule({ id, type: r.type, amount: r.amount, category: (pick.startsWith('new:') ? made[pick] : pick) || fallbackCat(r.type), method: r.type === 'income' && r.pay === '카드' ? '계좌이체' : r.pay, ...(cd && r.pay === '카드' && r.type === 'expense' ? { card: cd } : {}), memo: r.memo, day: r.day, startMonth: r.startMonth, lastMonth: null, createdAt: t0, impId }); rids.push(id);
+    }
+    await putPrefs({ impCats, impCards, cardInfo: info, imports: [{ id: impId, name: I.name.slice(0, 60), n: txs.length, at: t0, from: txs[0].date, to: txs[txs.length - 1].date }, ...(prefs().imports || [])].slice(0, IMP_KEEP) });
+    S.impBusy = ''; S.imp = null; buzz();
+    const [y, m] = txs[txs.length - 1].date.split('-').map(Number); S.y = y; S.m = m; S.view = 'list'; S.tool = null; S.listType = 'all'; render(); window.scrollTo({ top: 0 });
+    toastUndo(`${txs.length.toLocaleString('ko-KR')}건을 기록했어요`, '되돌리기', async () => { await bulkDelTx(txs.map(t => t.id)); for (const id of rids) await removeRule(id); toast('기록한 내역을 지웠어요'); });
+  } catch(e) { S.impBusy = ''; render(); toast('기록하는 중에 멈췄어요. 다시 누르면 남은 내역만 이어서 기록해요'); }
+};
+let impArm = null;
+ACT.impundo = async el => {
+  const id = el.dataset.id, ids = S.txs.filter(t => t.impId === id).map(t => t.id);
+  if (impArm !== id) { impArm = id; el.textContent = `한 번 더 누르면 ${ids.length}건 지워요`; setTimeout(() => { if (impArm === id) { impArm = null; render(); } }, 3500); return; }
+  impArm = null; el.disabled = true; el.textContent = '지우는 중…';
+  try { await bulkDelTx(ids); for (const r of S.rules.filter(x => x.impId === id)) await removeRule(r.id); await putPrefs({ imports: (prefs().imports || []).filter(x => x.id !== id) }); toast(`${ids.length}건을 지웠어요`); } catch(e) { toast('지우지 못했어요. 다시 시도해 주세요'); render(); }
 };
 
 
@@ -4580,7 +5331,7 @@ ACT.trpurge = el => {
 ACT.trempty = el => {
   if (!el.classList.contains('armed')) { el.classList.add('armed'); el.textContent = '한 번 더 누르면 모두 지워요'; setTimeout(() => { el.classList.remove('armed'); }, 3000); return; }
   const ids = S.trash.map(x => x.id);
-  Promise.all(ids.map(id => delItem('trash', id))).then(() => toast('휴지통을 비웠어요'));
+  delItems('trash', ids).then(() => toast('휴지통을 비웠어요'));
 };
 
 /* ---------- 자녀 용돈 ---------- */
@@ -4724,9 +5475,9 @@ function build_(root, legacy) {
   const settings = {};
   list_(root + '/settings').forEach(d => { settings[d.id] = d; });
   const main = settings.main || {};
-  const txs = list_(root + '/tx');
+  const txs = packed_(root, 'tx');
   const assets = list_(root + '/assets');
-  const snaps = list_(root + '/asnap');
+  const snaps = packed_(root, 'asnap');
   if (legacy) {
     list_(root + '/mtx').forEach(t => { t.mine = true; txs.push(t); });
     list_(root + '/massets').forEach(a => { a.mine = true; assets.push(a); });
@@ -4744,8 +5495,20 @@ function build_(root, legacy) {
     recurring: list_(root + '/recurring'),
     transactions: txs, assets: assets, assetSnapshots: snaps,
     prefs: settings.prefs ? (delete settings.prefs.id, settings.prefs) : {},
-    allowance: list_(root + '/allow')
+    allowance: packed_(root, 'allow')
   };
+}
+
+// 묶음으로 저장된 내역(pk_)을 한 건씩 풀고, 예전 방식 문서도 함께 읽어요
+function packed_(root, col) {
+  const best = {}, out = {};
+  list_(root + '/pk_' + col).forEach(p => {
+    const t = p.t || {};
+    Object.keys(t).forEach(id => { const x = JSON.parse(t[id]); if (!best[id] || (x._w || 0) > (best[id]._w || 0)) best[id] = x; });
+  });
+  Object.keys(best).forEach(id => { const x = best[id]; if (x._x) return; delete x._w; delete x._m; x.id = id; out[id] = x; });
+  list_(root + '/' + col).forEach(d => { out[d.id] = d; });
+  return Object.keys(out).map(id => out[id]);
 }
 
 function list_(path) {
@@ -4804,6 +5567,7 @@ function renderAutoBackup(){
   const a = abInfo();
   if (!a.ok) { el.innerHTML = `<p class="hint" style="margin:0">${a.why}</p>`; return; }
   el.innerHTML = `<p class="hint" style="margin:0 0 10px">한 번만 설정하면 매주 일요일 새벽, 가정용과 나의 가계부를 <b>내 구글 드라이브</b>에 백업 파일로 남겨요. 최근 12주치를 보관하고, 파일은 '백업 파일 불러오기'로 되살릴 수 있어요. 내 계정 안에서만 돌아가서 다른 사람은 볼 수 없어요.</p>
+    <p class="hint" style="margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--surface-2)"><b>이미 연결해 두셨다면</b> 저장 방식이 바뀌어서 코드를 한 번 새로 넣어야 해요. script.google.com에서 예전 스크립트를 열고, 아래 '백업 코드 복사'로 내용을 바꾼 뒤 setup을 다시 실행해 주세요. 그대로 두면 백업 파일에 내역이 빠져요.</p>
     <ol class="ab-steps">
       <li><b>새 스크립트 열기</b> — PC에서 <a href="https://script.new" target="_blank" rel="noopener">script.new</a>을 열어요 (가계부와 같은 구글 계정).</li>
       <li><b>코드 붙여넣기</b> — 원래 있던 내용을 지우고 붙여 넣어요.<button class="btn-sm" data-action="abcopy" data-v="code">백업 코드 복사</button></li>
@@ -4989,10 +5753,11 @@ function derived(){
 }
 
 /* ---------- 환불 ---------- */
-const KEEP_TX_FIELDS = ['instId', 'instNo', 'instN', 'instTotal', 'splitId', 'time', 'src', 'refund', 'refundOf'];
+const KEEP_TX_FIELDS = ['instId', 'instNo', 'instN', 'instTotal', 'splitId', 'time', 'src', 'refund', 'refundOf', 'impId'];
 function keepTxFields(tx){
   const pv = tx.id ? txById(tx.id) : null;
   if (pv) for (const k of KEEP_TX_FIELDS) if (pv[k] !== undefined && tx[k] === undefined) tx[k] = pv[k];
+  if (pv && pv.sub && tx.sub === undefined && tx.category === pv.category) tx.sub = pv.sub;   // 분류를 바꾸면 예전 소분류는 떼요
   if (tx.refund) { tx.type = 'expense'; tx.amount = -Math.abs(tx.amount); }
   return tx;
 }
@@ -5320,7 +6085,7 @@ function sheetXML(rows, widths){
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r, ri) => `<row r="${ri + 1}">${r.map((c, ci) => cell(c, ri, ci)).join('')}</row>`).join('')}</sheetData></worksheet>`;
 }
 function txRowXL(t){
-  const note = [t.recurringId ? '반복' : '', t.instId ? `할부 ${t.instNo}/${t.instN}` : '', t.splitId ? '나눔' : '', t.refund ? '환불' : '', t.mine ? '나만' : ''].filter(Boolean).join(' · ');
+  const note = [t.recurringId ? '반복' : '', t.instId ? `할부 ${t.instNo}/${t.instN}` : '', t.splitId ? '나눔' : '', t.refund ? '환불' : '', t.mine ? '나만' : '', t.sub || ''].filter(Boolean).join(' · ');
   return [{ v: xlDate(t.date), s: 3 }, t.refund ? '환불' : t.type === 'income' ? '수입' : '지출', catOf(t.category).n, { v: Number(t.amount) || 0, s: 2 }, t.method || '', (t.card && cardOf(t.card)?.n) || '', t.memo || '', note];
 }
 function buildXlsx(){
@@ -5837,7 +6602,7 @@ const HOME_R = {
     return hwHead('순자산', 'data-action="view" data-view="assets"') + hwNum((cur.net < 0 ? MINUS : '') + shortWon(Math.abs(cur.net)).replace(/원$/, ''), '원') + hwSub(`${fmtDay(latest.date)} 기준`);
   },
   quick(){
-    const ks = [['calc', '계산기'], ['report', '리포트'], ['goals', '목표'], ['cards', '카드'], ['subs', '구독'], ['tax', '연말정산']];
+    const ks = [['calc', '계산기'], ['report', '리포트'], ['goals', '목표'], ['cards', '카드'], ['subs', '구독'], ['tax', '연말정산'], ['import', '파일 올리기'], ['year', '1년 결산']].filter(([k]) => !(S.readOnly && k === 'import'));
     return hwHead('바로 가기', 'data-action="view" data-view="tools"', '도구 전체') + `<div class="hq">${ks.map(([k, n]) => { const t = TOOLS.find(x => x.k === k); return t ? `<button data-action="tool" data-v="${k}" aria-label="${t.n}"><span class="tool-ic">${ico(t.i)}</span><span>${n}</span></button>` : ''; }).join('')}</div>`;
   }
 };
@@ -6055,7 +6820,7 @@ function renderTopCats(mt){
 function rowHTML(t){
   const c = catOf(t.category);
   const title = t.memo ? esc(t.memo) : esc(c.n);
-  const sub = (t.memo ? esc(c.n) + ' · ' : '') + esc(payLabel(t));
+  const sub = (t.memo ? esc(c.n) + ' · ' : '') + (t.sub ? esc(t.sub) + ' · ' : '') + esc(payLabel(t));
   const sign = t.type === 'income' || t.refund ? '+' : MINUS;
   const btn = `<button class="tx" data-action="edit" data-id="${esc(t.id)}" ${S.readOnly ? 'disabled' : ''}>
     <span class="seal" style="--cx:var(--c${c.c})">${catSeal(c)}</span>
@@ -6117,7 +6882,7 @@ function initials(str){
 }
 const isChosung = term => /^[ㄱ-ㅎ]+$/.test(term);
 function matchTx(t, terms){
-  const words = [t.memo, catOf(t.category).n, t.method, payLabel(t), t.date, t.date.replace(/-/g, '.'), String(t.amount), won(t.amount),
+  const words = [t.memo, catOf(t.category).n, t.sub || '', t.method, payLabel(t), t.date, t.date.replace(/-/g, '.'), String(t.amount), won(t.amount),
     t.type === 'income' ? '수입' : '지출', t.recurringId ? '반복' : '', t.mine ? '나만 관리 나만 보기' : ''].join(' ').toLowerCase();
   let ini = null;
   return terms.every(term => {
@@ -6622,6 +7387,7 @@ function fillSettings(){
   lockEdit = null; renderLockPrefs();
   if (typeof renderAutoBackup === 'function') renderAutoBackup();
   { const n = Object.values(prefs().catBudgets || {}).filter(v => v > 0).length; $('#s-catb').textContent = n ? n + '개 분류' : '설정 안 함'; }
+  { const r = readToday(), el = $('#s-reads'); if (el) { el.hidden = !(S.platform === 'firebase' && S.user && r.n); el.textContent = `오늘 이 기기에서 ${r.open}번 열었고, 서버에서 약 ${won(r.n)}번 읽었어요. 무료 한도는 하루 50,000번이에요.`; } }
   $('#s-trash').textContent = S.trash.length ? S.trash.length + '건' : '비어 있음';
   setSTab(S.sTab || 'book');
   $('#bk-last').textContent = S.lastBackup ? ` · 마지막 백업 ${fmtDate(S.lastBackup)}` : ' · 아직 백업한 적 없음';
@@ -6970,11 +7736,12 @@ function parseBackup(text){
     if (t.mine) x.mine = true;
     if (typeof t.recurringId === 'string' && ID_RE.test(t.recurringId)) x.recurringId = t.recurringId;
     if (typeof t.card === 'string' && t.card && t.method === '카드') x.card = t.card.slice(0,60);
-    for (const k of ['instId', 'splitId', 'refundOf']) if (typeof t[k] === 'string' && ID_RE.test(t[k])) x[k] = t[k];
+    for (const k of ['instId', 'splitId', 'refundOf', 'impId']) if (typeof t[k] === 'string' && ID_RE.test(t[k])) x[k] = t[k];
     for (const k of ['instNo', 'instN', 'instTotal']) if (Number.isFinite(Number(t[k])) && t[k] !== null && t[k] !== undefined && t[k] !== '') x[k] = Math.round(Number(t[k]));
     if (t.refund === true) x.refund = true;
     if (typeof t.time === 'string' && /^\d{1,2}:\d{2}/.test(t.time)) x.time = t.time.slice(0, 8);
     if (typeof t.src === 'string') x.src = t.src.slice(0, 12);
+    if (typeof t.sub === 'string' && t.sub) x.sub = t.sub.slice(0, 20);
     txs.push(x);
   }
   const rules = [];
@@ -6993,7 +7760,7 @@ function parseBackup(text){
     .map(x => { const values = {}; for (const [k, v] of Object.entries(x.values)) if (ID_RE.test(k) && Number(v) > 0) values[k] = Math.round(Number(v)); return { id: x.date, date: x.date, values }; });
   const bprefs = o.prefs && typeof o.prefs === 'object' ? o.prefs : null;
   const allow = (Array.isArray(o.allowance) ? o.allowance : []).filter(x => x && ID_RE.test(x.id) && DATE_RE.test(x.date) && Number(x.amount) > 0)
-    .map(x => ({ id: x.id, kid: String(x.kid || ''), type: x.type === 'give' ? 'give' : 'use', amount: Math.round(Number(x.amount)), memo: String(x.memo || '').slice(0, 40), date: x.date, createdAt: Number(x.createdAt) || Date.now() }));
+    .map(x => ({ id: x.id, kid: String(x.kid || ''), type: x.type === 'in' || x.type === 'give' ? 'in' : 'out', amount: Math.round(Number(x.amount)), memo: String(x.memo || '').slice(0, 40), date: x.date, createdAt: Number(x.createdAt) || Date.now() }));
   return { txs, rules, cards, assets, asnap, bprefs, allow, cats: validCats(o.categories) ? o.categories : null,
     budget: Number.isFinite(o.budget) && o.budget >= 0 ? Math.round(o.budget) : null,
     appName: typeof o.appName === 'string' ? o.appName.slice(0,20) : null, exportedAt: o.exportedAt };
@@ -7034,7 +7801,7 @@ async function runImport(){
       await putSettings({ ...(p.budget !== null ? { budget:p.budget } : {}), ...(p.appName !== null ? { appName:p.appName } : {}) });
       for (const r of p.rules) await putRule(r);
       if (p.bprefs) await putPrefs(mergePrefs(prefs(), p.bprefs));
-      for (const x of p.allow || []) await putItem('allow', x);
+      if (db.bulk) { if ((p.allow || []).length) await db.bulk('allow', p.allow.map(({ id, ...body }) => ({ id, body }))); } else for (const x of p.allow || []) await putItem('allow', x);
       // '나만 보기' items only go back to the owner-only area; without it they are left out, never shared
       const okMine = canMine();
       const mineAssetIds = new Set([...S._asMine.map(a => a.id), ...(p.assets || []).filter(a => a.mine).map(a => a.id)]);
@@ -7048,7 +7815,9 @@ async function runImport(){
         for (const [k, v] of Object.entries(x.values)) if (okMine || !mineAssetIds.has(k)) values[k] = v;
         await putSnap({ ...x, values }, okMine ? mineAssetIds : new Set());
       }
-      const jobs = p.txs.slice(); let done = 0;
+      const one = t => !!t.mine || (canMine() && S._txMine.some(x => x.id === t.id)), many = db.bulk ? p.txs.filter(t => !one(t)) : [];
+      if (many.length) await bulkPutTx(many, n => { go.textContent = `가져오는 중 ${n}/${p.txs.length}`; });
+      const jobs = db.bulk ? p.txs.filter(one) : p.txs.slice(); let done = many.length;
       const worker = async () => { while (jobs.length) { const t = jobs.shift(); await putTx(t); done++; if (done % 10 === 0) go.textContent = `가져오는 중 ${done}/${p.txs.length}`; } };
       await Promise.all(Array.from({ length: 5 }, worker));
     }
@@ -7084,7 +7853,7 @@ async function clearSamples(b){
   clearTimeout(clearT); clearArmed = false; b.classList.remove('armed'); b.textContent = '지우는 중…'; b.disabled = true;
   const ids = S.txs.filter(t => t.sample).map(t => t.id);
   try {
-    if (S.mode === 'cloud') { for (const id of ids) await db.collection('tx').doc(id).delete(); }
+    if (S.mode === 'cloud') await bulkDelTx(ids);
     else { S.txs = S.txs.filter(t => !t.sample); saveLocal(); render(); }
     toast('예시 내역을 지웠어요');
   } catch(e) { toast('일부를 지우지 못했어요. 다시 눌러 주세요'); }
@@ -7274,7 +8043,7 @@ function bindMoney(id, onVal){
 }
 bindMoney('#f-amount', n => { F.amount = n; $('#f-err').hidden = true; });
 bindMoney('#b-amount', budgetDailyHint);
-bindMoney('#ae-amount');
+bindMoney('#ae-amount', () => assetAmountHint());
 document.addEventListener('input', e => {
   const t = e.target;
   if (t && t.matches && t.matches('#av-list input[data-id]')) {
@@ -7898,6 +8667,10 @@ async function putSnap(sn, mineIds, scope = 'all'){
       if (hasMine) await db.collection('masnap').doc(id).set({ ...rest, values: mine });
       else if (S._snMine.some(x => x.id === id)) await db.collection('masnap').doc(id).delete();
     }
+    const swap = (arr, v, keep) => { const l = arr.filter(x => x.id !== id); if (keep) l.push({ ...rest, id, values: v }); return l; };
+    if (scope !== 'mine') S._snShared = swap(S._snShared, shared, hasShared || !hasMine || scope === 'shared');
+    if (scope !== 'shared' && canMine()) S._snMine = swap(S._snMine, mine, hasMine);
+    mergeSnaps(); render();
   } else { const i = S.asnap.findIndex(x => x.id === id); if (i >= 0) S.asnap[i] = { ...sn }; else S.asnap.push({ ...sn }); saveLocal(); render(); }
 }
 async function removeSnap(id, scope = 'all'){
@@ -8107,6 +8880,7 @@ function itemsCard(ro){
   const latest = latestSnap();
   return `<section class="card st">
       <div class="st-head"><h3 class="sec-title">자산 항목</h3>${ro ? '' : `<button class="link" data-action="assetadd">+ 추가</button>`}</div>
+      ${ro ? '' : '<p class="hint" style="margin:0 0 4px">누르면 이름과 금액을 고칠 수 있어요.</p>'}
       ${items.slice().sort((a,b) => ASSET_KINDS.indexOf(kindOf(a.kind)) - ASSET_KINDS.indexOf(kindOf(b.kind))).map(a => `<button class="pay hrow" data-action="assetedit" data-id="${esc(a.id)}" ${ro ? 'disabled' : ''}>
         <span class="n"><b><i class="kdot" style="--cx:var(--c${kindOf(a.kind).c})"></i>${esc(a.name)}${a.mine ? MINE_TAG : ''}</b><span>${esc(kindOf(a.kind).n)}${a.auto ? ` · 매달 ${a.auto.day}일 ${isDebt(a) ? '−' : '+'}${compact(a.auto.amt)}` : ''}${a.memo ? ' · ' + esc(a.memo) : ''}</span></span>
         <span class="v">${isDebt(a) ? MINUS : ''}${won(valOf(latest, a.id))}원</span></button>`).join('')}
@@ -8115,21 +8889,35 @@ function itemsCard(ro){
 
 /* ---------- asset item sheet ---------- */
 const AF = { id: null, name: '', kind: 'cash', memo: '', amount: 0, isNew: true };
+// 화면에 보이는 '지금 금액' (나만 자산은 나만 기록에서, 나머지는 보고 있는 가계부 기록에서)
+const assetNow = a => valOf(a.mine && !S.assets.some(x => x.id === a.id) ? mineSnapsSorted().pop() || null : latestSnap(), a.id);
+// 자산 하나의 금액만 고쳐요: 오늘 기록에 적고, 다른 자산 금액은 그대로 이어 가요
+async function saveAssetAmount(id, amt, scope, own){
+  SNAP_SCOPE = scope;
+  const last = snapDocs().filter(x => x && DATE_RE.test(x.date)).sort((a, b) => a.date < b.date ? -1 : 1).pop();
+  const day = last && last.date > TODAY ? last.date : TODAY, ex = snapDocs().find(x => x.id === day);
+  await putSnap({ id: day, date: day, values: { ...(ex ? ex.values : carryValues()), [id]: amt }, updatedAt: Date.now() }, own, scope);
+}
 function openAssetForm(a, mineDefault){
   if (S.readOnly) return;
-  if (a) Object.assign(AF, { id: a.id, name: a.name, kind: a.kind, memo: a.memo || '', amount: 0, isNew: false, mine: !!a.mine });
+  if (a) Object.assign(AF, { id: a.id, name: a.name, kind: a.kind, memo: a.memo || '', amount: assetNow(a), isNew: false, mine: !!a.mine });
   else Object.assign(AF, { id: null, name: '', kind: 'cash', memo: '', amount: 0, isNew: true, mine: !!mineDefault && canMine() });
   $('#ae-mine').checked = AF.mine;
   $('#ae-mine-wrap').hidden = !AF.mine || S.book === 'me';
   $('#aeTitle').textContent = a ? '자산 항목 수정' : AF.mine ? '나만 자산 추가' : '자산 추가';
-  $('#ae-name').value = AF.name; $('#ae-memo').value = AF.memo; $('#ae-amount').value = '';
-  $('#ae-amount-wrap').hidden = !AF.isNew;
+  $('#ae-name').value = AF.name; $('#ae-memo').value = AF.memo; $('#ae-amount').value = AF.isNew ? '' : fmtInput(AF.amount);
+  $('#ae-amount-hint').hidden = AF.isNew; assetAmountHint();
   $('#ae-del').hidden = AF.isNew; armAssetDel(false);
   $('#ae-err').hidden = true;
   renderAssetKinds();
   fillAutoForm(a);
   if (openSheetEl) swapSheet($('#aeSheet')); else openSheet($('#aeSheet'));
   if (AF.isNew && window.matchMedia('(min-width: 900px)').matches) setTimeout(() => $('#ae-name').focus(), 60);
+}
+function assetAmountHint(){
+  if (AF.isNew) return;
+  const v = +$('#ae-amount').value.replace(/\D/g, '') || 0, d = v - AF.amount, day = `오늘(${now.getMonth() + 1}월 ${now.getDate()}일)`;
+  $('#ae-amount-hint').innerHTML = d ? `${won(AF.amount)}원에서 <b>${d > 0 ? '+' : MINUS}${won(d)}원</b> · ${day} 금액으로 기록돼요.` : `금액을 바꾸면 ${day} 금액으로 기록돼요. 지난 날짜 금액은 '기록한 날'에서 고칠 수 있어요.`;
 }
 function renderAssetKinds(){
   $('#ae-kinds').innerHTML = ASSET_KINDS.map(k => `<button class="cchip" style="--cx:var(--c${k.c})" data-action="aekind" data-k="${k.k}" aria-pressed="${k.k === AF.kind}">${k.n}</button>`).join('');
@@ -8158,16 +8946,12 @@ async function saveAssetForm(){
   // which assets are private after this save (the subscription has not caught up yet)
   const own = new Set(S._asMine.map(x => x.id).filter(x => x !== id));
   if (mine) own.add(id);
-  const moved = !AF.isNew && !!base.mine !== mine;
+  const moved = !AF.isNew && !!base.mine !== mine, changed = AF.isNew ? amt > 0 : amt !== AF.amount;
   try {
     await putAsset(a);
-    if (AF.isNew && amt) {
-      SNAP_SCOPE = mine ? 'mine' : snapScopeDefault();
-      const today = snapDocs().find(x => x.id === TODAY);
-      await putSnap({ id: TODAY, date: TODAY, values: { ...(today ? today.values : carryValues()), [id]: amt } }, own, SNAP_SCOPE);
-    }
     if (moved) for (const sn of S.asnap.filter(x => valOf(x, id))) await putSnap({ ...sn }, own, 'all');
-    closeSheet(); toast(AF.isNew ? `'${a.name}'을 추가했어요` : moved ? (mine ? '나만 관리로 옮겼어요' : '함께 보는 자산으로 옮겼어요') : '수정했어요');
+    if (changed) await saveAssetAmount(id, amt, moved ? 'all' : mine ? 'mine' : snapScopeDefault(), own);
+    closeSheet(); toast(!AF.isNew && !moved && changed ? `'${a.name}' 금액을 ${won(amt)}원으로 고쳤어요` : AF.isNew ? `'${a.name}'을 추가했어요` : moved ? (mine ? '나만 관리로 옮겼어요' : '함께 보는 자산으로 옮겼어요') : '수정했어요');
   } catch(e) { err.textContent = '저장하지 못했어요. 연결을 확인한 뒤 다시 눌러 주세요.'; err.hidden = false; }
 }
 async function hideAsset(){
