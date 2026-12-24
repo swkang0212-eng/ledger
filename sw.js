@@ -1,10 +1,12 @@
-/* 우리집 가계부 — 앱 설치용 서비스 워커 (빌드 202612240735)
+/* 우리집 가계부 — 앱 설치용 서비스 워커 (빌드 202612241017)
    인터넷이 되면 항상 서버의 최신 파일을 쓰고, 끊겼을 때만 기기에 보관한 파일로 열어요.
    내역 데이터는 여기서 다루지 않아요(Firebase가 따로 저장·동기화해요). */
-const CACHE = 'ledger-202612240735';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'ledger-202612241017';
+const FILES = ['./', './index.html', './manifest.webmanifest'];
+const ICONS = ['./icon-house-192.png', './icon-house-512.png'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // 아이콘은 하나쯤 빠져 있어도 앱은 열리게 따로 담아요
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => Promise.all(ICONS.map(f => c.add(f).catch(() => {}))))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
