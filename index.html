@@ -1080,6 +1080,18 @@ body.toolview .wrap{max-width:980px}
 .imp-past button{flex:none}
 body.hidemoney :is(.imp-tot b,.imp-list .ia){filter:blur(7px)}
 .ae-hint{font-size:13px;color:var(--muted);margin:6px 2px 0;line-height:1.5}
+/* ---------- 백업 저장할 곳 ---------- */
+.dv-row{min-height:64px;text-align:left}
+.dv-row b{display:block;font-weight:600}
+.dv-row small{display:block;margin-top:3px;font-size:12.5px;color:var(--muted);word-break:break-all}
+.dv-row:disabled{opacity:.5}
+.dv-note{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--surface-2);font-size:14px;line-height:1.6;color:var(--ink)}
+.dv-note.bad{box-shadow:inset 3px 0 0 var(--warn)}
+.dv-note ol{margin:8px 0 0;padding-left:20px}
+.dv-note a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.dv-note small{color:var(--muted)}
+.dv-btns{display:flex;gap:10px;margin-top:4px}
+.dv-btns .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .imp-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
 .imp-grid label{display:block;min-width:0}
 .imp-grid .flabel{margin-top:8px}
@@ -1612,6 +1624,91 @@ body.clean .cat[aria-pressed="true"]{background:transparent}
 body.clean .favs{margin:14px 0 0}
 body.clean .tl-row{padding:11px 16px}
 
+/* ---------- 요약 한 줄 세 칸 ---------- */
+.sumbox{display:contents}
+body.clean .sumbox{display:block;background:var(--surface);border-radius:18px;box-shadow:0 0 0 1px var(--line),var(--shadow);overflow:hidden}
+.sum{padding:12px 4px 11px}
+.sm-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sm-c{display:block;text-align:center;padding:0 3px;min-width:0;border-left:1px solid var(--line)}
+.sm-c:first-child{border-left:0}
+.sm-n{display:flex;align-items:center;justify-content:center;gap:3px;height:19px;font-size:12.5px;color:var(--muted)}
+.sm-c b{display:block;font-family:var(--f-num);font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.sm-c b.inc{color:var(--inc)} .sm-c b.exp{color:var(--exp)}
+.sm-c b i{font-style:normal}
+.sm-g.s b{font-size:14.5px} .sm-g.xs b{font-size:12px}
+.sum .eye{width:30px;height:30px;margin:-6px -8px -6px -4px;color:var(--muted);background:transparent}
+.sum .eye svg{width:15px;height:15px}
+.sum .v-cap{text-align:center;color:var(--muted);margin-top:6px;font-size:13px}
+body.clean .sumbox .budget{display:block;width:100%;padding:0 14px 6px;background:transparent;box-shadow:none;border-radius:0}
+body.clean .sumbox .budget[hidden]{display:none}
+body.clean .sumbox .b-head{padding:0 0 8px;font-size:14px}
+body.clean .sumbox .bar{height:4px;margin:0;border-radius:99px;background:var(--surface-2);overflow:hidden}
+body.clean .sumbox .bar i{background:linear-gradient(90deg,var(--brass-hi),var(--brass));opacity:1}
+body.clean .sumbox .budget.warn .bar i{background:var(--warn)} body.clean .sumbox .budget.over .bar i{background:var(--exp)}
+.sb-t{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sb-t > span:first-child{white-space:nowrap}
+.budget.over .sb-l{color:var(--exp);font-weight:600}
+.sb-r{display:flex;align-items:center;min-width:0;white-space:nowrap}
+.sb-t .bq-more{margin:0 -10px 0 0;padding:7px 10px;font-size:0}
+.sb-d{padding:8px 0 8px;border-top:1px solid var(--hair)}
+.sb-d .bq-s{margin-top:8px;padding-top:0;border-top:0}
+body.hidemoney :is(.sm-c b,.sb-l b,.sb-r b,.dc-t){filter:blur(7px)}
+/* 홈의 남은 돈 칸 */
+.hw-sum{padding:0!important;border-radius:18px;overflow:hidden}
+.hw-sum .hw-vbtn{padding:13px 4px 12px}
+.hw-sum .sm-c b{font-size:18px}
+.hw-sum .sm-g.s b{font-size:14.5px} .hw-sum .sm-g.xs b{font-size:12px}
+/* ---------- 날짜 기둥 목록 ---------- */
+.dl{background:var(--surface);border-radius:20px;box-shadow:0 0 0 1px var(--line),var(--shadow);overflow:hidden}
+.ltabs + .dl{margin-top:10px}
+body.clean .dl .day.dc{display:grid;grid-template-columns:54px minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+body.clean .dl .day.dc:first-child{border-top:0}
+.dc-d{display:flex;flex-direction:column;align-items:center;padding:9px 2px 8px;background:color-mix(in srgb,var(--surface-2) 55%,var(--surface));color:var(--muted);line-height:1.15;text-align:center}
+.dc-d b{font-family:var(--f-num);font-size:21px;font-weight:500;line-height:1;color:var(--ink);letter-spacing:-.02em}
+.dc-d span,.dc-d small{font-size:11.5px;margin-top:2px}
+.dc-d small{margin:0 0 3px}
+.dc-d .sun{color:var(--exp)} .dc-d .sat{color:var(--c3)}
+.dc.today .dc-d b{color:var(--brass);font-weight:700}
+.dc-t{font-style:normal;font-size:11px;margin-top:4px;white-space:nowrap;letter-spacing:-.03em}
+.dc-t.inc{color:var(--inc)}
+body.clean .dl.dl .dc > .rows.dc-r{background:transparent;box-shadow:none;border-radius:0;overflow:visible;padding:2px 0;min-width:0}
+body.clean .dl.dl .dc > .rows.dc-r .tx.tx{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:9px;padding:0 14px 0 11px;min-height:39px;border-radius:0;background:var(--surface)}
+body.clean .dl.dl .dc > .rows.dc-r .swipe.swipe{border-radius:0}
+body.clean .dl.dl .dc > .rows.dc-r .sw-acts.sw-acts{clip-path:none}
+body.clean .dl.dl .dc > .rows.dc-r .sw-acts button{flex-direction:row;gap:5px}
+.dl .sw-acts button .i{width:16px;height:16px}
+.dl .tx:not([style*="translate"]) + .sw-acts{visibility:hidden}   /* 둥근 모서리로 뒤쪽 색이 비치지 않게 */
+body.clean .dl.dl .dc > .rows.dc-r .swipe + .swipe .tx.tx::before,body.clean .dl.dl .dc > .rows.dc-r .tx.tx + .tx::before{left:11px;right:14px}
+body.clean .dl .seal{width:24px;height:24px;border-radius:8px;font-size:11px}
+body.clean .dl .seal svg{width:15px;height:15px}
+.dl .tx-main{flex-direction:row;align-items:baseline;gap:6px;overflow:hidden}
+body.clean .dl .tx-title{flex:0 1 auto;min-width:0;font-size:14.5px;line-height:1.5}
+.dl .tx-tags{flex:none;display:inline-flex;gap:5px;white-space:nowrap}
+.dl .tx-tags:empty{display:none}
+body.clean .dl .tx-tags .tag{margin:0;font-size:11px}
+body.clean .dl .tx-sub{flex:1 100 0;min-width:0;font-size:11.5px;line-height:1.5}
+.dl .tx-cat{display:none}
+body.clean .dl .amt{font-size:14.5px;font-weight:600}
+body.clean .dl .amt.exp{color:var(--exp)}
+@container (min-width:460px){ .dl .tx-cat{display:inline} }
+.pane,.main,.hw{container-type:inline-size}
+/* 예정된 반복도 한 줄로 */
+body.clean #view .rows.plan .tx{padding:0 13px;gap:9px;min-height:39px}
+body.clean #view .rows.plan .seal{width:24px;height:24px;border-radius:8px;font-size:11px}
+body.clean #view .rows.plan .seal svg{width:15px;height:15px}
+body.clean #view .rows.plan .tx-main{flex-direction:row;align-items:baseline;gap:6px;overflow:hidden}
+body.clean #view .rows.plan .tx-title{flex:0 1 auto;min-width:0;font-size:14.5px}
+body.clean #view .rows.plan .tx-sub{flex:1 100 0;min-width:0;font-size:11.5px}
+body.clean #view .rows.plan .amt{font-size:14.5px}
+body.clean #view .rows.plan .tx+.tx::before{left:46px;right:13px}
+body.clean .plan-h{padding-top:12px}
+.hw-dl{margin-top:4px}
+.hw-dl .dl{border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+@media (pointer:coarse) and (min-width:760px){ body.clean .dl.dl .dc > .rows.dc-r .tx.tx{min-height:42px} }
+* + .dl{margin-top:12px}
+.hw-sum{justify-content:center}
+@media (min-width:760px){ .hw-sum .sm-c b{font-size:22px} .hw-sum .sm-n{font-size:13.5px} }
+
 /* ===== 앱 테마: 색과 글꼴만 바꿔요. 기능과 화면 구조는 그대로예요 ===== */
 :root:not(#_) body.skin .vault,:root:not(#_) body.skin .rp-hero,:root:not(#_) body.skin .rp-hero.yr{background:var(--vault-bg);box-shadow:var(--shadow-lift)}
 :root:not(#_) body.skin .vault::after{display:none}
@@ -1686,8 +1783,8 @@ body.clean .tl-row{padding:11px 16px}
 <div class="wrap">
   <div class="app">
     <aside class="side">
-      <section class="vault" id="vault" aria-label="이번 달 요약"></section>
-      <button class="card budget" id="budget" data-action="budget"></button>
+      <div class="sumbox"><section class="vault" id="vault" aria-label="이번 달 요약"></section>
+      <button class="card budget" id="budget" data-action="budget"></button></div>
       <section class="card topcats" id="topcats"></section>
     </aside>
     <main class="main">
@@ -1885,14 +1982,14 @@ body.clean .tl-row{padding:11px 16px}
   <div data-tab="data" class="s-sec" id="s-backup">
     <h3>백업<span class="r-sum" id="bk-last"></span></h3>
     <div class="bk-grid">
-      <button class="s-row" data-action="exportJson"><span>백업 파일 저장</span><span class="chev">.json ›</span></button>
+      <button class="s-row" data-action="exportJson"><span>백업하기 <small id="bk-where" style="color:var(--muted)">.json 파일</small></span><span class="chev">›</span></button>
       <button class="s-row" data-action="exportXlsx"><span>엑셀 파일 저장 <small style="color:var(--muted)">달별 시트</small></span><span class="chev">.xlsx ›</span></button>
       <button class="s-row" data-action="exportCsv"><span>CSV 파일 저장</span><span class="chev">.csv ›</span></button>
       <button class="s-row edit-only" data-action="importPick"><span>백업 파일 불러오기</span><span class="chev">›</span></button>
     </div>
     <input type="file" id="imp-file" accept=".json,application/json" hidden>
     <div class="imp-box" id="imp-box" hidden></div>
-    <p class="hint">한 달에 한 번 저장해서 클라우드와 PC 두 곳에 보관하세요.</p>
+    <p class="hint" id="bk-hint">한 달에 한 번 저장해서 클라우드와 PC 두 곳에 보관하세요.</p>
   </div>
 
   <div class="s-sec" data-tab="data" id="s-autobk">
@@ -1952,6 +2049,12 @@ body.clean .tl-row{padding:11px 16px}
   <div class="sh-head"><h2 id="bkTitle">가계부 고르기</h2><button class="icon-btn" data-action="close" aria-label="닫기"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="bk-list" class="bk-list"></div>
   <p class="hint">두 가계부의 내역·분류·카드·예산·반복·자산은 완전히 따로 저장돼요. 나의 가계부는 함께 쓰기에 초대한 사람도 절대 볼 수 없어요. 카드·은행 알림 대기함만 함께 쓰고, 대기함에서 <b>기록</b>을 누르면 지금 열린 가계부에 들어가요.</p>
+</section>
+
+<section class="sheet" id="dvSheet" role="dialog" aria-modal="true" aria-labelledby="dvTitle" hidden>
+  <div class="grip"></div>
+  <div class="sh-head"><h2 id="dvTitle">어디에 백업할까요?</h2><button class="icon-btn" data-action="close" aria-label="닫기"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="dv-body"></div>
 </section>
 
 <section class="sheet" id="iSheet" role="dialog" aria-modal="true" aria-labelledby="iTitle" hidden>
@@ -3399,7 +3502,7 @@ function renderViewPrefs(){
     ${skinPicker()}
     ${currentSkin() ? `<p class="sk-note" style="margin-top:10px">앱 테마를 쓰는 동안에는 화면 밝기와 카드 색이 테마를 따라가요. 기본으로 돌아가면 다시 고를 수 있어요.</p>` : `<span class="flabel">${S.book === 'me' ? '나의 가계부' : '이 가계부'} 카드 색</span>
     <div class="themes">${THEMES.map(t => `<button class="th" data-action="themeset" data-v="${t.k}" aria-pressed="${t.k === currentTheme()}" style="--ta:${t.a};--tb:${t.b}"><i></i><span>${t.n}</span></button>`).join('')}</div>`}
-    <label class="toggle-row" for="s-hide"><span class="tl"><b>금액 숨기기</b><span>다른 사람 앞에서 열 때 금액을 가려요. 맨 위 카드의 눈 모양을 눌러도 돼요</span></span>
+    <label class="toggle-row" for="s-hide"><span class="tl"><b>금액 숨기기</b><span>다른 사람 앞에서 열 때 금액을 가려요. 내역 화면의 '남은 돈' 옆 눈 모양을 눌러도 돼요</span></span>
       <input type="checkbox" class="switch" id="s-hide" ${UI.hide ? 'checked' : ''}></label>
     <button class="s-row" data-action="onboard" style="margin-top:10px"><span>처음 사용 안내 다시 보기</span><span class="chev">›</span></button>
     <button class="s-row" data-action="${S.demo ? 'demoend' : 'demostart'}" style="margin-top:8px"><span>${S.demoOnly ? '예시를 처음 상태로 되돌리기' : S.demo ? '예시 둘러보기 끝내기' : '예시 데이터로 기능 둘러보기'}<br><small style="color:var(--muted)">${S.demoOnly ? '지금까지 눌러 본 것을 지우고 처음 예시로 돌아가요' : S.demo ? '실제 가계부로 돌아가요' : '실제 가계부는 그대로 두고, 2년 치 예시 내역으로 모든 기능을 눌러 볼 수 있어요'}</small></span><span class="chev">›</span></button>`;
@@ -5681,7 +5784,7 @@ function countUp(el, key){
 let animKey = '', animT = null;
 function afterRender(){
   document.body.dataset.view = S.searchOpen ? 'search' : S.view;
-  const v = $('#vault .v-amt'); if (v) countUp(v, 'vault:' + S.book + ':' + S.y + '-' + S.m);
+  const v = $('#vault .v-amt, #vault .sm-bal'); if (v) countUp(v, 'vault:' + S.book + ':' + S.y + '-' + S.m);
   $$('.rp-num').forEach((el, i) => countUp(el, 'rp:' + S.tool + ':' + i + ':' + S.y + '-' + S.m));
   const key = [S.book, S.view, S.tool, S.y, S.m, S.statPeriod, S.statType, S.listType, S.trendMode, S.statYear, S.rangeFrom, S.rangeTo].join('|');
   if (key !== animKey && !reduceMotion()) {
@@ -6160,12 +6263,11 @@ function cleanBudgetHTML(o){
   }
   const open = !!UI.budgetOpen;
   const detail = ld ? '' : o.paceBox + budgetExtras(mt);
-  return `<div class="bq-h"><span>${o.left >= 0 ? '남은 예산' : '예산 초과'}</span><span class="bq-pct">${ld ? '—' : o.pct + '% 사용'}</span></div>
-    <div class="bq-amt num">${ld ? '—' : won(Math.abs(o.left))}<small>원</small></div>
-    <div class="bar"><i style="width:${ld ? 0 : Math.min(100, o.pct)}%"></i>${o.pace !== null ? `<s style="left:${o.pace}%" title="오늘까지 써도 되는 만큼"></s>` : ''}</div>
-    <div class="bq-f"><span>예산 <b class="num">${won(S.budget)}원</b></span>${o.side}</div>
-    ${st ? `<div class="bq-s ${st[0]}"><span>${st[1]}</span></div>` : ''}
-    ${detail ? `<span class="bq-more" role="button" data-action="bmore" aria-expanded="${open}">${open ? '접기' : '자세히 보기'}<svg class="i" viewBox="0 0 24 24" style="${open ? 'transform:rotate(180deg)' : ''}"><path d="M6 9l6 6 6-6"/></svg></span>${open ? `<div class="bq-d">${detail}</div>` : ''}` : ''}`;
+  const dimL = daysIn(S.y, S.m), past = S.y < now.getFullYear() || (S.y === now.getFullYear() && S.m < now.getMonth() + 1), spent = S.budget - o.left;
+  const right = ld ? '' : isThisMonth() ? (o.left > 0 ? `하루 <b class="num">${won(o.left / (dimL - now.getDate() + 1))}원</b>까지` : `남은 ${dimL - now.getDate() + 1}일`) : past ? `하루 평균 <b class="num">${won(spent / dimL)}원</b>` : '';
+  return `<div class="bar"><i style="width:${ld ? 0 : Math.max(0, Math.min(100, o.pct))}%"></i></div>
+    <div class="sb-t"><span class="sb-l">${ld ? '예산' : o.left < 0 ? `예산을 <b class="num">${won(-o.left)}원</b> 넘었어요` : `예산 ${o.pct}% 썼어요`}</span><span class="sb-r"><span>${right}</span>${ld ? '' : `<span class="bq-more" role="button" data-action="bmore" aria-expanded="${open}" aria-label="${open ? '예산 접기' : '예산 자세히 보기'}"><svg class="i" viewBox="0 0 24 24" style="${open ? 'transform:rotate(180deg)' : ''}"><path d="M6 9l6 6 6-6"/></svg></span>`}</span></div>
+    ${open && !ld ? `<div class="sb-d"><div class="bq-f"><span>${o.left >= 0 ? '남은 예산' : '넘은 돈'} <b class="num">${won(Math.abs(o.left))}원</b></span><span>월 예산 <b class="num">${won(S.budget)}원</b></span></div>${st ? `<div class="bq-s ${st[0]}"><span>${st[1]}</span></div>` : ''}${detail ? `<div class="bq-d">${detail}</div>` : ''}</div>` : ''}`;
 }
 ACT.bmore = () => { UI.budgetOpen = !UI.budgetOpen; saveUI(); render(); };
 
@@ -6498,6 +6600,7 @@ function homeTodoShown(){ return S.view === 'home' && !isSearching() && homeShow
 const HOME_R = {
   left(mt){
     const inc = sumType(mt, 'income'), exp = sumType(mt, 'expense'), bal = inc - exp;
+    if (isClean()) return `<button class="hw-vbtn" data-action="view" data-view="list" aria-label="${S.m}월 내역 보기">${sumCells(inc, exp, bal, false)}</button>`;
     return `<button class="hw-vbtn" data-action="view" data-view="list" aria-label="${S.m}월 내역 보기">
       <span class="v-top"><span>${S.m}월 남은 돈</span><span class="no">${mt.length}건</span></span>
       <span class="v-amt">${bal < 0 ? MINUS : ''}<span class="cur">₩</span>${won(bal)}</span>
@@ -6585,7 +6688,7 @@ const HOME_R = {
   recent(mt){
     const rows = sortTx(mt).slice(0, isWide() ? 5 : 4);
     if (!rows.length) return hwHead('최근 내역', 'data-action="view" data-view="list"') + hwSub(`${S.m}월에 기록한 내역이 없어요.`) + (S.readOnly ? '' : `<button class="fchip hw-cta" data-action="add">첫 내역 기록하기</button>`);
-    return hwHead('최근 내역', 'data-action="view" data-view="list"', '전체') + `<div class="rows hw-rows">${rows.map(rowHTML).join('')}</div>`;
+    return hwHead('최근 내역', 'data-action="view" data-view="list"', '전체') + (isClean() ? `<div class="hw-dl">${groupedList(rows)}</div>` : `<div class="rows hw-rows">${rows.map(rowHTML).join('')}</div>`);
   },
   upcoming(){
     if (!isThisMonth()) return '';
@@ -6624,7 +6727,7 @@ function homeView(mt){
     const w = HOME_W.find(x => x.k === k); let html = '';
     try { html = HOME_R[k](mt); } catch(e) { html = ''; }
     if (!html) return '';
-    return k === 'left' ? `<section class="hw s2 vault hw-left" aria-label="${w.n}">${html}</section>` : `<section class="hw card${w.s === 2 ? ' s2' : ''} hw-${k}" aria-label="${w.n}">${html}</section>`;
+    return k === 'left' ? `<section class="hw s2 ${isClean() ? 'card hw-sum' : 'vault hw-left'}" aria-label="${w.n}">${html}</section>` : `<section class="hw card${w.s === 2 ? ' s2' : ''} hw-${k}" aria-label="${w.n}">${html}</section>`;
   }).join('');
   return `<div class="home-h"><h2>한눈에 보기</h2><button class="fchip he-open" data-action="homeedit">칸 편집</button></div>
     <div class="hgrid">${tiles || `<div class="card empty"><h3>보이는 칸이 없어요</h3><p>칸 편집에서 보고 싶은 칸을 켜 주세요.</p></div>`}</div>`;
@@ -6657,7 +6760,7 @@ const loading = () => S.mode === 'loading' || S.mode === 'cloud-wait' || blocked
 
 /* ---------- render ---------- */
 function render(){
-  TIPS = {}; hideTip(); applyUI();
+  TIPS = {}; hideTip(); applyUI(); navSoon();
   const mt = txIn(S.y, S.m);
   const inc = sumType(mt,'income'), exp = sumType(mt,'expense'), bal = inc - exp;
 
@@ -6684,7 +6787,10 @@ function render(){
   renderInboxBanner();
 
   const L = loading();
-  $('#vault').innerHTML = `
+  const vcap = blocked() ? `<div class="v-cap">${S.mode === 'pinlock' ? '비밀번호를 입력하면 보여요' : S.mode === 'personal-rules' ? '보안 규칙을 바꾸면 보여요' : '로그인하면 내 내역이 보여요'}</div>` : '';
+  $('#vault').className = isClean() ? 'sum' : 'vault';
+  if (isClean()) $('#vault').innerHTML = sumCells(inc, exp, bal, L || blocked(), `<button class="eye" id="eyeBtn" data-action="eye" aria-label="금액 숨기기" aria-pressed="${!!UI.hide}">${ico(UI.hide ? 'eyeoff' : 'eye')}</button>`) + vcap;
+  else $('#vault').innerHTML = `
     <div class="v-top"><span>${S.m}월 남은 돈</span><span class="vt-r"><span class="no">${L ? '' : mt.length + '건'}</span><button class="eye" id="eyeBtn" data-action="eye" aria-label="금액 숨기기" aria-pressed="${!!UI.hide}">${ico(UI.hide ? 'eyeoff' : 'eye')}</button></span></div>
     <div class="v-amt">${L ? '<span class="cur">₩</span>—' : `${bal < 0 ? MINUS : ''}<span class="cur">₩</span>${won(bal)}`}</div>
     ${blocked() ? `<div class="v-cap">${S.mode === 'pinlock' ? '비밀번호를 입력하면 보여요' : S.mode === 'personal-rules' ? '보안 규칙을 바꾸면 보여요' : '로그인하면 내 내역이 보여요'}</div>` : ''}
@@ -6830,6 +6936,34 @@ function rowHTML(t){
   return `<div class="swipe">${btn}<div class="sw-acts"><button class="sw-dup" data-action="swdup" data-id="${esc(t.id)}" tabindex="-1">${ico('copy')}복제</button><button class="sw-del" data-action="swdel" data-id="${esc(t.id)}" tabindex="-1">${ico('trash')}삭제</button></div></div>`;
 }
 
+/* ---------- 요약 한 줄 세 칸 · 날짜 기둥 목록 ('깔끔하게' 화면) ----------
+   수입·지출·남은 돈을 한 줄에 두고, 내역은 날짜를 왼쪽에 세워 하루씩 묶어요. '기존 화면'을 고르면 예전 큰 카드와 목록 그대로예요. */
+function sumCells(inc, exp, bal, L, eye){
+  const v = [L ? '—' : won(inc), L ? '—' : (exp < 0 ? '+' : '') + won(exp), L ? '—' : won(bal)], len = Math.max(v[0].length, v[1].length, v[2].length + (!L && bal < 0 ? 1 : 0));
+  const c = (n, x, k, more = '') => `<span class="sm-c"><span class="sm-n">${n}${more}</span><b class="num ${k}">${x}</b></span>`;
+  return `<span class="sm-g${len > 13 ? ' xs' : len > 10 ? ' s' : ''}">${c('수입', v[0], 'inc')}${c('지출', v[1], 'exp')}${c('남은 돈', (!L && bal < 0 ? `<i>${MINUS}</i>` : '') + v[2], 'sm-bal' + (bal < 0 ? ' exp' : ''), eye || '')}</span>`;
+}
+/* 내역 한 줄: 아이콘 · 내용 · (분류·)결제수단 · 금액 */
+function rowLine(t){
+  const c = catOf(t.category), inc = t.type === 'income' || t.refund;
+  const btn = `<button class="tx tl1" data-action="edit" data-id="${esc(t.id)}" ${S.readOnly ? 'disabled' : ''} aria-label="${esc((t.memo || c.n) + ', ' + c.n + ', ' + payLabel(t) + ', ' + (inc ? '들어온 돈 ' : '쓴 돈 ') + won(t.amount) + '원')}">
+    <span class="seal" style="--cx:var(--c${c.c})">${catSeal(c)}</span>
+    <span class="tx-main"><span class="tx-title">${esc(t.memo || c.n)}</span><span class="tx-tags">${t.mine && S.view !== 'mine' ? MINE_TAG : ''}${t.recurringId ? '<em class="tag rep">반복</em>' : ''}${t.instId ? `<em class="tag inst">할부 ${t.instNo}/${t.instN}</em>` : ''}${t.splitId ? '<em class="tag split">나눔</em>' : ''}${refundTags(t)}${anomTag(t)}${t.sample ? '<em class="tag">예시</em>' : ''}</span><span class="tx-sub">${t.memo ? `<span class="tx-cat">${esc(c.n)} · </span>` : ''}${t.sub ? esc(t.sub) + ' · ' : ''}${esc(payLabel(t))}</span></span>
+    <span class="amt ${inc ? 'inc' : 'exp'}">${inc ? '+' : ''}${won(t.amount)}</span></button>`;
+  if (S.readOnly) return btn;
+  return `<div class="swipe">${btn}<div class="sw-acts"><button class="sw-dup" data-action="swdup" data-id="${esc(t.id)}" tabindex="-1">${ico('copy')}복제</button><button class="sw-del" data-action="swdel" data-id="${esc(t.id)}" tabindex="-1">${ico('trash')}삭제</button></div></div>`;
+}
+function dayPillars(groups, full){
+  let h = '';
+  for (const [d, arr] of groups) {
+    const [y, m, dd] = d.split('-').map(Number), dw = new Date(y, m - 1, dd).getDay(), net = sumType(arr, 'income') - sumType(arr, 'expense');
+    h += `<section class="day dc${d === TODAY ? ' today' : ''}" aria-label="${full && y !== now.getFullYear() ? y + '년 ' : ''}${m}월 ${dd}일 ${DOW[dw]}요일, 하루 합계 ${net >= 0 ? '플러스' : '마이너스'} ${won(net)}원">
+      <div class="dc-d" aria-hidden="true">${full ? `<small>${y !== now.getFullYear() ? `${String(y).slice(2)}.${pad(m)}` : `${m}월`}</small>` : ''}<b class="num">${dd}</b><span class="${dw === 0 ? 'sun' : dw === 6 ? 'sat' : ''}">${DOW[dw]}</span>${arr.length > 1 ? `<i class="num dc-t ${net >= 0 ? 'inc' : ''}">${net >= 0 ? '+' : MINUS}${compact(net)}</i>` : ''}</div>
+      <div class="rows dc-r">${arr.map(rowLine).join('')}</div></section>`;
+  }
+  return `<div class="dl">${h}</div>`;
+}
+
 function dayLabel(ds, full = false){
   const [y,m,d] = ds.split('-').map(Number);
   const dw = new Date(y, m-1, d).getDay();
@@ -6841,6 +6975,7 @@ function dayLabel(ds, full = false){
 function groupedList(txs, full = false){
   const groups = new Map();
   for (const t of sortTx(txs)) { if (!groups.has(t.date)) groups.set(t.date, []); groups.get(t.date).push(t); }
+  if (isClean()) return dayPillars(groups, full);
   let h = '';
   for (const [d, arr] of groups) {
     const net = sumType(arr,'income') - sumType(arr,'expense');
@@ -7159,7 +7294,7 @@ function statsView(mt){
 /* ---------- sheets ---------- */
 let openSheetEl = null;
 function openSheet(el){
-  openSheetEl = el;
+  openSheetEl = el; navSoon();
   const scrim = $('#scrim');
   scrim.hidden = false; el.hidden = false;
   document.body.style.overflow = 'hidden';
@@ -7171,7 +7306,7 @@ function closeSheet(){
   const scrim = $('#scrim');
   el.classList.remove('open'); scrim.classList.remove('open');
   openSheetEl = null;
-  document.body.style.overflow = '';
+  document.body.style.overflow = ''; navSoon();
   setTimeout(() => { if (!el.classList.contains('open')) { el.hidden = true; } if (!openSheetEl) scrim.hidden = true; }, 240);
 }
 
@@ -7390,6 +7525,7 @@ function fillSettings(){
   { const r = readToday(), el = $('#s-reads'); if (el) { el.hidden = !(S.platform === 'firebase' && S.user && r.n); el.textContent = `오늘 이 기기에서 ${r.open}번 열었고, 서버에서 약 ${won(r.n)}번 읽었어요. 무료 한도는 하루 50,000번이에요.`; } }
   $('#s-trash').textContent = S.trash.length ? S.trash.length + '건' : '비어 있음';
   setSTab(S.sTab || 'book');
+  if (driveOk()) { $('#bk-where').textContent = '이 기기·구글 드라이브'; $('#bk-hint').textContent = "한 달에 한 번 백업해 두세요. 드라이브에 올린 파일은 드라이브에서 내려받아 '백업 파일 불러오기'로 되살릴 수 있어요."; }
   $('#bk-last').textContent = S.lastBackup ? ` · 마지막 백업 ${fmtDate(S.lastBackup)}` : ' · 아직 백업한 적 없음';
 }
 function localLeftovers(){
@@ -7705,11 +7841,111 @@ function saveErr(e){
   if (e && e.code === 'declined') return;
   toast(e && e.code === 'unavailable' ? '이 화면에서는 파일을 저장할 수 없어요' : '파일을 저장하지 못했어요');
 }
-async function exportJson(){
-  const data = { app:'sterling-ledger', version:1, exportedAt:new Date().toISOString(), appName:S.appName, budget:S.budget, categories:CATS, cards:S.cards, recurring:S.rules, transactions:backupTx(), assets:backupAssets(), assetSnapshots:backupSnaps(), prefs:S.prefs, allowance:S.allow };
-  try { await saveFile(`${S.book === 'me' ? '나의가계부' : '가계부'}-백업-${stamp()}.json`, JSON.stringify(data, null, 1), 'application/json'); toast(`백업 파일을 저장했어요 (내역 ${S.txs.length}건)`); if (!S.readOnly && S.mode !== 'locked') putSettings({ lastBackup: Date.now() }).catch(() => {}); }
-  catch(e) { saveErr(e); }
+/* ---------- 백업 저장할 곳: 이 기기 · 구글 드라이브 ----------
+   드라이브는 '이 앱이 만든 파일만'(drive.file) 권한을 써요. 다른 드라이브 파일은 볼 수도, 고칠 수도 없어요.
+   받은 열쇠(토큰)는 화면이 열려 있는 동안만 기억하고 어디에도 저장하지 않아요. */
+const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file', DRIVE_FOLDER = '가계부 백업', DRIVE = 'https://www.googleapis.com/';
+let driveTok = null, DV = { step: 'pick' };
+const driveOk = () => S.platform === 'firebase' && !!S.user && !!window.firebase;
+const backupName = withTime => `${S.book === 'me' ? '나의가계부' : '가계부'}-백업-${stamp()}${withTime ? `-${pad(new Date().getHours())}${pad(new Date().getMinutes())}` : ''}.json`;
+const backupData = () => ({ app:'sterling-ledger', version:1, exportedAt:new Date().toISOString(), appName:S.appName, budget:S.budget, categories:CATS, cards:S.cards, recurring:S.rules, transactions:backupTx(), assets:backupAssets(), assetSnapshots:backupSnaps(), prefs:S.prefs, allowance:S.allow });
+const markBackup = () => { if (!S.readOnly && S.mode !== 'locked') putSettings({ lastBackup: Date.now() }).catch(() => {}); };
+
+async function backupToDevice(){
+  try { await saveFile(backupName(false), JSON.stringify(backupData(), null, 1), 'application/json'); toast(`백업 파일을 저장했어요 (내역 ${won(S.txs.length)}건)`); markBackup(); return true; }
+  catch(e) { saveErr(e); return false; }
 }
+function exportJson(){
+  if (!driveOk()) return backupToDevice();
+  DV = { step: 'pick' }; renderDrive();
+  if (openSheetEl) swapSheet($('#dvSheet')); else openSheet($('#dvSheet'));
+}
+
+const dvErr = (code, extra) => Object.assign(new Error(code), { dv: code, ...extra });
+async function driveToken(){
+  const u = firebase.auth().currentUser; if (!u) throw dvErr('login');
+  if (driveTok && driveTok.uid === u.uid && driveTok.exp > Date.now()) return driveTok.t;
+  const p = new firebase.auth.GoogleAuthProvider(); p.addScope(DRIVE_SCOPE); if (u.email) p.setCustomParameters({ login_hint: u.email });
+  let r; try { r = await u.reauthenticateWithPopup(p); }
+  catch(e) { const c = e && e.code || ''; throw dvErr(/closed-by-user|cancelled-popup/.test(c) ? 'cancel' : /popup-blocked|not-supported/.test(c) ? 'popup' : /user-mismatch/.test(c) ? 'mismatch' : /network/.test(c) ? 'net' : 'auth', { code: c }); }
+  const t = r && r.credential && r.credential.accessToken; if (!t) throw dvErr('auth');
+  driveTok = { t, uid: u.uid, exp: Date.now() + 50 * 60000 }; return t;
+}
+async function driveFetch(url, opt = {}){
+  let r; try { r = await fetch(url, { ...opt, headers: { Authorization: 'Bearer ' + driveTok.t, ...(opt.headers || {}) } }); } catch(e) { throw dvErr('net'); }
+  if (r.ok) return r;
+  let j = {}; try { j = (await r.json()).error || {}; } catch(e) {}
+  const why = [...(j.errors || []).map(x => x.reason), ...(j.details || []).map(x => x.reason)].join(' '), info = (j.details || []).map(x => x.metadata && x.metadata.activationUrl).find(Boolean) || '';
+  if (r.status === 401) { driveTok = null; throw dvErr('expired'); }
+  if (/accessNotConfigured|SERVICE_DISABLED/.test(why)) throw dvErr('off', { url: /^https:\/\/console\.(cloud|developers)\.google\.com\//.test(info) ? info : '' });
+  if (/insufficient/i.test(why)) { driveTok = null; throw dvErr('scope'); }
+  if (/storageQuota/i.test(why)) throw dvErr('full');
+  throw dvErr('server', { code: String(r.status) });
+}
+async function driveUpload(name, text){
+  const q = encodeURIComponent(`name='${DRIVE_FOLDER}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+  const js = { 'Content-Type': 'application/json; charset=UTF-8' };
+  let dir = ((await (await driveFetch(`${DRIVE}drive/v3/files?q=${q}&fields=files(id)&spaces=drive&pageSize=1`)).json()).files || [])[0];
+  if (!dir) dir = await (await driveFetch(`${DRIVE}drive/v3/files?fields=id`, { method: 'POST', headers: js, body: JSON.stringify({ name: DRIVE_FOLDER, mimeType: 'application/vnd.google-apps.folder' }) })).json();
+  const meta = { name, parents: [dir.id], mimeType: 'application/json' }, blob = new Blob([text], { type: 'application/json' }), size = blob.size;
+  let f;
+  if (size < 4500000) {
+    const bd = 'ledger' + Math.random().toString(36).slice(2) + Date.now();
+    f = await (await driveFetch(`${DRIVE}upload/drive/v3/files?uploadType=multipart&fields=id,size`, { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + bd },
+      body: new Blob([`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n`, blob, `\r\n--${bd}--`]) })).json();
+  } else {   // 5MB가 넘으면 두 번에 나눠 올리는 방식
+    const s = await driveFetch(`${DRIVE}upload/drive/v3/files?uploadType=resumable&fields=id,size`, { method: 'POST', headers: { ...js, 'X-Upload-Content-Type': 'application/json' }, body: JSON.stringify(meta) }), to = s.headers.get('Location');
+    if (!to || !to.startsWith(DRIVE)) throw dvErr('server'); f = await (await driveFetch(to, { method: 'PUT', body: blob })).json();
+  }
+  // 올라간 크기가 보낸 크기와 같아야 성공이에요
+  if (!f || !f.id || (f.size !== undefined && Number(f.size) !== size)) throw dvErr('server', { code: 'size' });
+  return { dir: dir.id };
+}
+const DV_MSG = {
+  cancel: '구글 확인 창을 닫아서 올리지 않았어요.', popup: '구글 확인 창이 막혔어요. 브라우저에서 이 사이트의 팝업을 허용하거나, 홈 화면 앱 말고 크롬·사파리에서 열어 다시 눌러 주세요.',
+  mismatch: '가계부에 로그인한 구글 계정과 같은 계정을 골라 주세요.', net: '인터넷 연결이 불안해서 올리지 못했어요. 연결을 확인하고 다시 눌러 주세요.', auth: '구글 확인을 마치지 못했어요. 다시 눌러 주세요.',
+  login: '로그인이 풀렸어요. 다시 로그인한 뒤 눌러 주세요.', expired: '구글 연결 시간이 끝났어요. 다시 누르면 새로 연결해요.', scope: "드라이브 권한이 빠졌어요. 다시 눌러 구글 창에서 '이 앱에서 사용하는 Google Drive 파일' 항목에 체크해 주세요.",
+  full: '구글 드라이브 저장 공간이 가득 찼어요. 공간을 비운 뒤 다시 눌러 주세요.', server: '드라이브가 파일을 받지 못했어요. 잠시 뒤 다시 눌러 주세요.'
+};
+function renderDrive(){
+  const el = $('#dv-body'); if (!el) return;
+  const row = (v, t, d) => `<button class="s-row dv-row" data-action="dvgo" data-v="${v}" ${DV.step === 'busy' ? 'disabled' : ''}><span><b>${t}</b><small>${d}</small></span><span class="chev">›</span></button>`;
+  let pid = ''; try { pid = firebase.app().options.projectId; } catch(e) {}
+  const link = DV.url || `https://console.cloud.google.com/apis/library/drive.googleapis.com?project=${encodeURIComponent(pid)}`;
+  $('#dvTitle').textContent = DV.step === 'done' ? '백업했어요' : '어디에 백업할까요?';
+  if (DV.step === 'done') {
+    el.innerHTML = `<p class="dv-note ok" role="status"><b>구글 드라이브에 올렸어요.</b> 내역 ${won(DV.n)}건 · '${DRIVE_FOLDER}' 폴더의 ${esc(DV.name)}${DV.both ? '<br>이 기기에도 파일로 저장했어요.' : ''}</p>
+      <div class="dv-btns"><a class="btn ghost" href="https://drive.google.com/drive/folders/${encodeURIComponent(DV.dir)}" target="_blank" rel="noopener">드라이브에서 보기</a><button class="btn primary" data-action="close">확인</button></div>`;
+    return;
+  }
+  el.innerHTML = `<p class="hint" style="margin:0 0 12px"><b>${S.book === 'me' ? '나의 가계부' : '우리집 가계부'}</b> 내역 ${won(S.txs.length)}건을 백업해요.</p>
+    ${DV.step === 'busy' ? `<p class="dv-note" role="status">${DV.msg}</p>` : ''}
+    ${DV.step === 'off' ? `<div class="dv-note bad" role="alert"><b>처음 한 번만 드라이브 연결을 켜 주세요.</b><ol><li><a href="${esc(link)}" target="_blank" rel="noopener">구글 설정 페이지 열기</a> (가계부 사이트를 만든 구글 계정으로)</li><li>파란 <b>사용</b> 버튼 누르기</li><li>2~3분 뒤 여기서 다시 '구글 드라이브에 올리기'</li></ol></div>` : ''}
+    ${DV.step === 'err' ? `<p class="dv-note bad" role="alert">${DV_MSG[DV.err] || DV_MSG.server}${DV.code ? ` <small>(${esc(DV.code)})</small>` : ''}</p>` : ''}
+    <div class="bk-grid">
+      ${row('file', '이 기기에 파일로 저장', '다운로드 폴더에 .json 파일이 생겨요')}
+      ${row('drive', '구글 드라이브에 올리기', `내 드라이브의 '${DRIVE_FOLDER}' 폴더 · ${esc(S.user && S.user.email || '')}`)}
+      ${row('both', '둘 다', '드라이브에 올리고, 이 기기에도 저장해요')}
+    </div>
+    <p class="hint">드라이브에 올릴 때 구글 확인 창이 한 번 떠요. 이 앱은 자기가 올린 백업 파일만 볼 수 있고, 다른 드라이브 파일은 볼 수 없어요.</p>`;
+}
+ACT.dvgo = async el => {
+  const v = el.dataset.v; if (DV.step === 'busy') return;
+  if (v === 'file') { closeSheet(); await backupToDevice(); return; }
+  const both = v === 'both', n = S.txs.length, name = backupName(true), book = S.book, text = JSON.stringify(backupData());   // 누른 순간의 내용을 올려요
+  DV = { step: 'busy', msg: '구글 확인 창에서 계정을 확인해 주세요…' }; renderDrive();
+  const say = () => { if (openSheetEl && openSheetEl.id === 'dvSheet') renderDrive(); };
+  try {
+    await driveToken(); DV.msg = '드라이브에 올리는 중이에요…'; say();
+    const r = await driveUpload(name, text); if (S.book === book) markBackup();
+    const saved = both ? await backupToDevice() : false;
+    DV = { step: 'done', n, name, dir: r.dir, both: saved }; if (openSheetEl && openSheetEl.id === 'dvSheet') { renderDrive(); $('#toast').classList.remove('show'); } else toast('구글 드라이브에 올렸어요');
+  } catch(e) {
+    DV = e && e.dv === 'off' ? { step: 'off', url: e.url } : { step: 'err', err: e && e.dv || 'server', code: e && e.code || '' }; say();
+    if (!(openSheetEl && openSheetEl.id === 'dvSheet')) toast('드라이브에 올리지 못했어요. 백업을 다시 눌러 주세요');
+    if (both) await backupToDevice();
+  }
+};
 async function exportCsv(){
   const q = v => { const s = String(v ?? ''); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; };
   const rows = [['날짜','구분','분류','금액','결제수단','카드','메모','반복']];
@@ -9081,6 +9317,69 @@ addEventListener('scroll', () => { if (tipEl) hideTip(); }, { passive: true });
 function dayRollover(){ if (ymd(new Date()) !== TODAY && !openSheetEl) location.reload(); }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') dayRollover(); });
 setInterval(dayRollover, 10 * 60 * 1000);
+/* ---------- 뒤로가기 ----------
+   화면을 옮기거나 창을 열 때마다 브라우저 기록을 한 칸씩 쌓아서, 휴대폰 뒤로가기를 누르면 앱이 꺼지지 않고 바로 전 화면으로 돌아가요.
+   맨 처음 화면에서는 한 번 알려 주고, 한 번 더 누르면 닫혀요. (브라우저는 사용자가 누른 뒤에 쌓은 기록만 인정하므로 첫 터치 때 준비해요) */
+const NAV = { stack: [], armed: false, quiet: 0, busy: false, timer: null, user: false };
+const NAV_ON = (() => { try { return window.top === window && !!history.pushState; } catch(e) { return false; } })();
+const NAV_SUB = ['cardEdit', 'goalEdit', 'kid', 'kidEdit', 'kidAdd', 'homeEdit', 'fixedEdit', 'imp', 'pinEdit'];
+function navSnap(){
+  const sub = {}; for (const k of NAV_SUB) if (S[k]) sub[k] = k === 'imp' ? true : S[k];
+  return { v: S.view, t: S.view === 'tools' ? S.tool || '' : '', sub, p: S.view === 'stats' ? S.statPeriod || '' : '', c: S.view === 'tools' && S.tool === 'calc' ? S.calc || '' : '', q: isSearching(), s: openSheetEl ? openSheetEl.id : '', st: S.sTab || '', y: window.scrollY };
+}
+const navBase = n => JSON.stringify([n.v, n.t, n.sub, n.p, n.c, n.q]);
+const navKey = n => navBase(n) + n.s;
+const navTop = () => NAV.stack[NAV.stack.length - 1];
+function navArm(){
+  if (NAV.armed) return; NAV.armed = true; NAV.stack = [navSnap()];
+  try { history.replaceState({ ln: -1 }, ''); history.pushState({ ln: 0 }, ''); } catch(e) {}
+}
+function navSync(){
+  NAV.timer = null; if (!NAV.armed || NAV.busy) return;
+  const cur = navSnap(), top = navTop(), prev = NAV.stack[NAV.stack.length - 2];
+  if (navKey(top) === navKey(cur)) { top.st = cur.st; return; }
+  const inner = !!top.s || top.q || (top.v === cur.v && navBase(top) !== navBase(cur));
+  // 닫기·취소·'‹ 도구' 단추로 바로 전으로 돌아왔으면 기록도 한 칸 되돌려요
+  if (prev && inner && navKey(prev) === navKey(cur)) { NAV.stack.pop(); NAV.quiet++; history.back(); return; }
+  // 창에서 다른 화면으로 넘어갔거나 누르지 않았는데 바뀐 것은 지금 칸을 바꿔 적어요
+  if ((top.s && !cur.s) || !NAV.user) { NAV.stack[NAV.stack.length - 1] = cur; return; }
+  NAV.stack.push(cur); try { history.pushState({ ln: NAV.stack.length - 1 }, ''); } catch(e) {}
+}
+const navSoon = () => { if (NAV_ON && NAV.armed && !NAV.timer) NAV.timer = setTimeout(navSync, 0); };
+function navRestore(t){
+  NAV.busy = true;
+  try {
+    const cur = navSnap(), open = openSheetEl ? openSheetEl.id : '';
+    if (open && open !== t.s) { if (open === 'sSheet' && S.returnToTx && t.s === 'txSheet') closeAction(); else if (t.s !== 'sSheet') { S.returnToTx = false; closeSheet(); } }
+    if (navBase(cur) !== navBase(t)) {
+      if (!t.q && isSearching()) { S.searchOpen = false; S.q = ''; const q = $('#q'); q.value = ''; q.blur(); }
+      for (const k of NAV_SUB) if (!t.sub[k]) S[k] = k === 'homeEdit' || k === 'fixedEdit' ? false : null; else if (k !== 'imp') S[k] = t.sub[k];
+      S.view = t.v; if (t.v === 'tools') S.tool = t.t || null; if (t.p) S.statPeriod = t.p; if (t.c) S.calc = t.c;
+      render(); const y = t.y || 0; window.scrollTo({ top: y }); requestAnimationFrame(() => window.scrollTo({ top: y }));
+    }
+    if (t.s === 'sSheet' && open !== 'sSheet') { openSettings(); if (t.st) setSTab(t.st); }
+  } finally { NAV.busy = false; }
+  // 다시 열 수 없는 창이면 창 없는 화면으로 적어 두고, 전 칸과 똑같아지면 한 칸 더 줄여요
+  const now2 = navSnap(), y = t.y; NAV.stack[NAV.stack.length - 1] = { ...now2, y };
+  const prev = NAV.stack[NAV.stack.length - 2]; if (prev && navKey(prev) === navKey(now2)) { NAV.stack.pop(); NAV.quiet++; history.back(); }
+}
+if (NAV_ON) {
+  // 새로고침하면 예전 칸은 쓸 수 없으니 처음 칸으로 돌려놔요
+  try { const st = history.state; if (st && st.ln >= 0) { NAV.quiet++; history.go(-(st.ln + 1)); } } catch(e) {}
+  addEventListener('popstate', () => {
+    if (NAV.quiet) { NAV.quiet--; return; }
+    if (!NAV.armed) return;
+    clearTimeout(NAV.timer); NAV.timer = null; NAV.user = false;
+    const ln = history.state && typeof history.state.ln === 'number' ? history.state.ln : -1;
+    if (ln >= NAV.stack.length) { NAV.quiet++; history.back(); return; }   // '앞으로'는 쓰지 않아요
+    if (ln < 0) { const t = NAV.stack[0]; NAV.armed = false; if (openSheetEl || navBase(navSnap()) !== navBase(t)) { NAV.stack = [t]; navRestore({ ...t, s: '' }); } toast('한 번 더 누르면 앱이 닫혀요'); return; }
+    NAV.stack.length = ln + 1; navRestore(navTop());
+  });
+  // 누르기 전 화면을 첫 칸으로 기억하고, 누른 뒤 바뀐 화면을 다음 칸으로 쌓아요
+  document.addEventListener('click', () => { if (NAV.quiet > 0 && !NAV.armed) NAV.quiet = 0; navArm(); NAV.user = true; const t = navTop(); if (t && navBase(t) === navBase(navSnap())) t.y = window.scrollY; navSoon(); }, true);
+  for (const ev of ['change', 'keydown', 'focusin']) document.addEventListener(ev, () => navSoon());
+}
+
 applyUI();
 showLock();
 boot();
